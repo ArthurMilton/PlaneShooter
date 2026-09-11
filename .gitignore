@@ -1,0 +1,38 @@
+# Android Studio / IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Claude / local AI workspace
+.claude/
+
+# Build outputs
+build/
+out/
+*.apk
+*.aab
+*.dex
+*.class
+
+# Android local files
+local.properties
+
+# Signing keys - NEVER upload
+*.keystore
+*.jks
+release-key.txt
+
+# Gradle
+.gradle/
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
