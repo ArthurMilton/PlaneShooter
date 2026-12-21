@@ -1,18 +1,18 @@
 # 星河战机 (PlaneShooter)
 
-一款使用 **Java + Android 原生 API** 开发的竖屏弹幕射击游戏。
+一款使用 **Java + libGDX + Android 原生 API** 开发的竖屏弹幕射击游戏。
 
-项目没有使用 Unity、Cocos 等第三方游戏引擎，也没有引入额外第三方依赖。主要作为个人游戏开发实践，用来练习 Android 原生绘制、游戏循环、碰撞检测、弹幕逻辑、状态管理和基础系统设计。
+当前已接入 libGDX，由引擎管理战斗帧循环、OpenGL 显示、触摸输入和生命周期。原有 Java 玩法、原生菜单、存档和合成音效继续使用；Canvas 画面通过兼容层绘制到纹理，因此这仍是 Android 专用的渐进迁移版本。详见 [引擎接入说明](docs/libgdx-integration.md)。
 
 ## 基本信息
 
 | 项目 | 信息 |
 | --- | --- |
-| 当前版本 | v4.1.4 |
+| 当前版本 | v4.3.0 |
 | 包名 | `com.planeshooter.game` |
 | 系统要求 | Android 5.0+ |
 | 开发语言 | Java |
-| 开发方式 | Android 原生 API |
+| 开发方式 | libGDX 1.14.0 + Android 原生 API |
 
 ## 主要内容
 
@@ -92,7 +92,7 @@
 
 ## 技术实现
 
-这个项目主要使用 Android 原生 Java 完成，没有使用第三方游戏引擎。
+战斗由 libGDX 的 Android 后端承载；游戏规则保留为 Java，画面使用 Canvas 兼容层，菜单继续采用 Android 原生控件。
 
 开发过程中重点练习和实现了：
 
@@ -107,7 +107,23 @@
 - 多个 Activity 之间的页面与状态切换
 - Bug 排查和持续迭代
 
-项目使用自定义构建脚本完成编译和打包，没有采用 Gradle。公开仓库中不包含本地 SDK 路径、签名文件或发布密钥等个人环境配置。
+项目使用 Gradle Wrapper 管理引擎依赖和 Android 打包，`build.ps1` 提供 Windows 构建入口。本地 SDK 配置与签名文件不纳入版本控制。
+
+## 构建
+
+需要 JDK 17、Android SDK Platform 35、Build Tools 36.1.0，首次构建需要联网下载依赖。
+
+```powershell
+# 首次配置：替换为本机 Android SDK 目录
+.\build.ps1 -SdkPath "D:\Android SDK" -Test
+
+# 后续构建
+.\build.ps1 -Test
+```
+
+输出：`out/PlaneShooter-libgdx-debug.apk`。Android Studio 可以直接打开项目根目录。
+也可配置 `local.properties` / `ANDROID_HOME` 后使用 `gradlew.bat :android:assembleDebug`。
+`build.ps1 -Release` 生成未签名的 release APK；发布签名由开发者自行配置。
 
 ## 代码结构
 
@@ -119,8 +135,13 @@ src/com/planeshooter/game/
 ├── PrebattleActivity.java  战前准备与补给站
 ├── UpgradeActivity.java    战机强化
 ├── HelpActivity.java       帮助与图鉴
-├── GameActivity.java       游戏宿主 Activity
-├── GameView.java           游戏主循环、弹幕、敌机、Boss、碰撞、HUD 等核心逻辑
+├── GameActivity.java       libGDX Android 宿主、系统返回与安全区
+├── GameWorld.java          原 GameView 的玩法、敌机、Boss、碰撞、HUD
+├── engine/
+│   ├── PlaneShooterGame.java     引擎生命周期、输入和帧入口
+│   ├── CanvasFrameRenderer.java  Canvas → OpenGL 纹理兼容层
+│   ├── GameViewport.java         屏幕与战斗坐标换算
+│   └── FixedStepClock.java       固定 60 Hz 玩法更新
 ├── Ships.java              战机、僚机和技能相关定义
 ├── SettingsActivity.java   设置
 ├── HighScoreActivity.java  最高分记录

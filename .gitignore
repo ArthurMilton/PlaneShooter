@@ -26,6 +26,9 @@ release-key.txt
 
 # Gradle
 .gradle/
+.gradle-user/
+android/build/
+.engine-test/
 
 # Logs
 *.log

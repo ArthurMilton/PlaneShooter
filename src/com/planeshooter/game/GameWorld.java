@@ -11,25 +11,20 @@ import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
-import android.os.Build;
-import android.view.DisplayCutout;
-import android.view.MotionEvent;
-import android.view.SurfaceHolder;
-import android.view.SurfaceView;
-import android.view.WindowInsets;
 
 import java.util.ArrayList;
 import java.util.Locale;
 import java.util.Random;
 
 /**
- * 游戏主视图 2.0:SurfaceView + 独立游戏线程(API 26+ 使用硬件加速画布)。
+ * 战斗世界:由 libGDX 调用更新、绘制和输入,不再持有 SurfaceView 或独立线程。
+ * Canvas 绘制暂由 CanvasFrameRenderer 兼容,玩法与存档沿用原实现。
  * 玩法:弹幕射击 + 连击倍率 + 金币磁吸 + 跟踪导弹 + 敌机编队/俯冲
  *      + Boss 半血狂暴二阶段 + 强化系统加成。
  * 视觉:多层视差星云行星背景、机体倾斜、炮口火光、弹道光尾、
  *      多段爆炸(闪光/冲击环/碎片/烟雾)、屏幕震动。
  */
-public class GameView extends SurfaceView implements SurfaceHolder.Callback {
+public class GameWorld {
 
     // ---- 游戏状态 ----
     private static final int ST_PLAYING = 0;
@@ -72,7 +67,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
     private static final int MAX_WEAPON = 5;   // 炸弹无上限可囤积
 
     private final Object lock = new Object();
-    private GameThread thread;
+    private final Context context;
 
     private int W, H;
     private float S = 1f;
@@ -222,10 +217,8 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
 
     private boolean startPausedPending;
 
-    public GameView(Context c, Prefs.SaveData continueSave, boolean startPaused) {
-        super(c);
-        getHolder().addCallback(this);
-        setFocusable(true);
+    public GameWorld(Context c, Prefs.SaveData continueSave, boolean startPaused) {
+        context = c;
         snd = SoundManager.get(c);
         pendingContinue = continueSave;
         startPausedPending = startPaused;
@@ -233,20 +226,17 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
 
     // ================= 生命周期 =================
 
-    @Override
-    public void surfaceCreated(SurfaceHolder holder) {
-        thread = new GameThread();
-        thread.running = true;
-        thread.start();
+    private Context getContext() {
+        return context;
     }
 
-    @Override
-    public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
+    public void resize(int width, int height, int safeTop) {
         synchronized (lock) {
+            if (width <= 0 || height <= 0) return;
             W = width;
             H = height;
             S = W / 720f;
-            computeCutout();
+            hudTop = Math.max(0, safeTop);
             initBackground();
             layoutHud();
             if (!inited) {
@@ -263,28 +253,27 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
         }
     }
 
-    @Override
-    public void surfaceDestroyed(SurfaceHolder holder) {
-        if (thread != null) {
-            thread.running = false;
-            boolean retry = true;
-            while (retry) {
-                try {
-                    thread.join();
-                    retry = false;
-                } catch (InterruptedException ignored) {
-                }
-            }
-            thread = null;
+    public void setSafeTop(int safeTop) {
+        synchronized (lock) {
+            hudTop = Math.max(0, safeTop);
+            layoutHud();
         }
     }
 
     public void onActivityPause() {
         synchronized (lock) {
+            cancelInput();
             if (state == ST_PLAYING) {
                 state = ST_PAUSED;
             }
-            saveIfActive();
+            if (inited) saveIfActive();
+        }
+    }
+
+    public void onActivityResume() {
+        synchronized (lock) {
+            cancelInput();
+            if (inited && state == ST_SHOP) applyLoadout();
         }
     }
 
@@ -560,63 +549,19 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
         }
     }
 
-    // ================= 游戏线程 =================
+    // ================= libGDX 帧入口 =================
 
-    private class GameThread extends Thread {
-        volatile boolean running;
-
-        GameThread() {
-            super("game-loop");
+    public void advance(float deltaSeconds) {
+        synchronized (lock) {
+            float dt = Math.max(0f, Math.min(deltaSeconds, 0.05f));
+            if (inited && state == ST_PLAYING) update(dt);
+            else if (inited && state == ST_SHOP) updateShop(dt);
         }
+    }
 
-        @Override
-        public void run() {
-            long last = System.nanoTime();
-            while (running) {
-                long frameStart = System.nanoTime();
-                float dt = (frameStart - last) / 1_000_000_000f;
-                last = frameStart;
-                if (dt > 0.05f) dt = 0.05f;
-
-                synchronized (lock) {
-                    if (inited && state == ST_PLAYING) {
-                        update(dt);
-                    } else if (inited && state == ST_SHOP) {
-                        updateShop(dt);
-                    }
-                }
-
-                Canvas c = null;
-                try {
-                    if (Build.VERSION.SDK_INT >= 26) {
-                        c = getHolder().lockHardwareCanvas();
-                    } else {
-                        c = getHolder().lockCanvas();
-                    }
-                    if (c != null) {
-                        synchronized (lock) {
-                            if (inited) render(c);
-                        }
-                    }
-                } catch (Exception ignored) {
-                } finally {
-                    if (c != null) {
-                        try {
-                            getHolder().unlockCanvasAndPost(c);
-                        } catch (Exception ignored) {
-                        }
-                    }
-                }
-
-                long cost = (System.nanoTime() - frameStart) / 1_000_000;
-                long sleep = 16 - cost;
-                if (sleep > 0) {
-                    try {
-                        Thread.sleep(sleep);
-                    } catch (InterruptedException ignored) {
-                    }
-                }
-            }
+    public void draw(Canvas canvas) {
+        synchronized (lock) {
+            if (inited) render(canvas);
         }
     }
 
@@ -2596,7 +2541,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
     private class Missile {
         float x, y;
         float vx, vy;       // 单位方向
-        float speed = 760 * GameView.this.S;
+        float speed = 760 * GameWorld.this.S;
         float smoke;
         boolean dead;
         Enemy target;
@@ -3084,91 +3029,82 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
 
     // ================= 输入 =================
 
-    @Override
-    public boolean onTouchEvent(MotionEvent ev) {
-        int action = ev.getActionMasked();
-        int pi = ev.getActionIndex();
-        int pid = ev.getPointerId(pi);
-        float x = ev.getX(pi);
-        float y = ev.getY(pi);
-
+    public void pointerDown(int pid, float x, float y) {
         synchronized (lock) {
-            switch (action) {
-                case MotionEvent.ACTION_DOWN:
-                case MotionEvent.ACTION_POINTER_DOWN:
-                    if (state == ST_PLAYING) {
-                        if (pauseBtn.contains(x, y)) {
-                            state = ST_PAUSED;
-                            snd.play(SoundManager.CLICK);
-                        } else if (bombBtn.contains(x, y)) {
-                            pendingBomb = true;
-                        } else if (skillBtn.contains(x, y)) {
-                            if ((cheat() || skillStock > 0) && skillActiveT <= 0 && !holdFire()) {
-                                if (!cheat()) skillStock--;   // 作弊版:S 无限,不扣库存
-                                skillActiveT = skillDur;
-                                snd.play(SoundManager.POWERUP);
-                                snd.vibrate(60);
-                            }
-                        } else if (movePid == -1) {
-                            movePid = pid;
-                            lastTx = x;
-                            lastTy = y;
-                        }
-                    } else if (state == ST_PAUSED) {
-                        handlePauseMenuTap(x, y);
-                    } else if (state == ST_REVIVE) {
-                        handleReviveTap(x, y);
-                    } else if (state == ST_SHOP) {
-                        if (shopMenu) {
-                            handleShopTap(x, y);
-                        } else if (movePid == -1) {   // 接近阶段:拖动战机飞入光圈
-                            movePid = pid;
-                            lastTx = x;
-                            lastTy = y;
-                        }
-                    } else {
-                        handleGameOverTap(x, y);
+            if (!inited) return;
+            if (state == ST_PLAYING) {
+                if (pauseBtn.contains(x, y)) {
+                    state = ST_PAUSED;
+                    snd.play(SoundManager.CLICK);
+                } else if (bombBtn.contains(x, y)) {
+                    pendingBomb = true;
+                } else if (skillBtn.contains(x, y)) {
+                    if ((cheat() || skillStock > 0) && skillActiveT <= 0 && !holdFire()) {
+                        if (!cheat()) skillStock--;   // 作弊版:S 无限,不扣库存
+                        skillActiveT = skillDur;
+                        snd.play(SoundManager.POWERUP);
+                        snd.vibrate(60);
                     }
-                    return true;
-
-                case MotionEvent.ACTION_MOVE:
-                    if (((state == ST_PLAYING && playerDeathT <= 0) || (state == ST_SHOP && !shopMenu)) && movePid != -1) {
-                        int idx = ev.findPointerIndex(movePid);
-                        if (idx >= 0) {
-                            float mx = ev.getX(idx);
-                            float my = ev.getY(idx);
-                            if (controlMode == 1) {
-                                // 跟随手指:战机吸附在手指上方
-                                float tx = mx;
-                                float ty = my - 130 * S;
-                                moveDxFrame += tx - player.x;
-                                player.x = tx;
-                                player.y = ty;
-                            } else {
-                                // 相对拖动
-                                float dx = (mx - lastTx) * sensitivity;
-                                player.x += dx;
-                                player.y += (my - lastTy) * sensitivity;
-                                moveDxFrame += dx;
-                            }
-                            clampPlayer();
-                            lastTx = mx;
-                            lastTy = my;
-                        }
-                    }
-                    return true;
-
-                case MotionEvent.ACTION_UP:
-                case MotionEvent.ACTION_POINTER_UP:
-                    if (pid == movePid) movePid = -1;
-                    return true;
-
-                case MotionEvent.ACTION_CANCEL:
-                    movePid = -1;
-                    return true;
+                } else if (movePid == -1) {
+                    movePid = pid;
+                    lastTx = x;
+                    lastTy = y;
+                }
+            } else if (state == ST_PAUSED) {
+                handlePauseMenuTap(x, y);
+            } else if (state == ST_REVIVE) {
+                handleReviveTap(x, y);
+            } else if (state == ST_SHOP) {
+                if (shopMenu) {
+                    handleShopTap(x, y);
+                } else if (movePid == -1) {   // 接近阶段:拖动战机飞入光圈
+                    movePid = pid;
+                    lastTx = x;
+                    lastTy = y;
+                }
+            } else {
+                handleGameOverTap(x, y);
             }
         }
-        return true;
+    }
+
+    public void pointerDragged(int pid, float mx, float my) {
+        synchronized (lock) {
+            if (!inited || pid != movePid) return;
+            if (((state == ST_PLAYING && playerDeathT <= 0) || (state == ST_SHOP && !shopMenu)) && movePid != -1) {
+                if (controlMode == 1) {
+                    // 跟随手指:战机吸附在手指上方
+                    float tx = mx;
+                    float ty = my - 130 * S;
+                    moveDxFrame += tx - player.x;
+                    player.x = tx;
+                    player.y = ty;
+                } else {
+                    // 相对拖动
+                    float dx = (mx - lastTx) * sensitivity;
+                    player.x += dx;
+                    player.y += (my - lastTy) * sensitivity;
+                    moveDxFrame += dx;
+                }
+                clampPlayer();
+                lastTx = mx;
+                lastTy = my;
+            }
+        }
+    }
+
+    public void pointerUp(int pid) {
+        synchronized (lock) {
+            if (pid == movePid) movePid = -1;
+        }
+    }
+
+    public void cancelInput() {
+        synchronized (lock) {
+            movePid = -1;
+            pendingBomb = false;
+            moveDxFrame = 0;
+        }
     }
 
     private void clampPlayer() {
@@ -3195,7 +3131,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
             snd.play(SoundManager.CLICK);
             Context ctx = getContext();
             android.content.Intent it = new android.content.Intent(ctx, HelpActivity.class);
-            ctx.startActivity(it);
+            openActivity(it);
         } else if (pauseRects[4].contains(x, y)) {    // 保存并退出
             snd.play(SoundManager.CLICK);
             saveIfActive();
@@ -3214,26 +3150,16 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
     }
 
     private void finishActivity() {
-        Context c = getContext();
-        if (c instanceof Activity) {
-            ((Activity) c).finish();
+        if (context instanceof Activity) {
+            final Activity activity = (Activity) context;
+            activity.runOnUiThread(activity::finish);
         }
     }
 
-    /** 读取挖孔/刘海安全区高度,HUD 整体下移避开前置摄像头。 */
-    private void computeCutout() {
-        hudTop = 0;
-        if (Build.VERSION.SDK_INT >= 28) {
-            try {
-                WindowInsets wi = getRootWindowInsets();
-                if (wi != null) {
-                    DisplayCutout dc = wi.getDisplayCutout();
-                    if (dc != null) {
-                        hudTop = dc.getSafeInsetTop();
-                    }
-                }
-            } catch (Exception ignored) {
-            }
+    /** 引擎输入在 GL 线程执行,Android 页面切换交回主线程。 */
+    private void openActivity(final android.content.Intent intent) {
+        if (context instanceof Activity) {
+            ((Activity) context).runOnUiThread(() -> context.startActivity(intent));
         }
     }
 
@@ -4767,7 +4693,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
             } else snd.play(SoundManager.CLICK);
         } else if (shopRects[5].contains(x, y)) {     // 机库(局内换战机/僚机)
             snd.play(SoundManager.CLICK);
-            ctx.startActivity(new android.content.Intent(ctx, HangarActivity.class));
+            openActivity(new android.content.Intent(ctx, HangarActivity.class));
         } else if (shopRects[6].contains(x, y)) {     // 钻石兑换金币(20 钻 → 10000 金)
             if (Prefs.getDiamonds(ctx) >= EXCHANGE_DIAMONDS) {
                 Prefs.addDiamonds(ctx, -EXCHANGE_DIAMONDS);
@@ -4778,7 +4704,7 @@ public class GameView extends SurfaceView implements SurfaceHolder.Callback {
             snd.play(SoundManager.CLICK);
             android.content.Intent it = new android.content.Intent(ctx, PrebattleActivity.class);
             it.putExtra("shop", true);
-            ctx.startActivity(it);
+            openActivity(it);
         } else if (shopRects[8].contains(x, y)) {     // 维修回血(满血不可用)
             long price = repairPrice();
             if (hp < hpMax && price > 0 && Prefs.getCoins(ctx) >= price) {

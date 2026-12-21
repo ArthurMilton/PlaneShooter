@@ -1,14 +1,20 @@
 package com.planeshooter.game;
 
-import android.app.Activity;
 import android.os.Bundle;
+import android.os.Build;
+import android.view.View;
+import android.view.WindowManager;
 
-/** 游戏 Activity:承载 GameView,处理生命周期与返回键。 */
-public class GameActivity extends Activity {
+import com.badlogic.gdx.backends.android.AndroidApplication;
+import com.badlogic.gdx.backends.android.AndroidApplicationConfiguration;
+import com.planeshooter.game.engine.PlaneShooterGame;
+
+/** Android 宿主:libGDX 承载战斗,Android 页面继续承载菜单与机库。 */
+public class GameActivity extends AndroidApplication {
 
     public static final String EXTRA_CONTINUE = "continue";
 
-    private GameView gameView;
+    private PlaneShooterGame game;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,8 +27,27 @@ public class GameActivity extends Activity {
         boolean cont = recreated || getIntent().getBooleanExtra(EXTRA_CONTINUE, false);
         Prefs.SaveData save = cont ? Prefs.loadGame(this) : null;
         // 重建恢复时以"暂停"状态进入,玩家点继续才开打
-        gameView = new GameView(this, save, recreated && save != null);
-        setContentView(gameView);
+        game = new PlaneShooterGame(this, save, recreated && save != null);
+        AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
+        config.useAccelerometer = false;
+        config.useCompass = false;
+        config.useGyroscope = false;
+        config.disableAudio = true; // Existing synthesized SoundManager remains in charge.
+        config.depth = 0;
+        config.stencil = 0;
+        config.renderUnderCutout = true;
+        config.useImmersiveMode = true;
+        View engineView = initializeForView(game, config);
+        setContentView(engineView);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        if (Build.VERSION.SDK_INT >= 28) {
+            engineView.setOnApplyWindowInsetsListener((view, insets) -> {
+                game.setSafeInsetTop(insets.getDisplayCutout() == null
+                        ? 0 : insets.getDisplayCutout().getSafeInsetTop());
+                return insets;
+            });
+            engineView.requestApplyInsets();
+        }
     }
 
     @Override
@@ -40,16 +65,15 @@ public class GameActivity extends Activity {
 
     @Override
     protected void onPause() {
-        super.onPause();
         SoundManager.get(this).stopMusic();
-        // 切后台:自动暂停并保存进度
-        gameView.onActivityPause();
+        // AndroidApplication waits for ApplicationListener.pause() to save on the GL thread.
+        super.onPause();
     }
 
     @Override
     public void onBackPressed() {
-        if (!gameView.handleBack()) {
-            super.onBackPressed();
-        }
+        postRunnable(() -> game.handleBack());
     }
+
+    PlaneShooterGame getGame() { return game; }
 }
