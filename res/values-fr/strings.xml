@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">Début dans %1$s s</string>
+    <string name="splash_skip">Toucher pour passer</string>
+
+    <!-- 通用 -->
+    <string name="back">Retour</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="need_coins">Il manque %1$s pièces</string>
+    <string name="need_diamonds">Il manque %1$s diamants</string>
+    <string name="exchange_title">Échanger des diamants</string>
+    <string name="exchange_message">%1$s diamants → %2$s pièces</string>
+    <string name="exchange_ok">Échanger</string>
+    <string name="menu_best">Meilleur score : %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">Continuer</string>
+    <string name="menu_new">Nouvelle partie</string>
+    <string name="menu_hangar">Hangar</string>
+    <string name="menu_scores">Meilleurs scores</string>
+    <string name="menu_settings">Paramètres</string>
+    <string name="menu_help">Aide</string>
+    <string name="newgame_title">Nouvelle partie</string>
+    <string name="newgame_message">Vous avez une partie en cours. En commencer une nouvelle l’effacera. Continuer ?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_language">Langue</string>
+    <string name="language_system">Langue du système</string>
+    <string name="settings_feedback">Son et vibrations</string>
+    <string name="settings_sound">Effets sonores</string>
+    <string name="settings_music">Musique</string>
+    <string name="settings_vibrate">Vibrations</string>
+    <string name="settings_difficulty">Difficulté (pour les nouvelles parties)</string>
+    <string name="difficulty_easy">Facile</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Difficile</string>
+    <string name="settings_control">Commandes (modifiables aussi en pause)</string>
+    <string name="control_relative">Glissé relatif</string>
+    <string name="control_follow">Suivre le doigt</string>
+    <string name="settings_sensitivity">Sensibilité (glissé relatif uniquement)</string>
+    <string name="settings_hint">Astuce : faites glisser le doigt n’importe où sur l’écran pour piloter. Plus la sensibilité est élevée, plus le vaisseau est rapide.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">Hangar</string>
+    <string name="tab_ships">Vaisseaux</string>
+    <string name="tab_wings">Ailiers</string>
+    <string name="stat_attack">ATQ</string>
+    <string name="stat_hp">PV</string>
+    <string name="stat_slots">Ailiers</string>
+    <string name="in_use">En service</string>
+    <string name="owned">Possédé</string>
+    <string name="owned_count">Possédés\u00A0: %1$s</string>
+    <string name="buy_equip">Acheter et équiper</string>
+    <string name="change">Changer</string>
+    <string name="hangar_hint">Le changement de vaisseau ou d’ailiers s’applique en nouvelle partie ou à la station de ravitaillement. Les PV des ailiers dépendent de leur type : les plus chers sont les plus résistants.</string>
+    <string name="hangar_equip">Équiper</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">ATQ %1$s · PV %2$s · Ailiers %3$s</string>
+    <string name="ship_falcon">Faucon</string>
+    <string name="ship_flame">Flamme écarlate</string>
+    <string name="ship_thunder">Tonnerre</string>
+    <string name="ship_phantom">Fantôme</string>
+    <string name="ship_flagship">Amiral galactique</string>
+    <string name="ship_annihilator">Annihilateur</string>
+    <string name="ship_fortress">Bombardier forteresse</string>
+    <string name="ship_falcon_desc">Tirs droits et obliques, équilibré</string>
+    <string name="ship_flame_desc">Canons multiples resserrés, cadence très élevée</string>
+    <string name="ship_thunder_desc">Canon électromagnétique lourd : peu de tirs, mais ils font mal (dégâts x2 par tir, non perforant)</string>
+    <string name="ship_phantom_desc">Large tir en éventail, idéal pour nettoyer l’écran</string>
+    <string name="ship_flagship_desc">Large mur de tirs + tirs obliques sur les flancs</string>
+    <string name="ship_annihilator_desc">Canon à ondes qui transperce tous les ennemis (dégâts x2)</string>
+    <string name="ship_fortress_desc">Rangées de tirs lourds (dégâts x2) + salves de missiles guidés (4 au niveau de tir max), 4 emplacements d’ailiers</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">Traque verrouillée</string>
+    <string name="skill_flame">Jet en fusion</string>
+    <string name="skill_thunder">Surcharge orageuse</string>
+    <string name="skill_phantom">Clones fantômes</string>
+    <string name="skill_flagship">Barrage stellaire</string>
+    <string name="skill_annihilator">Rayon d’annihilation</string>
+    <string name="skill_fortress">Tapis de bombes</string>
+    <string name="skill_falcon_desc">Un flot continu de plumes tranchantes guidées qui pourchassent chaque ennemi à l’écran</string>
+    <string name="skill_flame_desc">Un cône de flammes couvre la moitié de l’écran et brûle les ennemis en continu</string>
+    <string name="skill_thunder_desc">Aucun tir, mais des éclairs en chaîne qui bondissent sans cesse entre tous les ennemis</string>
+    <string name="skill_phantom_desc">Deux reflets apparaissent à vos côtés (les ailiers s’écartent) et tirent en même temps que vous</string>
+    <string name="skill_flagship_desc">Un mur de tirs sur toute la largeur de l’écran</string>
+    <string name="skill_annihilator_desc">Un laser géant jaillit du nez et transperce tout</string>
+    <string name="skill_fortress_desc">24 missiles guidés par seconde en formation 8×3, avec explosion de zone à l’impact</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">Ailier canon</string>
+    <string name="wing_spread">Ailier dispersion</string>
+    <string name="wing_missile">Ailier missile</string>
+    <string name="wing_beam">Ailier laser</string>
+    <string name="wing_arc">Ailier électrique</string>
+    <string name="wing_piercer">Ailier perforant</string>
+    <string name="wing_gun_desc">Tir droit, dégâts réguliers</string>
+    <string name="wing_spread_desc">Tir triple en éventail, zone plus large</string>
+    <string name="wing_missile_desc">Missiles guidés, verrouillage automatique</string>
+    <string name="wing_beam_desc">Laser de 1 s toutes les 4 s environ ; il bloque les tirs ennemis</string>
+    <string name="wing_arc_desc">Éclair en chaîne qui frappe jusqu’à 3 ennemis</string>
+    <string name="wing_piercer_desc">Canon lourd qui transperce tous les ennemis (dégâts x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">Frelon rouge</string>
+    <string name="boss_small_1">Scorpion venimeux</string>
+    <string name="boss_small_2">Outre-tombe</string>
+    <string name="boss_small_3">Mâchoire de fer</string>
+    <string name="boss_small_4">Requin enragé</string>
+    <string name="boss_small_5">Dévoreur d’étoiles</string>
+    <string name="boss_small_6">Ombre noire</string>
+    <string name="boss_small_7">Faucon sanglant</string>
+    <string name="boss_small_8">Général locuste</string>
+    <string name="boss_small_9">Déchire-ciel</string>
+    <string name="boss_big_0">Colosse apocalyptique</string>
+    <string name="boss_big_1">Seigneur des abysses</string>
+    <string name="boss_big_2">Tyran des cieux</string>
+    <string name="boss_big_3">Roi démon infernal</string>
+    <string name="boss_big_4">Vaisseau-mère du néant</string>
+    <string name="boss_big_5">Dieu de la foudre</string>
+    <string name="boss_big_6">Héraut de la mort</string>
+    <string name="boss_big_7">Titan stellaire</string>
+    <string name="boss_big_8">Jugement dernier</string>
+    <string name="boss_big_9">Roi de l’annihilation</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">Préparation au combat</string>
+    <string name="prebattle_sub">Dépensez vos diamants avant chaque partie. Les bonus valent pour cette partie seulement et sont perdus si vous recommencez.</string>
+    <string name="basic_title">Équipement de base</string>
+    <string name="basic_sub">Améliorations contre des diamants (effet immédiat)</string>
+    <string name="prebattle_fight">Au combat !</string>
+    <string name="level_label">Niveau</string>
+    <string name="level_max">Niveau max</string>
+    <string name="up_fire">Puissance initiale</string>
+    <string name="up_fire_desc">Niveau de tir de départ +1</string>
+    <string name="up_armor">Blindage renforcé</string>
+    <string name="up_armor_desc">PV max +25</string>
+    <string name="up_bomb">Soute à bombes</string>
+    <string name="up_bomb_desc">Bombes au départ +1</string>
+    <string name="up_magnet">Aimant à pièces</string>
+    <string name="up_magnet_desc">Attire pièces et objets de plus loin</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">Dégâts des armes</string>
+    <string name="up_damage_desc" formatted="false">Dégâts de toutes les armes +10 %, sans limite</string>
+    <string name="up_damage_bonus">(dégâts +%1$s %%)</string>
+    <string name="upgrade_title">Améliorer le vaisseau</string>
+    <string name="upgrade_hint">Abattez des ennemis pour gagner des pièces. Les améliorations s’appliquent aux nouvelles parties.</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">Meilleurs scores</string>
+    <string name="scores_clear">Effacer les scores</string>
+    <string name="scores_clear_message">Effacer tous les meilleurs scores ? Cette action est irréversible.</string>
+    <string name="scores_clear_ok">Effacer</string>
+    <string name="scores_empty">Aucun score pour l’instant\nLancez une partie et faites votre premier score !</string>
+    <string name="scores_score">Score</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">Vague %1$s</string>
+    <string name="hud_combo">Combo</string>
+    <string name="hud_wings">Ailiers ×%1$s</string>
+    <string name="hud_overdrive">⚡ Surrégime %1$s s</string>
+    <string name="hud_ult_charge">⚠ Laser en charge</string>
+    <string name="hud_warning">ALERTE !</string>
+    <string name="hud_mini_boss">MINI-BOSS</string>
+    <string name="hud_phase_two">Phase 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">Diamants +%1$s</string>
+    <string name="pop_shield_break">Bouclier brisé !</string>
+    <string name="pop_fire_up">Puissance accrue !</string>
+    <string name="pop_overdrive">SURRÉGIME !!</string>
+    <string name="pop_wing">Ailiers +2</string>
+    <string name="pop_skill">Compétence +1</string>
+    <string name="pop_bomb">Bombe +1</string>
+    <string name="pop_shield">Bouclier activé !</string>
+    <string name="pop_repair">Réparation +%1$s</string>
+    <string name="pop_revive">De retour !</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_restart">Recommencer</string>
+    <string name="help_title">Aide</string>
+    <string name="pause_save_exit">Sauver et quitter</string>
+    <string name="pause_hint">Le changement de commandes est immédiat · La progression est sauvegardée quand vous quittez</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">Entrez dans l’anneau pour vous ravitailler</string>
+    <string name="shop_title">Ravitaillement</string>
+    <string name="shop_bomb">Puissance bombe</string>
+    <string name="shop_unlock">Dès la vague 20</string>
+    <string name="shop_wing">Acheter ailiers</string>
+    <string name="shop_skill">Acheter S</string>
+    <string name="shop_duration">Durée S</string>
+    <string name="shop_continue">Reprendre le combat</string>
+    <string name="repair">Réparer</string>
+    <string name="run_stats">Cette partie</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">VAISSEAU ABATTU</string>
+    <string name="revive_left">Résurrections restantes : %1$s / %2$s</string>
+    <string name="revive_bank">Vos diamants : %1$s</string>
+    <string name="revive_button">Revivre (%1$s diamants)</string>
+    <string name="revive_give_up">Abandonner, voir le bilan</string>
+    <string name="revive_hint">Vous revenez avec tous vos PV et 3 secondes d’invincibilité</string>
+
+    <!-- 结算 -->
+    <string name="over_title">PARTIE TERMINÉE</string>
+    <string name="over_new_record">★ Nouveau record ! ★</string>
+    <string name="over_best">"Record  %1$s"</string>
+    <string name="over_wave">Vague %1$s atteinte</string>
+    <string name="over_again">Rejouer</string>
+    <string name="over_menu">Menu principal</string>
+    <string name="stat_kills">Abattus</string>
+    <string name="stat_max_combo">Combo max</string>
+    <string name="stat_time">Temps</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 Commandes</string>
+    <string name="help_controls_body" formatted="false">Faites glisser le doigt n’importe où sur l’écran pour piloter. Le vaisseau tire automatiquement.\n\nDeux modes de commande (modifiables à tout moment dans les paramètres ou le menu pause) :\n· Glissé relatif — le vaisseau reproduit les mouvements du doigt ; sensibilité réglable.\n· Suivre le doigt — le vaisseau reste juste au-dessus du doigt et va là où vous pointez.\n\nBouton bombe (en bas à gauche) : efface tous les tirs ennemis, inflige de lourds dégâts à tous les ennemis à l’écran et retire à un boss 60 à 75 % de ses PV max ! Il se recharge ensuite en 5 secondes (compte à rebours sur le bouton). Il est grisé pendant l’entrée d’un boss et sa transformation en phase 2. La puissance des bombes baisse légèrement au fil des vagues, mais vous pouvez l’augmenter sans limite avec « Puissance bombe » à la station de ravitaillement. Vous pouvez stocker autant de bombes que vous voulez.</string>
+    <string name="help_items_title">🎁 Objets</string>
+    <string name="help_items_body" formatted="false">"Les ennemis abattus peuvent lâcher des objets. Dès qu’un objet est à portée d’attraction, il vient forcément à vous :\n· P (bleu) — niveau de tir +1, 5 au maximum. Le niveau 3 débloque les missiles guidés, le niveau 5 les tire par deux.\n  Au niveau max, ramassez un autre P pour passer en Surrégime pendant 6 secondes : votre cadence de tir explose !\n· B (orange) — bombe +1.\n· W (cyan) — ailiers +2.\n· H (vert) — réparation d’urgence, rend 40 % des PV max (garanti toutes les 4 à 7 vagues).\n· D (bleu) — bouclier : dès le contact, il protège toute la formation (vaisseau + ailiers) pendant 6 secondes. Les tirs ennemis qui le touchent sont absorbés (garanti toutes les 2 à 3 vagues).\n· S (violet) — compétence (voir plus bas).\n· Diamant (gemme cyan) — monnaie rare (10 à 20 garantis toutes les 3 à 6 vagues), utilisée pour la préparation au combat et les résurrections.\n\nLes objets comme P/W/B/S/D rebondissent sur les bords de l’écran et ne disparaissent jamais. Les pièces qui sortent de l’écran sont perdues.\nChaque coup reçu vous coûte des PV et 1 niveau de tir, mais efface les tirs proches (2 secondes d’invincibilité)."</string>
+    <string name="help_wingmen_title">✈️ Ailiers</string>
+    <string name="help_wingmen_body">Les ennemis abattus peuvent lâcher des objets W. Chacun donne +2 ailiers (réserve affichée en bas de l’écran).\nLes ailiers occupent automatiquement les emplacements du vaisseau (2 sur un vaisseau normal, 4 sur le Bombardier forteresse : un de chaque côté, plus un en haut à gauche et un en haut à droite).\n\nChaque ailier a ses propres PV, fixés par son type : les meilleurs types sont plus résistants. Aucune barre de PV n’est affichée. À zéro, l’ailier explose et il est retiré de la réserve ; un autre le remplace peu après s’il en reste. Si votre vaisseau est abattu, tous les ailiers en vol sont détruits et perdus avec lui !\n\nLes types d’ailiers s’achètent et se changent dans le Hangar : Canon (tir droit) / Dispersion (tir triple en éventail) / Missile (verrouillage automatique) / Laser (tire 1 seconde toutes les 4 secondes environ et bloque les tirs ennemis) / Électrique (éclair en chaîne, jusqu’à 3 ennemis) / Perforant (obus lourds qui transpercent tous les ennemis).\nLes tirs des ailiers gardent toujours leur propre couleur, quel que soit votre vaisseau.</string>
+    <string name="help_hangar_title">🛩 Hangar</string>
+    <string name="help_hangar_body">7 vaisseaux sont disponibles (les 4 premiers en pièces, les 3 derniers en diamants). Plus un vaisseau est cher, plus il est puissant (les PV max varient aussi), et chacun a son propre type de tir :\n· Faucon (de départ) — tirs droits et obliques, équilibré.\n· Flamme écarlate — canons multiples resserrés, cadence très élevée.\n· Tonnerre — canon électromagnétique lourd : peu de tirs, mais ils font mal (dégâts x2 par tir, non perforant).\n· Fantôme — large tir en éventail, idéal pour nettoyer l’écran.\n· Amiral galactique — large mur de tirs + tirs obliques sur les flancs.\n· Bombardier forteresse — rangées de tirs lourds (dégâts x2) + salves de missiles guidés (4 au niveau de tir max), 4 emplacements d’ailiers.\n· Annihilateur — canon à ondes qui transperce tous les ennemis (dégâts x2).\nLe changement de vaisseau ou d’ailiers prend effet en nouvelle partie ou à la station de ravitaillement. En changeant de vaisseau, vous gardez le même pourcentage de PV. Si vous continuez une partie, vous retrouvez les PV que vous aviez en quittant.</string>
+    <string name="help_life_title">❤️ PV et résurrection</string>
+    <string name="help_life_body" formatted="false">Votre vaisseau a des PV (la base dépend du vaisseau ; « Blindage renforcé » augmente le maximum) :\n· Tirs des ennemis normaux : 10 à 25 % des PV max.\n· Tirs de boss : 20 à 50 % des PV max.\n· Laser perforant de boss (attaque ultime) : au moindre contact, vous perdez tous vos PV !\n· Collision avec un ennemi : environ 20 à 30 % (50 % pour un boss ; les épaves en train d’exploser sont inoffensives).\nCes chiffres valent pour le vaisseau de départ avec 100 PV. Plus vos PV max sont élevés, plus la part perdue est faible : le blindage au maximum vous rend environ 20 % plus résistant, le meilleur vaisseau environ 40 %.\n\nQuand votre vaisseau est abattu, il explose pendant environ 1,5 seconde, puis l’écran de résurrection apparaît une fois la fumée dissipée. Vous pouvez revivre contre des diamants, 4 fois par partie au maximum, pour un coût croissant : 20 → 40 → 80 → 160 diamants. Vous revenez avec tous vos PV et 3 secondes d’invincibilité. Vous pouvez aussi abandonner et passer directement au bilan. Le nombre de résurrections utilisées est sauvegardé avec la partie. Si vous quittez sur l’écran de résurrection, vous y reviendrez en continuant la partie.</string>
+    <string name="help_money_title">💰 Pièces, diamants et améliorations</string>
+    <string name="help_money_body" formatted="false">Les ennemis abattus lâchent trois sortes de pièces : bronze = 1 (toujours) / argent = 10 (50 %) / or = 100 (30 %). Les boss lâchent toujours beaucoup de pièces. Toute pièce à portée de l’aimant est forcément ramassée.\n\n[Diamants] Monnaie rare (10 à 20 garantis toutes les 3 à 6 vagues), qui sert à :\n· la « Préparation au combat », après avoir touché « Nouvelle partie » — achetez des améliorations : Puissance initiale / Blindage renforcé / Soute à bombes / Aimant à pièces (à partir de 30 diamants, prix croissant ; remises à zéro à chaque partie ; « Recommencer » vous ramène aussi ici).\n· ressusciter votre vaisseau.\n\n[Pièces] Elles se dépensent pendant la partie, uniquement à la station de ravitaillement (voir plus bas). La difficulté modifie vos gains de pièces : Facile -20 %, Difficile +30 %.</string>
+    <string name="help_combo_title">🔥 Combo</string>
+    <string name="help_combo_body">Abattez des ennemis à la suite pour monter votre combo et multiplier votre score :\n· combo de 8 → x1.5\n· combo de 20 → x2\n· combo de 40 → x3\nLe combo retombe à zéro après 3 secondes sans abattre d’ennemi ou si vous êtes touché.</string>
+    <string name="help_enemies_title">👾 Guide des ennemis</string>
+    <string name="help_enemies_body">· Petit chasseur rouge — pique à toute vitesse ; vous vise dans les vagues avancées.\n· Escadrille cyan — surgit en groupe par les côtés, en trajectoires courbes.\n· Kamikaze jaune — vous verrouille d’abord (ligne rouge d’alerte), puis fonce à pleine vitesse. Écartez-vous vite !\n· Chasseur moyen orange — tire en vous visant.\n· Gros vaisseau violet — tir triple en éventail, beaucoup de PV.\n· Mouilleur de mines olive (dès la vague 8) — traverse l’écran en semant des mines flottantes qui finissent par exploser en éclats.\n· Vaisseau à bouclier turquoise (dès la vague 12) — brisez d’abord son bouclier d’énergie pour pouvoir l’endommager.\n· Mini-boss (vagues 5/15/25…) — une seule barre de PV. Chaque boss a sa forme, son nom et ses tirs, et leur ordre change à chaque partie.\n· Grand boss (vagues 10/20/30…) — une barre de PV bleue par-dessus une rouge. Videz la bleue (phase 1) pour révéler la rouge → le boss revient au centre et passe en phase 2 (il se hérisse de pointes, accélère, lance plus souvent son attaque ultime et ajoute des doubles spirales).\n\nTous les boss : deux alertes sonores annoncent leur arrivée. Pendant leur entrée, le boss et vous êtes invincibles (les tirs restants vous traversent), puis le combat commence. Le boss attaque en se déplaçant autour du centre et charge régulièrement (ligne rouge d’alerte) un laser perforant — le toucher est mortel, esquivez sur le côté ! Une fois vaincu, le boss explose, et la station de ravitaillement arrive peu après.</string>
+    <string name="help_skill_title">⚡ Compétences S</string>
+    <string name="help_skill_body">Chaque vaisseau a sa propre compétence S (bouton en bas à droite). Une fois activée, elle remplace vos tirs par une attaque dévastatrice (environ 5 fois les dégâts normaux, 2 fois pour les clones du Fantôme ; elle profite aussi de l’amélioration « Dégâts des armes » de la station de ravitaillement). Votre vaisseau et vos ailiers sont invincibles pendant toute sa durée.\nElle dure 6 secondes au départ et s’améliore à la station de ravitaillement : 6→8→10→12→14→16→20 secondes (de plus en plus cher).\nUne compétence tombe à coup sûr toutes les 3 à 6 vagues (2 au maximum en attente à l’écran). Vous pouvez aussi en acheter à la station de ravitaillement et en garder jusqu’à 5.\n\n· Faucon · Traque verrouillée — un flot continu de plumes tranchantes guidées qui pourchassent chaque ennemi à l’écran.\n· Flamme écarlate · Jet en fusion — un cône de flammes couvre la moitié de l’écran et brûle les ennemis en continu.\n· Tonnerre · Surcharge orageuse — aucun tir, mais des éclairs en chaîne qui bondissent sans cesse entre tous les ennemis.\n· Fantôme · Clones fantômes — deux reflets apparaissent à vos côtés (les ailiers s’écartent) et tirent en même temps que vous.\n· Amiral galactique · Barrage stellaire — un mur de tirs sur toute la largeur de l’écran.\n· Annihilateur · Rayon d’annihilation — un laser géant jaillit du nez et transperce tout.\n· Bombardier forteresse · Tapis de bombes — 24 missiles guidés par seconde en formation 8×3, avec explosion de zone à l’impact.\n\nÀ savoir : ramasser un P au niveau de tir max déclenche 6 secondes de Surrégime. Le canon principal et les ailiers infligent le double de dégâts (x2) et tirent plus vite (pendant le Surrégime, l’Ailier laser tire en continu et l’Ailier électrique frappe plus souvent).</string>
+    <string name="help_shop_title">🚢 Station de ravitaillement (porte-avions)</string>
+    <string name="help_shop_body" formatted="false">Un porte-avions allié arrive toutes les 10 vagues jusqu’à la vague 80, puis toutes les 5 vagues. Entrez dans son anneau pour vous ravitailler. Il repart si vous n’entrez pas dans les 8 secondes ou si vous touchez « Reprendre le combat ».\n\nVous y dépensez les pièces gagnées pendant la partie (effet immédiat) :\n· Puissance bombe (dès la vague 20, sans limite)\n· Ailiers +2 (le prix monte avec votre réserve et baisse après des pertes)\n· Achat de S (affiche MAX à 5 ; le prix redescend quand vous en utilisez)\n· Durée S (6→20 secondes)\n· Dégâts des armes (sans limite, +10 % par niveau)\n· Réparation (prix selon les PV manquants : moins vous en avez, plus c’est cher ; indisponible si vos PV sont au max)\n· Hangar / échange de diamants / équipement de base (améliorations immédiates en diamants)</string>
+    <string name="help_difficulty_title">📈 Difficulté croissante</string>
+    <string name="help_difficulty_body">À chaque vague, les ennemis et les boss gagnent un peu de PV et leurs tirs accélèrent (jusqu’à une limite). Utilisez bien vos améliorations, vos ailiers et vos bombes pour aller plus loin.</string>
+    <string name="help_save_title">💾 Progression et sauvegarde</string>
+    <string name="help_save_body">La partie est sauvegardée automatiquement au début de chaque vague, mais aussi quand vous choisissez « Sauver et quitter » dans le menu pause ou que vous passez à une autre appli.\nS’il existe une sauvegarde, le menu principal affiche un bouton « Continuer » qui reprend à la vague sauvegardée.\nÀ la fin de la partie, la sauvegarde est supprimée et votre score rejoint les meilleurs scores (top 10).</string>
+</resources>

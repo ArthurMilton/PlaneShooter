@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">Mulai dalam %1$s detik</string>
+    <string name="splash_skip">Ketuk layar untuk lewati</string>
+
+    <!-- 通用 -->
+    <string name="back">Kembali</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Batal</string>
+    <string name="need_coins">Kurang %1$s koin</string>
+    <string name="need_diamonds">Kurang %1$s berlian</string>
+    <string name="exchange_title">Tukar berlian</string>
+    <string name="exchange_message">%1$s berlian → %2$s koin</string>
+    <string name="exchange_ok">Tukar</string>
+    <string name="menu_best">Skor terbaik: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">Lanjutkan</string>
+    <string name="menu_new">Game Baru</string>
+    <string name="menu_hangar">Hanggar</string>
+    <string name="menu_scores">Skor Tertinggi</string>
+    <string name="menu_settings">Pengaturan</string>
+    <string name="menu_help">Bantuan</string>
+    <string name="newgame_title">Mulai game baru</string>
+    <string name="newgame_message">Masih ada permainan yang belum selesai. Memulai game baru akan menghapus progresnya. Lanjutkan?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_system">Ikuti sistem</string>
+    <string name="settings_feedback">Suara &amp; getaran</string>
+    <string name="settings_sound">Efek suara</string>
+    <string name="settings_music">Musik latar</string>
+    <string name="settings_vibrate">Getaran</string>
+    <string name="settings_difficulty">Tingkat kesulitan (berlaku di game baru)</string>
+    <string name="difficulty_easy">Mudah</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Sulit</string>
+    <string name="settings_control">Kontrol (bisa juga diganti di menu jeda)</string>
+    <string name="control_relative">Geser relatif</string>
+    <string name="control_follow">Ikuti jari</string>
+    <string name="settings_sensitivity">Sensitivitas (hanya untuk Geser relatif)</string>
+    <string name="settings_hint">Tips: geser jari di mana saja pada layar untuk menerbangkan pesawat. Makin tinggi sensitivitas, makin cepat pesawat bergerak.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">Hanggar</string>
+    <string name="tab_ships">Pesawat</string>
+    <string name="tab_wings">Pengawal</string>
+    <string name="stat_attack">ATK</string>
+    <string name="stat_hp">HP</string>
+    <string name="stat_slots">Slot pengawal</string>
+    <string name="in_use">Dipakai</string>
+    <string name="owned">Dimiliki</string>
+    <string name="owned_count">Dimiliki: %1$s</string>
+    <string name="buy_equip">Beli dan pasang</string>
+    <string name="change">Ganti</string>
+    <string name="hangar_hint">Pergantian pesawat/pengawal berlaku di game baru atau di stasiun pasokan. HP pengawal tergantung jenisnya: makin mahal, makin tangguh.</string>
+    <string name="hangar_equip">Pasang</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">ATK %1$s · HP %2$s · Slot pengawal %3$s</string>
+    <string name="ship_falcon">Elang</string>
+    <string name="ship_flame">Kobaran Merah</string>
+    <string name="ship_thunder">Guntur</string>
+    <string name="ship_phantom">Siluman</string>
+    <string name="ship_flagship">Kapal Utama Galaksi</string>
+    <string name="ship_annihilator">Pemusnah</string>
+    <string name="ship_fortress">Pengebom Benteng</string>
+    <string name="ship_falcon_desc">Tembakan lurus dan miring yang seimbang</string>
+    <string name="ship_flame_desc">Meriam multilaras yang rapat dengan kecepatan tembak sangat tinggi</string>
+    <string name="ship_thunder_desc">Railgun berat: jarang menembak, tetapi sakit (damage x2 per tembakan, tidak menembus)</string>
+    <string name="ship_phantom_desc">Tembakan kipas yang lebar, jagonya membersihkan gerombolan</string>
+    <string name="ship_flagship_desc">Dinding peluru lebar + tembakan miring dari kedua sayap</string>
+    <string name="ship_annihilator_desc">Meriam gelombang yang menembus semua musuh (damage x2)</string>
+    <string name="ship_fortress_desc">Deretan peluru berat (damage x2) + banyak rudal pelacak (4 di level tembakan maksimal), 4 slot pengawal</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">Kunci &amp; Buru</string>
+    <string name="skill_flame">Semburan Lava</string>
+    <string name="skill_thunder">Amukan Badai Petir</string>
+    <string name="skill_phantom">Klon Bayangan</string>
+    <string name="skill_flagship">Hujan Peluru Bintang</string>
+    <string name="skill_annihilator">Sinar Pemusnah</string>
+    <string name="skill_fortress">Pengeboman Karpet</string>
+    <string name="skill_falcon_desc">Terus menembakkan bilah bulu pelacak yang mengejar semua musuh di layar</string>
+    <string name="skill_flame_desc">Kerucut api dari moncong pesawat yang memenuhi setengah layar dan terus membakar</string>
+    <string name="skill_thunder_desc">Tanpa peluru, hanya petir berantai yang terus menyambar semua musuh berulang kali</string>
+    <string name="skill_phantom_desc">Memanggil dua kembaran di kedua sisi (pengawal bergeser ke luar), lalu ketiganya menembak serentak</string>
+    <string name="skill_flagship_desc">Dinding peluru selebar layar</string>
+    <string name="skill_annihilator_desc">Pilar laser raksasa dari moncong pesawat yang menembus segalanya</string>
+    <string name="skill_fortress_desc">24 rudal pelacak per detik dalam formasi 8×3 yang meledak di area sekitar sasaran</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">Pengawal Meriam</string>
+    <string name="wing_spread">Pengawal Sebar</string>
+    <string name="wing_missile">Pengawal Rudal</string>
+    <string name="wing_beam">Pengawal Laser</string>
+    <string name="wing_arc">Pengawal Petir</string>
+    <string name="wing_piercer">Pengawal Penembus</string>
+    <string name="wing_gun_desc">Tembakan lurus dengan damage stabil</string>
+    <string name="wing_spread_desc">Tembakan tiga arah, jangkauan lebih luas</string>
+    <string name="wing_missile_desc">Rudal pelacak yang mengunci musuh otomatis</string>
+    <string name="wing_beam_desc">Menembakkan laser 1 detik setiap sekitar 4 detik; laser menahan peluru musuh</string>
+    <string name="wing_arc_desc">Petir berantai yang menyambar hingga 3 musuh</string>
+    <string name="wing_piercer_desc">Meriam berat yang menembus semua musuh (damage x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">Tawon Merah</string>
+    <string name="boss_small_1">Kalajengking Beracun</string>
+    <string name="boss_small_2">Kegelapan Abadi</string>
+    <string name="boss_small_3">Rahang Besi</string>
+    <string name="boss_small_4">Hiu Ganas</string>
+    <string name="boss_small_5">Pelahap Bintang</string>
+    <string name="boss_small_6">Bayangan Hitam</string>
+    <string name="boss_small_7">Elang Darah</string>
+    <string name="boss_small_8">Jenderal Belalang</string>
+    <string name="boss_small_9">Pembelah Langit</string>
+    <string name="boss_big_0">Kolosus Kiamat</string>
+    <string name="boss_big_1">Penguasa Jurang Maut</string>
+    <string name="boss_big_2">Tiran Angkasa</string>
+    <string name="boss_big_3">Raja Iblis Neraka</string>
+    <string name="boss_big_4">Kapal Induk Kehampaan</string>
+    <string name="boss_big_5">Dewa Perang Guntur</string>
+    <string name="boss_big_6">Utusan Maut</string>
+    <string name="boss_big_7">Titan Lautan Bintang</string>
+    <string name="boss_big_8">Penghakiman Terakhir</string>
+    <string name="boss_big_9">Raja Kemusnahan</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">Persiapan Tempur</string>
+    <string name="prebattle_sub">Pakai berlian sebelum tiap permainan. Hanya berlaku untuk permainan ini dan direset saat mulai ulang.</string>
+    <string name="basic_title">Pasokan Dasar</string>
+    <string name="basic_sub">Perkuat pesawat dengan berlian di sini (langsung berlaku)</string>
+    <string name="prebattle_fight">Mulai Tempur</string>
+    <string name="level_label">Level</string>
+    <string name="level_max">Maksimal</string>
+    <string name="up_fire">Daya Tembak Awal</string>
+    <string name="up_fire_desc">Level tembakan awal +1</string>
+    <string name="up_armor">Penguatan Armor</string>
+    <string name="up_armor_desc">HP maksimal +25</string>
+    <string name="up_bomb">Rak Bom</string>
+    <string name="up_bomb_desc">Bom awal +1</string>
+    <string name="up_magnet">Magnet Koin</string>
+    <string name="up_magnet_desc">Menarik koin dan item dari jarak lebih jauh</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">Damage Senjata</string>
+    <string name="up_damage_desc" formatted="false">Damage semua senjata +10%, bisa ditingkatkan tanpa batas</string>
+    <string name="up_damage_bonus">(damage +%1$s%%)</string>
+    <string name="upgrade_title">Tingkatkan Pesawat</string>
+    <string name="upgrade_hint">Dapatkan koin dengan menembak jatuh musuh. Peningkatan berlaku di game baru.</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">Skor Tertinggi</string>
+    <string name="scores_clear">Hapus semua skor</string>
+    <string name="scores_clear_message">Hapus semua skor tertinggi? Tindakan ini tidak bisa dibatalkan.</string>
+    <string name="scores_clear_ok">Hapus</string>
+    <string name="scores_empty">Belum ada skor\nAyo main dan cetak skor pertamamu!</string>
+    <string name="scores_score">Skor</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">Gelombang %1$s</string>
+    <string name="hud_combo">Kombo</string>
+    <string name="hud_wings">Pengawal ×%1$s</string>
+    <string name="hud_overdrive">⚡ Overdrive %1$s dtk</string>
+    <string name="hud_ult_charge">⚠ Mengisi laser</string>
+    <string name="hud_warning">PERINGATAN!</string>
+    <string name="hud_mini_boss">MINI BOSS</string>
+    <string name="hud_phase_two">Fase 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">Berlian +%1$s</string>
+    <string name="pop_shield_break">Perisai hancur!</string>
+    <string name="pop_fire_up">Daya tembak naik!</string>
+    <string name="pop_overdrive">OVERDRIVE!!</string>
+    <string name="pop_wing">Pengawal +2</string>
+    <string name="pop_skill">Skill +1</string>
+    <string name="pop_bomb">Bom +1</string>
+    <string name="pop_shield">Perisai aktif!</string>
+    <string name="pop_repair">Perbaikan +%1$s</string>
+    <string name="pop_revive">Bangkit lagi!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_restart">Mulai Ulang</string>
+    <string name="help_title">Bantuan</string>
+    <string name="pause_save_exit">Simpan &amp; Keluar</string>
+    <string name="pause_hint">Pergantian kontrol langsung berlaku · Progres disimpan otomatis saat keluar</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">Terbang ke lingkaran cahaya untuk mengisi pasokan</string>
+    <string name="shop_title">Stasiun Pasokan</string>
+    <string name="shop_bomb">Daya bom</string>
+    <string name="shop_unlock">Setelah gelombang 20</string>
+    <string name="shop_wing">Beli pengawal</string>
+    <string name="shop_skill">Beli S</string>
+    <string name="shop_duration">Durasi S</string>
+    <string name="shop_continue">Lanjut Bertempur</string>
+    <string name="repair">Perbaiki</string>
+    <string name="run_stats">Permainan ini</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">PESAWAT JATUH</string>
+    <string name="revive_left">Sisa kesempatan bangkit: %1$s / %2$s</string>
+    <string name="revive_bank">Berlianmu: %1$s</string>
+    <string name="revive_button">Bangkit (%1$s berlian)</string>
+    <string name="revive_give_up">Menyerah, lihat hasil</string>
+    <string name="revive_hint">Kamu kembali dengan HP penuh dan kebal selama 3 detik</string>
+
+    <!-- 结算 -->
+    <string name="over_title">GAME OVER</string>
+    <string name="over_new_record">★ Rekor baru! ★</string>
+    <string name="over_best">"Terbaik  %1$s"</string>
+    <string name="over_wave">Bertahan hingga gelombang %1$s</string>
+    <string name="over_again">Main Lagi</string>
+    <string name="over_menu">Menu Utama</string>
+    <string name="stat_kills">Musuh jatuh</string>
+    <string name="stat_max_combo">Kombo terbaik</string>
+    <string name="stat_time">Waktu</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 Kontrol</string>
+    <string name="help_controls_body" formatted="false">Geser jari di mana saja pada layar untuk menerbangkan pesawat. Pesawat menembak secara otomatis.\n\nAda dua mode kontrol (bisa diganti kapan saja di Pengaturan atau menu jeda):\n· Geser relatif — pesawat meniru gerakan jarimu; sensitivitasnya bisa diatur.\n· Ikuti jari — pesawat selalu berada tepat di atas jarimu dan terbang ke mana pun kamu menunjuk.\n\nTombol bom (kiri bawah): menyapu bersih semua peluru musuh, melukai parah semua musuh di layar, dan menguras HP boss sebesar 60%–75% dari HP maksimalnya! Setelah dipakai ada cooldown 5 detik (hitung mundurnya tampil di tombol). Bom tidak bisa dipakai saat boss sedang masuk atau berubah ke fase 2 (tombol menjadi abu-abu). Daya bom sedikit menurun seiring bertambahnya gelombang, tetapi bisa ditingkatkan tanpa batas lewat “Daya bom” di stasiun pasokan. Bom bisa disimpan sebanyak apa pun.</string>
+    <string name="help_items_title">🎁 Item</string>
+    <string name="help_items_body" formatted="false">"Musuh yang ditembak jatuh kadang menjatuhkan item. Begitu masuk jangkauan, item pasti terbang ke arahmu:\n· P (biru) — level tembakan naik, maksimal level 5. Level 3 membuka rudal pelacak, level 5 menembakkan dua sekaligus.\n  Ambil P lagi saat level sudah maksimal untuk masuk mode Overdrive selama 6 detik dengan kecepatan tembak luar biasa!\n· B (oranye) — bom +1.\n· W (biru muda) — pengawal +2.\n· H (hijau) — perbaikan darurat, memulihkan 40% HP maksimal (pasti jatuh setiap 4–7 gelombang).\n· D (biru) — perisai: langsung melindungi seluruh formasi (pesawat + pengawal) selama 6 detik. Peluru musuh yang mengenainya akan terserap dan lenyap (pasti jatuh setiap 2–3 gelombang).\n· S (ungu) — skill (lihat di bawah).\n· Berlian (permata biru muda) — mata uang premium (pasti jatuh 10–20 butir setiap 3–6 gelombang, untuk persiapan tempur dan bangkit lagi).\n\nItem seperti P/W/B/S/D memantul di tepi layar dan tidak pernah hilang. Koin yang jatuh keluar layar akan hilang.\nSetiap kali terkena serangan: HP berkurang, level tembakan turun 1, dan peluru di sekitarmu dibersihkan (kebal 2 detik)."</string>
+    <string name="help_wingmen_title">✈️ Pengawal</string>
+    <string name="help_wingmen_body">Musuh kadang menjatuhkan item W. Setiap W memberi +2 pengawal (jumlah stok tampil di bagian bawah layar).\nPengawal otomatis mengisi slot di pesawatmu (2 slot di pesawat biasa, 4 di Pengebom Benteng: satu di tiap sisi, ditambah kiri atas dan kanan atas).\n\nSetiap pengawal punya HP sendiri yang tergantung jenisnya; makin tinggi kelasnya, makin tangguh. Bar HP-nya tidak ditampilkan. Jika HP-nya habis, pengawal meledak dan stok berkurang, lalu penggantinya segera datang dari sisa stok. Jika pesawatmu jatuh, semua pengawal di arena ikut hancur dan hilang dari stok!\n\nBeli dan ganti jenis pengawal di Hanggar: Meriam (tembakan lurus) / Sebar (tiga arah) / Rudal (mengunci musuh otomatis) / Laser (menembak 1 detik setiap sekitar 4 detik dan menahan peluru musuh) / Petir (petir berantai, hingga 3 musuh) / Penembus (peluru berat yang menembus semua musuh).\nPeluru pengawal selalu memakai warna pengawal itu sendiri, apa pun pesawat yang kamu pakai.</string>
+    <string name="help_hangar_title">🛩 Hanggar</string>
+    <string name="help_hangar_body">Ada 7 pesawat yang bisa dibeli (4 pertama pakai koin, 3 terakhir pakai berlian). Makin mahal makin kuat (HP maksimalnya juga berbeda), dan masing-masing punya pola tembakan sendiri:\n· Elang (awal) — tembakan lurus dan miring yang seimbang.\n· Kobaran Merah — meriam multilaras yang rapat dengan kecepatan tembak sangat tinggi.\n· Guntur — railgun berat: jarang menembak, tetapi sakit (damage x2 per tembakan, tidak menembus).\n· Siluman — tembakan kipas yang lebar, jagonya membersihkan gerombolan.\n· Kapal Utama Galaksi — dinding peluru lebar + tembakan miring dari kedua sayap.\n· Pengebom Benteng — deretan peluru berat (damage x2) + banyak rudal pelacak (4 di level tembakan maksimal), 4 slot pengawal.\n· Pemusnah — meriam gelombang yang menembus semua musuh (damage x2).\nPergantian pesawat dan pengawal berlaku di game baru atau di stasiun pasokan. Saat ganti pesawat, persentase HP-mu tetap sama. Jika melanjutkan permainan, HP-mu sama seperti saat terakhir keluar.</string>
+    <string name="help_life_title">❤️ HP &amp; Bangkit Lagi</string>
+    <string name="help_life_body" formatted="false">Pesawatmu punya HP (nilai dasarnya tergantung pesawat; batasnya bisa dinaikkan dengan “Penguatan Armor”):\n· Peluru musuh biasa: 10%–25% dari HP maksimal.\n· Peluru boss: 20%–50% dari HP maksimal.\n· Laser penembus boss (jurus pamungkas): sekali kena, HP langsung habis!\n· Menabrak musuh: sekitar 20%–30% (50% untuk boss; puing yang sedang meledak tidak melukai).\nAngka di atas dihitung untuk pesawat awal dengan 100 HP. Makin tinggi HP maksimalmu, makin kecil persentase HP yang hilang: armor penuh membuatmu sekitar 20% lebih tahan, pesawat terkuat sekitar 40% lebih tahan.\n\nSaat pesawatmu ditembak jatuh, ledakan berlangsung sekitar 1,5 detik (asapnya perlahan menghilang), lalu layar bangkit muncul. Kamu bisa membayar berlian untuk bangkit, maksimal 4 kali per permainan, dengan biaya yang terus naik: 20 → 40 → 80 → 160 berlian. Kamu kembali dengan HP penuh dan kebal selama 3 detik. Kamu juga bisa menyerah dan langsung melihat hasil. Jumlah bangkit yang sudah dipakai ikut tersimpan; jika kamu keluar di layar bangkit, melanjutkan permainan akan membawamu kembali ke layar itu.</string>
+    <string name="help_money_title">💰 Koin, Berlian &amp; Peningkatan</string>
+    <string name="help_money_body" formatted="false">Musuh menjatuhkan tiga jenis koin: perunggu = 1 (pasti) / perak = 10 (50%) / emas = 100 (30%). Boss selalu menjatuhkan banyak koin. Koin yang masuk jangkauan magnet pasti terkumpul.\n\n[Berlian] Mata uang premium (pasti jatuh 10–20 butir setiap 3–6 gelombang), dipakai untuk:\n· “Persiapan Tempur” setelah mengetuk “Game Baru” — beli peningkatan: Daya Tembak Awal / Penguatan Armor / Rak Bom / Magnet Koin (mulai 30 berlian, terus naik; direset tiap permainan; “Mulai Ulang” juga membawamu kembali ke sini).\n· Bangkit setelah pesawat jatuh.\n\n[Koin] Dipakai selama permainan, hanya di stasiun pasokan (lihat di bawah). Tingkat kesulitan memengaruhi koin yang kamu dapat: Mudah -20%, Sulit +30%.</string>
+    <string name="help_combo_title">🔥 Kombo</string>
+    <string name="help_combo_body">Tembak jatuh musuh berturut-turut untuk mengumpulkan kombo dan menaikkan pengali skor:\n· 8 kombo → x1.5\n· 20 kombo → x2\n· 40 kombo → x3\nKombo kembali ke nol jika 3 detik tanpa menjatuhkan musuh atau jika kamu terkena serangan.</string>
+    <string name="help_enemies_title">👾 Daftar Musuh</string>
+    <string name="help_enemies_body">· Pesawat kecil merah — menukik cepat; di gelombang tinggi tembakannya membidikmu.\n· Pesawat formasi biru muda — menyerbu berkelompok dari samping dengan lintasan melengkung.\n· Pesawat kamikaze kuning — mengunci dulu (garis merah peringatan), lalu menabrak dengan kecepatan penuh. Cepat menghindar!\n· Pesawat oranye berukuran sedang — menembak tepat ke arahmu.\n· Pesawat besar ungu — tembakan kipas tiga arah, HP tebal.\n· Penebar ranjau hijau zaitun (mulai gelombang 8) — melintasi layar sambil menebar ranjau melayang yang pecah menjadi serpihan jika dibiarkan terlalu lama.\n· Pesawat berperisai hijau toska (mulai gelombang 12) — hancurkan dulu perisai energinya, baru badannya bisa dilukai.\n· Mini boss (gelombang 5/15/25…) — satu bar HP. Setiap boss punya bentuk, nama, dan pola peluru berbeda, dan urutan kemunculannya diacak tiap permainan.\n· Boss besar (gelombang 10/20/30…) — bar HP biru menutupi bar merah. Habiskan bar biru (fase 1) sampai bar merah terlihat → boss kembali ke tengah dan berubah ke fase 2 (tumbuh duri, lebih cepat, lebih sering memakai jurus pamungkas, dan menambah spiral ganda).\n\nSemua boss: dua bunyi peringatan terdengar saat boss muncul. Selama boss masuk, boss dan kamu sama-sama kebal (sisa peluru hanya menembusmu), dan sesaat kemudian pertarungan dimulai. Boss menyerang sambil melayang di sekitar tengah layar, dan secara berkala mengisi daya (garis merah peringatan) lalu menembakkan laser penembus — kena berarti tamat, jadi menghindarlah ke samping! Setelah boss kalah ada ledakan, dan tak lama kemudian stasiun pasokan muncul.</string>
+    <string name="help_skill_title">⚡ Skill S</string>
+    <string name="help_skill_body">Setiap pesawat punya skill S sendiri (tombol kanan bawah). Saat aktif, tembakan biasa diganti serangan dahsyat (damage sekitar 5 kali tembakan biasa, 2 kali untuk klon Siluman; ikut menguat dengan peningkatan “Damage senjata” di stasiun pasokan), dan pesawat serta pengawalmu kebal selama skill berlangsung.\nDurasi awalnya 6 detik dan bisa ditingkatkan di stasiun pasokan: 6→8→10→12→14→16→20 detik (makin tinggi makin mahal).\nItem skill pasti jatuh setiap 3–6 gelombang (maksimal 2 yang menunggu di layar). Skill juga bisa dibeli di stasiun pasokan. Kamu bisa menyimpan paling banyak 5.\n\n· Elang · Kunci &amp; Buru — terus menembakkan bilah bulu pelacak yang mengejar semua musuh di layar.\n· Kobaran Merah · Semburan Lava — kerucut api dari moncong pesawat yang memenuhi setengah layar dan terus membakar.\n· Guntur · Amukan Badai Petir — tanpa peluru, hanya petir berantai yang terus menyambar semua musuh berulang kali.\n· Siluman · Klon Bayangan — memanggil dua kembaran di kedua sisi (pengawal bergeser ke luar), lalu ketiganya menembak serentak.\n· Kapal Utama Galaksi · Hujan Peluru Bintang — dinding peluru selebar layar.\n· Pemusnah · Sinar Pemusnah — pilar laser raksasa dari moncong pesawat yang menembus segalanya.\n· Pengebom Benteng · Pengeboman Karpet — 24 rudal pelacak per detik dalam formasi 8×3 yang meledak di area sekitar sasaran.\n\nSelain itu: mengambil P saat level tembakan maksimal memicu Overdrive selama 6 detik. Damage senjata utama dan pengawal menjadi dua kali lipat (2x) dan tembakan lebih cepat (selama Overdrive, Pengawal Laser menembak tanpa henti dan Pengawal Petir menyambar lebih sering).</string>
+    <string name="help_shop_title">🚢 Stasiun Pasokan (Kapal Induk)</string>
+    <string name="help_shop_body" formatted="false">Kapal induk kawan datang setiap 10 gelombang hingga gelombang 80, lalu setiap 5 gelombang. Terbanglah ke lingkaran cahayanya untuk mengisi pasokan. Jika kamu tidak masuk dalam 8 detik, atau setelah kamu mengetuk “Lanjut Bertempur”, kapal induk akan pergi.\n\nBelanja di sini memakai [koin] yang didapat selama permainan (langsung berlaku):\n· Daya bom (terbuka setelah gelombang 20, tanpa batas)\n· Beli pengawal +2 (harga naik sesuai jumlah pengawal dan turun lagi jika ada yang hancur)\n· Beli S (tertulis MAX jika sudah punya 5; harga turun lagi setelah dipakai)\n· Perpanjang durasi S (6→20 detik)\n· Damage senjata (tanpa batas, +10% per level)\n· Perbaikan HP (harga sesuai HP yang hilang: makin sedikit HP-mu, makin mahal; tidak tersedia saat HP penuh)\n· Hanggar / tukar berlian / pasokan dasar (peningkatan langsung dengan berlian)</string>
+    <string name="help_difficulty_title">📈 Makin Lama Makin Sulit</string>
+    <string name="help_difficulty_body">Setiap gelombang, HP musuh dan boss sedikit bertambah dan peluru mereka makin cepat (ada batasnya). Manfaatkan peningkatan, pengawal, dan bom sebaik mungkin untuk melaju lebih jauh.</string>
+    <string name="help_save_title">💾 Progres &amp; Penyimpanan</string>
+    <string name="help_save_body">Permainan disimpan otomatis di awal setiap gelombang, juga saat kamu memilih “Simpan &amp; Keluar” di menu jeda atau berpindah ke aplikasi lain.\nJika ada permainan tersimpan, tombol “Lanjutkan” muncul di menu utama dan kamu bisa meneruskan dari gelombang yang tersimpan.\nSetelah permainan berakhir, simpanannya dihapus dan skormu otomatis masuk daftar skor tertinggi (10 besar).</string>
+</resources>

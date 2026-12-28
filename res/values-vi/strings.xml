@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">Vào game sau %1$s giây</string>
+    <string name="splash_skip">Chạm để bỏ qua</string>
+
+    <!-- 通用 -->
+    <string name="back">Quay lại</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Hủy</string>
+    <string name="need_coins">Thiếu %1$s xu</string>
+    <string name="need_diamonds">Thiếu %1$s kim cương</string>
+    <string name="exchange_title">Đổi kim cương</string>
+    <string name="exchange_message">%1$s kim cương → %2$s xu</string>
+    <string name="exchange_ok">Đổi</string>
+    <string name="menu_best">Điểm cao nhất: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">Tiếp tục</string>
+    <string name="menu_new">Chơi mới</string>
+    <string name="menu_hangar">Kho chiến cơ</string>
+    <string name="menu_scores">Điểm cao</string>
+    <string name="menu_settings">Cài đặt</string>
+    <string name="menu_help">Hướng dẫn</string>
+    <string name="newgame_title">Bắt đầu ván mới</string>
+    <string name="newgame_message">Bạn còn một ván chưa chơi xong. Bắt đầu ván mới sẽ xóa tiến trình đó. Tiếp tục chứ?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="language_system">Theo hệ thống</string>
+    <string name="settings_feedback">Âm thanh &amp; rung</string>
+    <string name="settings_sound">Hiệu ứng âm thanh</string>
+    <string name="settings_music">Nhạc nền</string>
+    <string name="settings_vibrate">Rung</string>
+    <string name="settings_difficulty">Độ khó (áp dụng cho ván mới)</string>
+    <string name="difficulty_easy">Dễ</string>
+    <string name="difficulty_normal">Thường</string>
+    <string name="difficulty_hard">Khó</string>
+    <string name="settings_control">Điều khiển (đổi được cả trong menu tạm dừng)</string>
+    <string name="control_relative">Kéo tương đối</string>
+    <string name="control_follow">Theo ngón tay</string>
+    <string name="settings_sensitivity">Độ nhạy (chỉ cho Kéo tương đối)</string>
+    <string name="settings_hint">Mẹo: kéo ngón tay ở bất kỳ đâu trên màn hình để lái chiến cơ. Độ nhạy càng cao, chiến cơ di chuyển càng nhanh.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">Kho chiến cơ</string>
+    <string name="tab_ships">Chiến cơ</string>
+    <string name="tab_wings">Hộ tống</string>
+    <string name="stat_attack">Công</string>
+    <string name="stat_hp">HP</string>
+    <string name="stat_slots">Ô hộ tống</string>
+    <string name="in_use">Đang dùng</string>
+    <string name="owned">Đã có</string>
+    <string name="owned_count">Đã có %1$s</string>
+    <string name="buy_equip">Mua và trang bị</string>
+    <string name="change">Thay đổi</string>
+    <string name="hangar_hint">Đổi chiến cơ/loại hộ tống có hiệu lực khi chơi ván mới hoặc ở trạm tiếp tế. HP của hộ tống cố định theo loại: càng đắt càng bền.</string>
+    <string name="hangar_equip">Trang bị</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">Công %1$s · HP %2$s · Ô hộ tống %3$s</string>
+    <string name="ship_falcon">Chim Ưng</string>
+    <string name="ship_flame">Xích Diễm</string>
+    <string name="ship_thunder">Sấm Sét</string>
+    <string name="ship_phantom">Bóng Ma</string>
+    <string name="ship_flagship">Soái Hạm Thiên Hà</string>
+    <string name="ship_annihilator">Kẻ Hủy Diệt</string>
+    <string name="ship_fortress">Oanh Tạc Cơ Pháo Đài</string>
+    <string name="ship_falcon_desc">Đạn thẳng và đạn chéo cân bằng</string>
+    <string name="ship_flame_desc">Nhiều nòng pháo bắn chụm, tốc độ bắn cực nhanh</string>
+    <string name="ship_thunder_desc">Pháo điện từ hạng nặng: bắn ít mà đau (mỗi phát sát thương x2, không xuyên)</string>
+    <string name="ship_phantom_desc">Đạn tỏa hình quạt góc rộng, chuyên dọn lính lẻ</string>
+    <string name="ship_flagship_desc">Bức tường đạn rộng + đạn chéo hai bên sườn</string>
+    <string name="ship_annihilator_desc">Pháo sóng bắn xuyên qua mọi kẻ địch (sát thương x2)</string>
+    <string name="ship_fortress_desc">Các hàng đạn hạng nặng (sát thương x2) + nhiều tên lửa truy đuổi (4 quả khi hỏa lực tối đa), 4 ô hộ tống</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">Truy Sát Mục Tiêu</string>
+    <string name="skill_flame">Luồng Lửa Dung Nham</string>
+    <string name="skill_thunder">Bão Sét Quá Tải</string>
+    <string name="skill_phantom">Phân Thân Ảo Ảnh</string>
+    <string name="skill_flagship">Màn Đạn Biển Sao</string>
+    <string name="skill_annihilator">Tia Hủy Diệt</string>
+    <string name="skill_fortress">Oanh Tạc Dồn Dập</string>
+    <string name="skill_falcon_desc">Liên tục phóng vô số lưỡi lông vũ tự truy đuổi, bám theo từng kẻ địch trên màn hình</string>
+    <string name="skill_flame_desc">Mũi chiến cơ phun luồng lửa hình nón phủ nửa màn hình, thiêu đốt liên tục</string>
+    <string name="skill_thunder_desc">Không bắn đạn mà phóng sét lan truyền, nhảy liên tục giữa mọi kẻ địch</string>
+    <string name="skill_phantom_desc">Gọi hai phân thân phản chiếu áp sát hai bên (hộ tống lùi ra ngoài), cả ba cùng bắn đồng loạt</string>
+    <string name="skill_flagship_desc">Một bức tường đạn phủ kín bề ngang màn hình</string>
+    <string name="skill_annihilator_desc">Mũi chiến cơ bắn cột laser khổng lồ xuyên thủng tất cả</string>
+    <string name="skill_fortress_desc">Mỗi giây phóng 24 tên lửa truy đuổi theo đội hình 8×3, nổ lan khi trúng đích</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">Hộ Tống Súng Máy</string>
+    <string name="wing_spread">Hộ Tống Đạn Tỏa</string>
+    <string name="wing_missile">Hộ Tống Tên Lửa</string>
+    <string name="wing_beam">Hộ Tống Laser</string>
+    <string name="wing_arc">Hộ Tống Tia Điện</string>
+    <string name="wing_piercer">Hộ Tống Xuyên Giáp</string>
+    <string name="wing_gun_desc">Bắn thẳng, sát thương ổn định</string>
+    <string name="wing_spread_desc">Bắn tỏa ba hướng, phủ rộng hơn</string>
+    <string name="wing_missile_desc">Tên lửa truy đuổi, tự khóa mục tiêu</string>
+    <string name="wing_beam_desc">Cứ khoảng 4 giây phóng laser trong 1 giây, chặn được đạn địch</string>
+    <string name="wing_arc_desc">Sét lan truyền, tự nhảy qua tối đa 3 kẻ địch</string>
+    <string name="wing_piercer_desc">Pháo hạng nặng, bắn xuyên qua mọi kẻ địch (sát thương x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">Ong Bắp Cày Đỏ</string>
+    <string name="boss_small_1">Bọ Cạp Độc</string>
+    <string name="boss_small_2">Cõi U Minh</string>
+    <string name="boss_small_3">Hàm Thép</string>
+    <string name="boss_small_4">Cá Mập Điên</string>
+    <string name="boss_small_5">Kẻ Nuốt Sao</string>
+    <string name="boss_small_6">Hắc Ảnh</string>
+    <string name="boss_small_7">Huyết Ưng</string>
+    <string name="boss_small_8">Tướng Châu Chấu</string>
+    <string name="boss_small_9">Kẻ Xé Trời</string>
+    <string name="boss_big_0">Cự Thần Diệt Thế</string>
+    <string name="boss_big_1">Chúa Tể Vực Thẳm</string>
+    <string name="boss_big_2">Bá Chủ Bầu Trời</string>
+    <string name="boss_big_3">Ma Vương Luyện Ngục</string>
+    <string name="boss_big_4">Tàu Mẹ Hư Không</string>
+    <string name="boss_big_5">Chiến Thần Sấm Sét</string>
+    <string name="boss_big_6">Sứ Giả Tử Thần</string>
+    <string name="boss_big_7">Titan Biển Sao</string>
+    <string name="boss_big_8">Ngày Phán Xét</string>
+    <string name="boss_big_9">Vua Hủy Diệt</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">Chuẩn bị xuất kích</string>
+    <string name="prebattle_sub">Dùng kim cương nâng cấp trước mỗi ván. Chỉ có hiệu lực trong ván này, chơi lại sẽ về 0.</string>
+    <string name="basic_title">Tiếp tế cơ bản</string>
+    <string name="basic_sub">Dùng kim cương nâng cấp tại chỗ (có hiệu lực ngay)</string>
+    <string name="prebattle_fight">Xuất kích</string>
+    <string name="level_label">Cấp</string>
+    <string name="level_max">Cấp tối đa</string>
+    <string name="up_fire">Hỏa lực ban đầu</string>
+    <string name="up_fire_desc">Cấp hỏa lực khi bắt đầu +1</string>
+    <string name="up_armor">Giáp cường hóa</string>
+    <string name="up_armor_desc">HP tối đa +25</string>
+    <string name="up_bomb">Giá treo bom</string>
+    <string name="up_bomb_desc">Bom khi bắt đầu +1</string>
+    <string name="up_magnet">Nam châm hút xu</string>
+    <string name="up_magnet_desc">Hút xu và vật phẩm từ xa hơn</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">Sát thương vũ khí</string>
+    <string name="up_damage_desc" formatted="false">Sát thương mọi vũ khí +10%, nâng cấp không giới hạn</string>
+    <string name="up_damage_bonus">(sát thương +%1$s%%)</string>
+    <string name="upgrade_title">Nâng cấp chiến cơ</string>
+    <string name="upgrade_hint">Bắn hạ kẻ địch để nhận xu, xu được tự động cộng dồn. Nâng cấp có hiệu lực khi chọn “Chơi mới”.</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">Điểm cao</string>
+    <string name="scores_clear">Xóa kỷ lục</string>
+    <string name="scores_clear_message">Xóa toàn bộ điểm cao? Thao tác này không thể hoàn tác.</string>
+    <string name="scores_clear_ok">Xóa</string>
+    <string name="scores_empty">Chưa có kỷ lục nào\nChơi một ván và lập kỷ lục đầu tiên nhé!</string>
+    <string name="scores_score">Điểm</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">Đợt %1$s</string>
+    <string name="hud_combo">Combo</string>
+    <string name="hud_wings">Hộ tống ×%1$s</string>
+    <string name="hud_overdrive">⚡ Cuồng nộ %1$ss</string>
+    <string name="hud_ult_charge">⚠ Đang nạp laser</string>
+    <string name="hud_warning">CẢNH BÁO!</string>
+    <string name="hud_mini_boss">MINI BOSS</string>
+    <string name="hud_phase_two">Giai đoạn 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">Kim cương +%1$s</string>
+    <string name="pop_shield_break">Vỡ khiên!</string>
+    <string name="pop_fire_up">Tăng hỏa lực!</string>
+    <string name="pop_overdrive">CUỒNG NỘ!!</string>
+    <string name="pop_wing">Hộ tống +2</string>
+    <string name="pop_skill">Kỹ năng +1</string>
+    <string name="pop_bomb">Bom +1</string>
+    <string name="pop_shield">Bật khiên!</string>
+    <string name="pop_repair">Sửa chữa +%1$s</string>
+    <string name="pop_revive">Hồi sinh!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">Tạm dừng</string>
+    <string name="pause_restart">Chơi lại</string>
+    <string name="help_title">Hướng dẫn</string>
+    <string name="pause_save_exit">Lưu &amp; thoát</string>
+    <string name="pause_hint">Đổi điều khiển có hiệu lực ngay · Tiến trình tự động lưu khi thoát</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">Bay vào vòng sáng để tiếp tế</string>
+    <string name="shop_title">Trạm tiếp tế</string>
+    <string name="shop_bomb">Uy lực bom</string>
+    <string name="shop_unlock">Mở khóa ở đợt 20</string>
+    <string name="shop_wing">Mua hộ tống</string>
+    <string name="shop_skill">Mua S</string>
+    <string name="shop_duration">Thời gian S</string>
+    <string name="shop_continue">Tiếp tục chiến đấu</string>
+    <string name="repair">Sửa chữa</string>
+    <string name="run_stats">Ván này</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">CHIẾN CƠ BỊ BẮN HẠ</string>
+    <string name="revive_left">Lượt hồi sinh còn lại: %1$s / %2$s</string>
+    <string name="revive_bank">Kim cương hiện có: %1$s</string>
+    <string name="revive_button">Hồi sinh (%1$s kim cương)</string>
+    <string name="revive_give_up">Bỏ cuộc, xem kết quả</string>
+    <string name="revive_hint">Hồi sinh với đầy HP và bất tử trong 3 giây</string>
+
+    <!-- 结算 -->
+    <string name="over_title">TRÒ CHƠI KẾT THÚC</string>
+    <string name="over_new_record">★ Kỷ lục mới! ★</string>
+    <string name="over_best">"Cao nhất  %1$s"</string>
+    <string name="over_wave">Bạn đã trụ đến đợt %1$s</string>
+    <string name="over_again">Chơi ván nữa</string>
+    <string name="over_menu">Về menu chính</string>
+    <string name="stat_kills">Bắn hạ</string>
+    <string name="stat_max_combo">Combo cao nhất</string>
+    <string name="stat_time">Thời gian</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 Điều khiển</string>
+    <string name="help_controls_body" formatted="false">Kéo ngón tay ở bất kỳ đâu trên màn hình để lái chiến cơ. Chiến cơ tự động khai hỏa.\n\nHai kiểu điều khiển (đổi bất cứ lúc nào trong Cài đặt hoặc menu tạm dừng):\n· Kéo tương đối — chiến cơ di chuyển theo hướng kéo của ngón tay, có thể chỉnh độ nhạy;\n· Theo ngón tay — chiến cơ bám ngay phía trên ngón tay, chỉ đâu bay đó.\n\nNút bom (góc dưới bên trái): xóa sạch đạn địch trên màn hình, gây sát thương nặng cho mọi kẻ địch và lấy đi 60–75% HP tối đa của Boss! Sau khi dùng phải chờ hồi 5 giây (đếm ngược trên nút). Không dùng được khi Boss đang xuất hiện hoặc đang biến hình sang giai đoạn 2 (nút chuyển xám). Uy lực bom giảm nhẹ qua từng đợt, nhưng có thể nâng không giới hạn bằng mục “Uy lực bom” ở trạm tiếp tế. Số bom mang theo cũng không giới hạn.</string>
+    <string name="help_items_title">🎁 Vật phẩm</string>
+    <string name="help_items_body" formatted="false">"Kẻ địch bị bắn hạ có thể rơi vật phẩm. Khi đã vào phạm vi hút, vật phẩm chắc chắn sẽ bay đến bạn:\n· P (xanh dương) — tăng cấp hỏa lực, tối đa cấp 5. Cấp 3 mở khóa tên lửa truy đuổi, cấp 5 bắn tên lửa theo cặp;\n  nhặt thêm P khi hỏa lực đã tối đa để vào trạng thái “Cuồng nộ” 6 giây, tốc độ bắn tăng vọt!\n· B (cam) — bom +1;\n· W (xanh lơ) — hộ tống +2;\n· H (xanh lá) — sửa chữa khẩn cấp, hồi 40% HP tối đa (chắc chắn rơi mỗi 4–7 đợt);\n· D (xanh dương) — khiên: chạm vào là bật ngay lá chắn năng lượng 6 giây che cả đội hình (chiến cơ + hộ tống). Đạn địch chạm khiên sẽ bị hấp thụ, không xuyên qua được (chắc chắn rơi mỗi 2–3 đợt);\n· S (tím) — kỹ năng (xem bên dưới);\n· Kim cương (viên ngọc xanh lơ) — tiền tệ cao cấp (chắc chắn rơi 10–20 viên mỗi 3–6 đợt, dùng để chuẩn bị xuất kích và hồi sinh).\n\nCác vật phẩm P/W/B/S/D chạm mép màn hình sẽ nảy lại và không bao giờ biến mất. Xu rơi ra khỏi màn hình thì mất.\nMỗi lần trúng đòn: mất HP, hỏa lực giảm 1 cấp và đạn xung quanh bị xóa (bất tử 2 giây)."</string>
+    <string name="help_wingmen_title">✈️ Hộ tống</string>
+    <string name="help_wingmen_body">Kẻ địch bị bắn hạ có thể rơi vật phẩm W, mỗi vật phẩm cho +2 máy bay hộ tống (số dự trữ hiện ở cuối màn hình).\nHộ tống tự động lấp đầy các ô hộ tống của chiến cơ (chiến cơ thường có 2 ô, Oanh Tạc Cơ Pháo Đài có 4 ô: trái, phải, trên trái và trên phải).\n\nMỗi máy bay hộ tống có lượng HP cố định riêng tùy theo loại, loại càng cao cấp càng bền (không hiện thanh HP). Hết HP là nổ và bị trừ vào số dự trữ, lát sau một chiếc khác trong kho sẽ tự động thay thế. Nếu chiến cơ của bạn bị bắn hạ, toàn bộ hộ tống trên sân cũng nổ theo và bị trừ!\n\nMua và đổi loại hộ tống trong “Kho chiến cơ”: Súng Máy (bắn thẳng) / Đạn Tỏa (ba hướng) / Tên Lửa (tự khóa mục tiêu) / Laser (cứ khoảng 4 giây phóng 1 giây, chặn được đạn địch) / Tia Điện (sét lan truyền, tối đa 3 kẻ địch) / Xuyên Giáp (đạn nặng xuyên qua mọi kẻ địch).\nĐạn của hộ tống luôn giữ màu riêng, không đổi theo chiến cơ của bạn.</string>
+    <string name="help_hangar_title">🛩 Kho chiến cơ</string>
+    <string name="help_hangar_body">Có 7 chiến cơ để mua (4 chiếc đầu bằng xu, 3 chiếc sau bằng kim cương). Càng đắt càng mạnh (HP tối đa cũng khác nhau), và mỗi chiếc có kiểu đạn riêng:\n· Chim Ưng (ban đầu) — đạn thẳng và đạn chéo cân bằng;\n· Xích Diễm — nhiều nòng pháo bắn chụm, tốc độ bắn cực nhanh;\n· Sấm Sét — pháo điện từ hạng nặng: bắn ít mà đau (mỗi phát sát thương x2, không xuyên);\n· Bóng Ma — đạn tỏa hình quạt góc rộng, chuyên dọn lính lẻ;\n· Soái Hạm Thiên Hà — bức tường đạn rộng + đạn chéo hai bên sườn;\n· Oanh Tạc Cơ Pháo Đài — các hàng đạn hạng nặng (sát thương x2) + nhiều tên lửa truy đuổi (4 quả khi hỏa lực tối đa), 4 ô hộ tống;\n· Kẻ Hủy Diệt — pháo sóng bắn xuyên qua mọi kẻ địch (sát thương x2).\nĐổi chiến cơ và hộ tống có hiệu lực khi chơi ván mới hoặc ở trạm tiếp tế. Khi đổi chiến cơ, HP được giữ nguyên theo tỷ lệ phần trăm. Khi tiếp tục ván đã lưu, HP giữ như lúc bạn thoát.</string>
+    <string name="help_life_title">❤️ HP &amp; hồi sinh</string>
+    <string name="help_life_body" formatted="false">Chiến cơ có HP (mức gốc tùy chiến cơ, có thể tăng mức tối đa bằng “Giáp cường hóa”):\n· Đạn của địch thường: mất 10–25% HP tối đa;\n· Đạn của Boss: mất 20–50% HP tối đa;\n· Laser xuyên thấu của Boss (tuyệt chiêu): chạm vào là mất sạch HP!\n· Va chạm với địch: khoảng 20–30% (với Boss là 50%, xác máy bay đang nổ không gây sát thương).\nCác tỷ lệ trên tính cho chiến cơ ban đầu có 100 HP. HP tối đa càng cao thì tỷ lệ mất thực tế càng nhỏ: giáp tối đa giúp trụ lâu hơn khoảng 20%, chiến cơ mạnh nhất khoảng 40%.\n\nKhi chiến cơ bị bắn hạ, vụ nổ diễn ra khoảng 1.5 giây rồi màn hình hồi sinh hiện ra. Bạn có thể dùng kim cương để hồi sinh, tối đa 4 lần mỗi ván, phí tăng dần 20 → 40 → 80 → 160 kim cương. Hồi sinh sẽ đầy HP và bất tử 3 giây. Bạn cũng có thể bỏ cuộc để xem ngay kết quả. Số lần đã hồi sinh được lưu cùng ván chơi. Nếu thoát ở màn hình hồi sinh, khi tiếp tục bạn sẽ quay lại đúng màn hình đó.</string>
+    <string name="help_money_title">💰 Xu, kim cương &amp; nâng cấp</string>
+    <string name="help_money_body" formatted="false">Kẻ địch bị bắn hạ rơi ba loại xu: xu đồng = 1 (luôn rơi) / xu bạc = 10 (50%) / xu vàng = 100 (30%). Boss luôn rơi rất nhiều xu. Xu đã vào phạm vi hút thì chắc chắn về tay bạn.\n\n[Kim cương] Tiền tệ cao cấp (chắc chắn rơi 10–20 viên mỗi 3–6 đợt), dùng để:\n· “Chuẩn bị xuất kích” sau khi chọn “Chơi mới” — mua nâng cấp cho cả ván: Hỏa lực ban đầu / Giáp cường hóa / Giá treo bom / Nam châm hút xu (từ 30 kim cương, tăng dần, đặt lại mỗi ván; “Chơi lại” cũng đưa bạn về đây);\n· Hồi sinh chiến cơ.\n\n[Xu] Tiêu trong ván, chỉ dùng ở trạm tiếp tế (xem bên dưới). Độ khó ảnh hưởng đến số xu nhận được: Dễ -20%, Khó +30%.</string>
+    <string name="help_combo_title">🔥 Combo</string>
+    <string name="help_combo_body">Bắn hạ kẻ địch liên tiếp để tích combo và tăng hệ số điểm:\n· Combo 8 → x1.5\n· Combo 20 → x2\n· Combo 40 → x3\nCombo về 0 nếu 3 giây không bắn hạ được địch hoặc bị trúng đòn.</string>
+    <string name="help_enemies_title">👾 Các loại kẻ địch</string>
+    <string name="help_enemies_body">· Máy bay nhỏ màu đỏ — bổ nhào rất nhanh, ở các đợt sau sẽ ngắm bắn;\n· Phi đội màu xanh lơ — bay theo tốp, lượn vòng tập kích từ hai bên;\n· Máy bay cảm tử màu vàng — khóa mục tiêu trước (vạch đỏ cảnh báo) rồi lao thẳng hết tốc lực, tránh ngay!\n· Máy bay cỡ vừa màu cam — ngắm bắn về phía bạn;\n· Máy bay lớn màu tím — bắn đạn hình quạt ba hướng, rất nhiều HP;\n· Máy bay rải mìn màu ô liu (từ đợt 8) — bay ngang màn hình thả mìn lơ lửng, hết giờ mìn sẽ nổ văng mảnh;\n· Máy bay khiên màu xanh ngọc (từ đợt 12) — phải phá khiên năng lượng trước rồi mới gây sát thương được;\n· Mini Boss (đợt 5/15/25…) — một thanh HP. Mỗi Boss có hình dạng, tên và kiểu đạn riêng, thứ tự xuất hiện được xáo trộn mỗi ván;\n· Boss lớn (đợt 10/20/30…) — thanh HP xanh đè lên thanh đỏ. Bắn cạn thanh xanh (giai đoạn 1) sẽ lộ thanh đỏ → Boss về giữa màn hình và biến hình sang giai đoạn 2 (mọc gai, tăng tốc, tung tuyệt chiêu thường xuyên hơn, thêm đạn xoắn kép).\n\nĐiểm chung của mọi Boss: khi xuất hiện có hai tiếng cảnh báo. Trong lúc Boss tiến vào, cả Boss lẫn bạn đều bất tử (đạn còn sót sẽ bay xuyên qua), sau đó trận đấu mới bắt đầu. Boss lượn quanh giữa màn hình để tấn công, thỉnh thoảng nạp năng lượng (vạch đỏ cảnh báo) rồi bắn laser xuyên thấu — chạm vào là chết, nhớ né sang ngang! Hạ được Boss sẽ có một loạt vụ nổ, lát sau mới vào trạm tiếp tế.</string>
+    <string name="help_skill_title">⚡ Kỹ năng S</string>
+    <string name="help_skill_body">Mỗi chiến cơ có kỹ năng S riêng (nút ở góc dưới bên phải). Khi kích hoạt, đạn thường được thay bằng đòn cực mạnh (sát thương gấp khoảng 5 lần đạn thường, riêng phân thân của Bóng Ma là 2 lần; cũng tăng theo nâng cấp “Sát thương vũ khí” ở trạm tiếp tế). Trong suốt thời gian đó, chiến cơ và hộ tống đều bất tử.\nBan đầu kéo dài 6 giây, có thể nâng ở trạm tiếp tế: 6→8→10→12→14→16→20 giây (càng lên cao càng đắt).\nKỹ năng chắc chắn rơi mỗi 3–6 đợt (trên sân tối đa 2 vật phẩm chờ nhặt), cũng có thể mua ở trạm tiếp tế, giữ tối đa 5.\n\n· Chim Ưng · Truy Sát Mục Tiêu — liên tục phóng vô số lưỡi lông vũ tự truy đuổi, bám theo từng kẻ địch trên màn hình;\n· Xích Diễm · Luồng Lửa Dung Nham — mũi chiến cơ phun luồng lửa hình nón phủ nửa màn hình, thiêu đốt liên tục;\n· Sấm Sét · Bão Sét Quá Tải — không bắn đạn mà phóng sét lan truyền, nhảy liên tục giữa mọi kẻ địch;\n· Bóng Ma · Phân Thân Ảo Ảnh — gọi hai phân thân phản chiếu áp sát hai bên (hộ tống lùi ra ngoài), cả ba cùng bắn đồng loạt;\n· Soái Hạm Thiên Hà · Màn Đạn Biển Sao — một bức tường đạn phủ kín bề ngang màn hình;\n· Kẻ Hủy Diệt · Tia Hủy Diệt — mũi chiến cơ bắn cột laser khổng lồ xuyên thủng tất cả;\n· Oanh Tạc Cơ Pháo Đài · Oanh Tạc Dồn Dập — mỗi giây phóng 24 tên lửa truy đuổi theo đội hình 8×3, nổ lan khi trúng đích.\n\nNgoài ra: nhặt thêm P khi hỏa lực đã tối đa để vào trạng thái “Cuồng nộ” 6 giây. Pháo chính và hộ tống gây sát thương gấp đôi (x2) và bắn nhanh hơn (trong lúc đó, Hộ Tống Laser bắn liên tục còn Hộ Tống Tia Điện phóng điện dày hơn).</string>
+    <string name="help_shop_title">🚢 Trạm tiếp tế (tàu sân bay)</string>
+    <string name="help_shop_body" formatted="false">Tàu sân bay đồng minh đến sau mỗi 10 đợt cho tới đợt 80, sau đó là mỗi 5 đợt. Lái chiến cơ vào vòng sáng của tàu để tiếp tế. Nếu không vào trong 8 giây hoặc khi chọn “Tiếp tục chiến đấu”, tàu sẽ rời đi.\n\nTrạm tiếp tế dùng [xu] kiếm được trong ván (có hiệu lực ngay):\n· Uy lực bom (mở khóa ở đợt 20, không giới hạn)\n· Mua hộ tống +2 (giá tăng theo số hộ tống, giảm khi bị mất bớt)\n· Mua S (đủ 5 sẽ hiện MAX, dùng bớt thì giá giảm lại)\n· Tăng thời gian S (6→20 giây)\n· Sát thương vũ khí (không giới hạn, +10% mỗi cấp)\n· Sửa chữa (tính giá theo HP đã mất: HP càng thấp càng đắt, đầy HP thì không dùng được)\n· Kho chiến cơ / đổi kim cương / Tiếp tế cơ bản (dùng kim cương nâng cấp tại chỗ)</string>
+    <string name="help_difficulty_title">📈 Độ khó tăng dần</string>
+    <string name="help_difficulty_body">Sau mỗi đợt, HP của kẻ địch và Boss tăng dần, đạn cũng bay ngày càng nhanh (có giới hạn). Hãy tận dụng nâng cấp, hộ tống và bom để tiến xa hơn.</string>
+    <string name="help_save_title">💾 Tiến trình &amp; lưu game</string>
+    <string name="help_save_body">Game tự động lưu khi bắt đầu mỗi đợt, khi bạn chọn “Lưu &amp; thoát” trong menu tạm dừng hoặc chuyển sang ứng dụng khác.\nKhi có ván đã lưu, menu chính sẽ hiện nút “Tiếp tục” để chơi tiếp từ đợt đã lưu.\nKhi ván chơi kết thúc, bản lưu sẽ bị xóa và điểm được tự động ghi vào bảng điểm cao (top 10).</string>
+</resources>

@@ -39,10 +39,22 @@ android {
         coreLibraryDesugaringEnabled true
     }
 
+    // 游戏内可手动选语言,上架用的 AAB 必须带上全部语言,不能按手机语言拆分。
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
         }
+    }
+
+    // JVM tests drive the real GameWorld; Android drawing and audio calls become no-ops there.
+    testOptions {
+        unitTests.returnDefaultValues = true
     }
 
     // Use the existing Android debug identity when it is present locally.

@@ -11,6 +11,9 @@ import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -87,6 +90,7 @@ public class GameWorld {
     private float hp, hpMax = 100;     // 生命值系统
     private int bombs, weapon, wave;
     private int revivesUsed;
+    private boolean runClosed;         // 已离开本局去战前准备:不再存档,避免用归零后的强化覆盖存档
     private boolean newRecord;
     private Prefs.SaveData pendingContinue;
 
@@ -111,7 +115,7 @@ public class GameWorld {
     private boolean skillDue;          // 本波保底掉落技能待发
     private int waveSkillCounter;      // 距下次保底技能的波数
     private static final int SKILL_CAP = 5;
-    private int wingStock;             // 僚机库存(右上角显示)
+    private int wingStock;             // 僚机库存(屏幕底部显示)
     private float redeployT;
     private float overdriveT;          // 武器暴走剩余时间
     private final ArrayList<Wing> wings = new ArrayList<Wing>();
@@ -125,6 +129,8 @@ public class GameWorld {
     private boolean diaDue;            // 本波保底钻石待发
     private int waveDiaCounter;        // 距下次保底钻石(3~6 波)
     private boolean bombDue;           // 本波保底炸弹待发
+    // 存档里「待发保底」的标志位
+    private static final int DUE_SKILL = 1, DUE_SHIELD = 2, DUE_H = 4, DUE_DIAMOND = 8, DUE_BOMB = 16;
     private int waveBombCounter;       // 距下次保底炸弹(5~10 波)
     private float playerDeathT;        // 战机被击落爆炸动画(1 秒)
 
@@ -190,16 +196,19 @@ public class GameWorld {
     // ---- HUD / 覆盖层 ----
     private final RectF pauseBtn = new RectF();
     private final RectF bombBtn = new RectF();
-    private final RectF[] pauseRects = {new RectF(), new RectF(), new RectF(), new RectF(), new RectF()};
+    private final RectF[] pauseRects = {new RectF(), new RectF(), new RectF(),
+            new RectF(), new RectF(), new RectF()};   // 继续 / 重开 / 相对拖动 / 跟随手指 / 帮助 / 保存退出
     private final RectF[] overRects = {new RectF(), new RectF()};
     private final RectF[] reviveRects = {new RectF(), new RectF()};
     private final RectF[] shopRects = {new RectF(), new RectF(), new RectF(), new RectF(),
             new RectF(), new RectF(), new RectF(), new RectF(), new RectF(), new RectF()};
+    private float shopPeakHpMax;    // 本次进店用过的最大生命上限(维修计价用)
     private long repairPrice() {        // 维修回血:按缺失血量 × 20 金币
-        return (long) Math.ceil(Math.max(0, hpMax - hp)) * 20L;
+        float missing = Math.max(0, hpMax - hp);
+        // 换机按比例保留血量,所以按本次进店用过的最大上限计价,不能先换小机修满再换回来省钱
+        if (shopPeakHpMax > hpMax) missing *= shopPeakHpMax / hpMax;
+        return (long) Math.ceil(missing) * 20L;
     }
-    private static final int EXCHANGE_DIAMONDS = 20;
-    private static final long EXCHANGE_COINS = 10000;
     private final RectF skillBtn = new RectF();
     private long shopEnterNs;       // 补给站进入动画起始时刻
     private boolean shopMenu;       // 补给站:false=航母接近阶段,true=已进入光圈弹出菜单
@@ -210,6 +219,7 @@ public class GameWorld {
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
+    private final Art art = new Art();
     private final Random rnd = new Random();
     private final SoundManager snd;
     private int shootTick;
@@ -217,17 +227,60 @@ public class GameWorld {
 
     private boolean startPausedPending;
 
+    private final boolean rtl = Lang.isRtl();
+    private String hintText;            // 已排版的说明文字(内容不变就不重排)
+    private StaticLayout hintLayout;
+
     public GameWorld(Context c, Prefs.SaveData continueSave, boolean startPaused) {
         context = c;
         snd = SoundManager.get(c);
         pendingContinue = continueSave;
         startPausedPending = startPaused;
+        art.rtl = rtl;
     }
 
     // ================= 生命周期 =================
 
     private Context getContext() {
         return context;
+    }
+
+    // ================= 文字 =================
+
+    private String t(int id, Object... args) {
+        return dir(Lang.text(context, id, args));
+    }
+
+    /** 阿拉伯语等:让以字母或数字开头的行也从右往左排。 */
+    private String dir(String s) {
+        return rtl ? "\u200F" + s : s;
+    }
+
+    /** 画一行居中文字:超过 maxW 就缩小,且不会伸出屏幕两侧。 */
+    private void drawFitted(Canvas c, String text, float x, float y, float size, float maxW) {
+        float half = UiUtil.fitText(paint, text, size, maxW) / 2f + 12 * S;
+        c.drawText(text, clampF(x, half, W - half), y, paint);
+    }
+
+    /** 覆盖层里居中的说明文字:一行放不下时自动换行。 */
+    private void drawHint(Canvas c, String text, float y, float size) {
+        float maxW = 640;
+        paint.setTextAlign(Paint.Align.CENTER);
+        paint.setTextSize(size);
+        if (paint.measureText(text) <= maxW) {
+            c.drawText(text, 360, y, paint);
+            return;
+        }
+        if (!text.equals(hintText)) {
+            hintText = text;
+            TextPaint tp = new TextPaint(paint);
+            tp.setTextAlign(Paint.Align.LEFT);   // 居中由 StaticLayout 负责
+            hintLayout = new StaticLayout(text, tp, (int) maxW, Layout.Alignment.ALIGN_CENTER, 1.1f, 0, false);
+        }
+        c.save();
+        c.translate((720 - hintLayout.getWidth()) / 2f, y + paint.ascent());
+        hintLayout.draw(c);
+        c.restore();
     }
 
     public void resize(int width, int height, int safeTop) {
@@ -244,7 +297,7 @@ public class GameWorld {
                 startGame(pendingContinue);
                 pendingContinue = null;
                 if (startPausedPending) {
-                    state = ST_PAUSED;   // 系统重建后恢复:停在暂停菜单
+                    if (state == ST_PLAYING) state = ST_PAUSED;   // 系统重建后恢复:停在暂停菜单
                     startPausedPending = false;
                 }
             } else {
@@ -343,8 +396,13 @@ public class GameWorld {
         bombDue = false;
         waveBombCounter = 5 + rnd.nextInt(6);    // 炸弹 5~10 波保底
         playerDeathT = 0;
-        // 继续游戏:恢复保底波次计数,退出重进不刷新
+        // 继续游戏:恢复保底波次计数与未掉落的保底,退出重进不刷新
         if (sv != null) {
+            skillDue = (sv.due & DUE_SKILL) != 0;
+            shieldDue = (sv.due & DUE_SHIELD) != 0;
+            hDue = (sv.due & DUE_H) != 0;
+            diaDue = (sv.due & DUE_DIAMOND) != 0;
+            bombDue = (sv.due & DUE_BOMB) != 0;
             if (sv.cDia > 0) waveDiaCounter = sv.cDia;
             if (sv.cH > 0) waveHCounter = sv.cH;
             if (sv.cShield > 0) waveShieldCounter = sv.cShield;
@@ -359,25 +417,20 @@ public class GameWorld {
         shipScale = Ships.SCALE[shipIdx];
         shipSlots = Ships.SLOTS[shipIdx];
         wingType = Prefs.getSelectedWing(ctx);
-        hpMax = Ships.HP[shipIdx] + 25 * Prefs.getUpgrade(ctx, 1);   // 战机基础 + 强化装甲
+        hpMax = HealthRules.maxHp(Ships.HP[shipIdx], Prefs.getUpgrade(ctx, 1));   // 战机基础 + 强化装甲
         weaponFloor = 1 + Prefs.getUpgrade(ctx, 0);                  // 初始火力等级(受击不低于此)
         bombUpApplied = Prefs.getUpgrade(ctx, 2);                    // 开局炸弹已含此等级
         shipAtkMult = Ships.ATK[shipIdx] / 100f;                     // 战机基础攻击倍率
-        revivesUsed = 0;
+        revivesUsed = sv != null ? Math.max(0, Math.min(sv.revives, REVIVE_MAX)) : 0;
         wings.clear();
         redeployT = 0;
         overdriveT = 0;
         if (sv != null) {
             difficulty = sv.difficulty;
             score = sv.score;
-            // 继续游戏:继承上次退出时的生命值(绝对值,封顶当前战机上限)
-            hp = Math.min(Math.max(1, sv.lives), hpMax);
-            // 防换机白嫖回血:血量比例不超过存档时的比例(换更强战机不会满血)
-            if (sv.savedMax > 0) {
-                float frac = Math.min(1f, (float) sv.lives / sv.savedMax);
-                hp = Math.min(hp, hpMax * frac);
-                if (hp < 1) hp = 1;
-            }
+            // 继续游戏:按存档时的血量比例继承(换机不会变残血,也不能白嫖回血)
+            float savedMax = sv.savedMax > 0 ? sv.savedMax : hpMax;
+            hp = Math.max(1, HealthRules.rescale(sv.lives, savedMax, hpMax));
             bombs = sv.bombs;
             weapon = Math.max(sv.weapon, weaponFloor);
             wingStock = sv.wings;
@@ -429,9 +482,14 @@ public class GameWorld {
         player.missileTimer = 1f;
         player.bank = 0;
 
-        deployWingmen();
-        state = ST_PLAYING;
-        startWave(sv != null ? sv.wave : 1);
+        // 存档时已被击坠:回到复活界面,不能靠退出重进免费复活
+        boolean downed = sv != null && sv.downed;
+        if (downed) hp = 0;
+        else deployWingmen();
+        state = downed ? ST_REVIVE : ST_PLAYING;
+        if (sv != null && sv.waveBegun) enterWave(sv.wave);   // 这一波开始时已计过保底,重打不再计一次
+        else startWave(sv != null ? sv.wave : 1);
+        if (downed && revivesUsed >= REVIVE_MAX) gameOver();
     }
 
     /** 打乱本局 Boss 名号顺序(每局登场顺序不同)。 */
@@ -458,15 +516,14 @@ public class GameWorld {
         return Math.min(1f + (wave - 1) * 0.02f, 1.5f);
     }
 
+    /** 新的一波:先推进保底计数,再进场。继续游戏重打同一波时只走 enterWave。 */
     private void startWave(int w) {
-        wave = w;
-        bannerTimer = 2.2f;
-        bossBanner = false;          // 波次开始横幅只显示"第 X 波",不显示 BOSS 警告
-        bossWave = (w % 5 == 0);
-        bossSpawned = false;
-        waveP = 0;
-        waveB = 0;
-        waveW = 0;
+        tickGuaranteedDrops();
+        enterWave(w);
+    }
+
+    /** 各类保底掉落的波次计数,每波只推进一次。 */
+    private void tickGuaranteedDrops() {
         // 技能保底:每 3~6 波其中一波必掉 1 个 S(一窗一个,不管当前有几个,满 5 才不掉)
         if (--waveSkillCounter <= 0) {
             waveSkillCounter = 3 + rnd.nextInt(4);
@@ -488,6 +545,17 @@ public class GameWorld {
             waveBombCounter = 5 + rnd.nextInt(6);
             bombDue = true;
         }
+    }
+
+    private void enterWave(int w) {
+        wave = w;
+        bannerTimer = 2.2f;
+        bossBanner = false;          // 波次开始横幅只显示"第 X 波",不显示 BOSS 警告
+        bossWave = (w % 5 == 0);
+        bossSpawned = false;
+        waveP = 0;
+        waveB = 0;
+        waveW = 0;
         // Boss 波也先刷一批普通敌机(清完后波次末尾才召唤 Boss),数量加多
         if (bossWave) {
             toSpawn = Math.min(12 + (int) (w * 2.0f), 38);
@@ -503,10 +571,15 @@ public class GameWorld {
         flushCoins();
         Prefs.saveGame(getContext(), score, (int) Math.max(1, hp), bombs, weapon, wave, difficulty, wingStock, skillStock, (int) hpMax);
         Prefs.saveCounters(getContext(), waveDiaCounter, waveHCounter, waveShieldCounter, waveSkillCounter, waveBombCounter);
+        int due = (skillDue ? DUE_SKILL : 0) | (shieldDue ? DUE_SHIELD : 0) | (hDue ? DUE_H : 0)
+                | (diaDue ? DUE_DIAMOND : 0) | (bombDue ? DUE_BOMB : 0);
+        boolean downed = state == ST_REVIVE || playerDeathT > 0;   // 已被击坠,等待复活
+        Prefs.saveRunFlags(getContext(), revivesUsed, downed, state != ST_SHOP, due);   // 在补给站时下一波还没开始
     }
 
     private void saveIfActive() {
-        if (state == ST_PLAYING || state == ST_PAUSED || state == ST_SHOP) {
+        if (runClosed) return;
+        if (state == ST_PLAYING || state == ST_PAUSED || state == ST_SHOP || state == ST_REVIVE) {
             persistGame();
         }
     }
@@ -518,9 +591,10 @@ public class GameWorld {
         shipScale = Ships.SCALE[shipIdx];
         shipSlots = Ships.SLOTS[shipIdx];
         shipAtkMult = Ships.ATK[shipIdx] / 100f;
-        float newMax = Ships.HP[shipIdx] + 25 * Prefs.getUpgrade(ctx, 1);
-        hp = Math.min(hp, newMax);
+        float newMax = HealthRules.maxHp(Ships.HP[shipIdx], Prefs.getUpgrade(ctx, 1));
+        hp = HealthRules.rescale(hp, hpMax, newMax);   // 换机 / 加装甲:保持原血量比例
         hpMax = newMax;
+        shopPeakHpMax = Math.max(shopPeakHpMax, hpMax);
         magnetR = (150 + 65 * Prefs.getUpgrade(ctx, 3)) * S;
         pDmgMult = 1f + 0.1f * Prefs.getUpgrade(ctx, 4);
         bombPowMult = 1f + 0.15f * Prefs.getUpgrade(ctx, 5);
@@ -603,8 +677,8 @@ public class GameWorld {
             }
             if (playerDeathT <= 0) {
                 if (revivesUsed < REVIVE_MAX) {
-                    flushCoins();
                     state = ST_REVIVE;
+                    persistGame();      // 含金币入账;在复活界面退出,继续游戏仍回到这里
                 } else {
                     gameOver();
                 }
@@ -768,7 +842,7 @@ public class GameWorld {
                 if (cn.diamond) {
                     Prefs.addDiamonds(getContext(), cn.value);
                     runDiamonds += cn.value;
-                    textPop(player.x, player.y - 60 * S, "钻石 +" + cn.value, 0xFF40C4FF);
+                    textPop(player.x, player.y - 60 * S, t(R.string.pop_diamonds, cn.value), 0xFF40C4FF);
                     snd.play(SoundManager.POWERUP, 0.6f);
                 } else {
                     gainCoins(cn.value);
@@ -841,6 +915,7 @@ public class GameWorld {
                 // 友方补给站:35 波前每 10 波,之后每 5 波
                 wave = next;
                 state = ST_SHOP;
+                shopPeakHpMax = hpMax;
                 shopMenu = false;
                 shopExiting = false;
                 shopApproachT = 0;
@@ -874,6 +949,11 @@ public class GameWorld {
     private boolean isShopWave(int next) {
         if (next <= 1) return false;
         return next <= 80 ? (next % 10 == 1) : (next % 5 == 1);
+    }
+
+    /** Boss 停留高度:在顶部血条下方,并让开刘海。 */
+    private float bossY() {
+        return 280 * S + hudTop;
     }
 
     private static float clampF(float v, float lo, float hi) {
@@ -1756,7 +1836,7 @@ public class GameWorld {
         boolean big = w % 10 == 0;
         int idx = big ? (w / 10 - 1) : ((w - 5) / 10);
         idx = ((idx % 10) + 10) % 10;
-        return big ? Ships.BOSS_BIG[bigNameOrder[idx]] : Ships.BOSS_SMALL[smallNameOrder[idx]];
+        return Lang.text(context, big ? Ships.BOSS_BIG[bigNameOrder[idx]] : Ships.BOSS_SMALL[smallNameOrder[idx]]);
     }
 
     private void spawnBoss() {
@@ -1794,7 +1874,7 @@ public class GameWorld {
                 e.shield = 0;
                 explosion(e.x, e.y, 0xFF64FFDA, 10, 0.9f);
                 snd.play(SoundManager.HIT, 0.7f);
-                textPop(e.x, e.y, "破盾!", 0xFF64FFDA);
+                textPop(e.x, e.y, t(R.string.pop_shield_break), 0xFF64FFDA);
             }
             return;
         }
@@ -1881,7 +1961,7 @@ public class GameWorld {
                     eBullets.remove(i);
                     float pct = fromBoss ? 0.20f + rnd.nextFloat() * 0.30f
                             : 0.10f + rnd.nextFloat() * 0.15f;
-                    playerHit(hpMax * pct);
+                    playerHit(HealthRules.damageBase(hpMax) * pct);
                     break;
                 }
             }
@@ -1943,10 +2023,11 @@ public class GameWorld {
         if (state == ST_PLAYING && !playerInvuln()) {
             for (int j = enemies.size() - 1; j >= 0; j--) {
                 Enemy e = enemies.get(j);
+                if (e.dying) continue;   // Boss 已击败,爆炸动画期间的残骸不再伤人
                 float rr = e.r * 0.7f + player.hitR() * 1.4f;
                 if (dist2(e.x, e.y, player.x, player.y) < rr * rr) {
-                    float dmg = e.type == E_BOSS ? hpMax * 0.5f
-                            : hpMax * (0.20f + rnd.nextFloat() * 0.10f);
+                    float dmg = HealthRules.damageBase(hpMax)
+                            * (e.type == E_BOSS ? 0.5f : 0.20f + rnd.nextFloat() * 0.10f);
                     hurtEnemy(e, 6);
                     if (e.hp <= 0) killEnemy(j, e);
                     playerHit(dmg);
@@ -2228,22 +2309,22 @@ public class GameWorld {
             case PU_WEAPON:
                 if (weapon < MAX_WEAPON) {
                     weapon++;
-                    textPop(player.x, player.y - 70 * S, "火力提升!", 0xFF40C4FF);
+                    textPop(player.x, player.y - 70 * S, t(R.string.pop_fire_up), 0xFF40C4FF);
                 } else {
                     overdriveT = 6f;    // 满级再捡:6 秒暴走
-                    textPop(player.x, player.y - 90 * S, "暴 走 !!", 0xFFFFD740);
+                    textPop(player.x, player.y - 90 * S, t(R.string.pop_overdrive), 0xFFFFD740);
                     snd.play(SoundManager.WARNING, 0.7f);
                 }
                 break;
             case PU_WING:
                 wingStock += 2;   // 无上限,可无限堆叠
-                textPop(player.x, player.y - 70 * S, "僚机 +2", 0xFF4DD0E1);
+                textPop(player.x, player.y - 70 * S, t(R.string.pop_wing), 0xFF4DD0E1);
                 deployWingmen();
                 break;
             case PU_SKILL:
                 if (skillStock < SKILL_CAP) {
                     skillStock++;
-                    textPop(player.x, player.y - 70 * S, "技能 +1", 0xFFE040FB);
+                    textPop(player.x, player.y - 70 * S, t(R.string.pop_skill), 0xFFE040FB);
                 } else {
                     score += (long) (450 * scoreMult);
                     textPop(player.x, player.y - 70 * S, "+500", 0xFFFFF176);
@@ -2251,18 +2332,18 @@ public class GameWorld {
                 break;
             case PU_BOMB:
                 bombs++;   // 无限囤积
-                textPop(player.x, player.y - 70 * S, "炸弹 +1", 0xFFFFA726);
+                textPop(player.x, player.y - 70 * S, t(R.string.pop_bomb), 0xFFFFA726);
                 break;
             case PU_SHIELD:
                 shieldT = 6f;   // 护盾:6 秒无敌
-                textPop(player.x, player.y - 70 * S, "护盾启动!", 0xFF40C4FF);
+                textPop(player.x, player.y - 70 * S, t(R.string.pop_shield), 0xFF40C4FF);
                 snd.play(SoundManager.WARNING, 0.5f);
                 break;
             default:
                 if (hp < hpMax) {
                     float heal = hpMax * 0.4f;
                     hp = Math.min(hpMax, hp + heal);
-                    textPop(player.x, player.y - 70 * S, "维修 +" + (int) heal, 0xFF00E676);
+                    textPop(player.x, player.y - 70 * S, t(R.string.pop_repair, (int) heal), 0xFF00E676);
                 } else {
                     score += (long) (950 * scoreMult);
                     textPop(player.x, player.y - 70 * S, "+1000", 0xFFFFF176);
@@ -2338,10 +2419,11 @@ public class GameWorld {
         player.invincible = 3f;
         bulletsToSparks();
         deployWingmen();   // 用剩余库存重新部署僚机
-        textPop(player.x, player.y - 80 * S, "复活!", 0xFF00E676);
+        textPop(player.x, player.y - 80 * S, t(R.string.pop_revive), 0xFF00E676);
         snd.play(SoundManager.POWERUP);
         state = ST_PLAYING;
         movePid = -1;
+        persistGame();   // 钻石已扣,立即记下复活次数
     }
 
     private void bulletsToSparks() {
@@ -2388,6 +2470,7 @@ public class GameWorld {
         newRecord = score > best;
         Prefs.addScore(getContext(), score, wave);
         Prefs.clearSave(getContext());
+        Prefs.resetUpgrades(getContext());   // 本局结束,强化随之归零
         flushCoins();
         snd.play(SoundManager.GAMEOVER);
         snd.vibrate(420);
@@ -2832,10 +2915,10 @@ public class GameWorld {
                 return;
             }
             if (entering) {
-                // 下移到位后停在 230,保持无敌/不开火;第二声警告(见上方独立计时)响完再过 0.6s 才开打
-                if (y < 230 * S) {
+                // 下移到位后停在 bossY(),保持无敌/不开火;第二声警告(见上方独立计时)响完再过 0.6s 才开打
+                if (y < bossY()) {
                     y += 150 * S * dt;
-                    if (y > 230 * S) y = 230 * S;
+                    if (y > bossY()) y = bossY();
                 }
                 if (enterWarnT <= 0 && attackDelayT > 0) {
                     attackDelayT -= dt;
@@ -2869,7 +2952,7 @@ public class GameWorld {
             if (morphing) {
                 morphT -= dt;
                 x += (W / 2f - x) * Math.min(1f, dt * 4f);
-                y += (230 * S - y) * Math.min(1f, dt * 4f);
+                y += (bossY() - y) * Math.min(1f, dt * 4f);
                 float prog = 1f - morphT / morphDur;   // 0→1
                 morphScale = 1f + 0.28f * (float) Math.sin(prog * Math.PI)
                         + 0.10f * (float) Math.sin(gameTime * 28);
@@ -2920,7 +3003,7 @@ public class GameWorld {
             // 攻击阶段:左右 + 上下游弋
             moveT += dt;
             x = baseX + (float) Math.sin(moveT * 0.55 * spd) * W * 0.28f;
-            y = 230 * S + (float) Math.sin(moveT * 0.9 * spd) * 55 * S;
+            y = bossY() + (float) Math.sin(moveT * 0.9 * spd) * 55 * S;
 
             // 每个 Boss 用各自外形的专属弹幕组合(轮换)
             int[] rot = BOSS_PATTERNS[variant];
@@ -3116,23 +3199,21 @@ public class GameWorld {
     }
 
     private void handlePauseMenuTap(float x, float y) {
-        if (pauseRects[0].contains(x, y)) {           // 继续
+        if (hit(pauseRects[0], x, y)) {               // 继续
             snd.play(SoundManager.CLICK);
             state = ST_PLAYING;
             movePid = -1;
-        } else if (pauseRects[1].contains(x, y)) {    // 重新开始
+        } else if (hit(pauseRects[1], x, y)) {        // 重新开始
             snd.play(SoundManager.CLICK);
-            startGame(null);
-        } else if (pauseRects[2].contains(x, y)) {    // 切换操作方式(即时生效)
+            restartRun();
+        } else if (hit(pauseRects[2], x, y) || hit(pauseRects[3], x, y)) {   // 选择操作方式(即时生效)
             snd.play(SoundManager.CLICK);
-            controlMode = 1 - controlMode;
+            controlMode = hit(pauseRects[2], x, y) ? 0 : 1;
             Prefs.setControlMode(getContext(), controlMode);
-        } else if (pauseRects[3].contains(x, y)) {    // 帮助
+        } else if (hit(pauseRects[4], x, y)) {        // 帮助
             snd.play(SoundManager.CLICK);
-            Context ctx = getContext();
-            android.content.Intent it = new android.content.Intent(ctx, HelpActivity.class);
-            openActivity(it);
-        } else if (pauseRects[4].contains(x, y)) {    // 保存并退出
+            openActivity(new android.content.Intent(getContext(), HelpActivity.class));
+        } else if (hit(pauseRects[5], x, y)) {        // 保存并退出
             snd.play(SoundManager.CLICK);
             saveIfActive();
             finishActivity();
@@ -3140,12 +3221,29 @@ public class GameWorld {
     }
 
     private void handleGameOverTap(float x, float y) {
-        if (overRects[0].contains(x, y)) {
+        if (hit(overRects[0], x, y)) {
             snd.play(SoundManager.CLICK);
-            startGame(null);
-        } else if (overRects[1].contains(x, y)) {
+            restartRun();
+        } else if (hit(overRects[1], x, y)) {
             snd.play(SoundManager.CLICK);
             finishActivity();
+        }
+    }
+
+    /**
+     * 重新开始 = 主菜单「新游戏」:回到战前准备,强化归零后重新配置。
+     * 暂停中重开会先存档,点「出战」才会覆盖它;误触可返回主菜单继续原来那局。
+     */
+    private void restartRun() {
+        saveIfActive();
+        runClosed = true;
+        if (context instanceof Activity) {
+            final Activity activity = (Activity) context;
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing()) return;   // 连点只响应一次
+                activity.startActivity(new android.content.Intent(activity, PrebattleActivity.class));
+                activity.finish();
+            });
         }
     }
 
@@ -3397,17 +3495,7 @@ public class GameWorld {
             path.lineTo(w.x + r * 0.18f, w.y + r * 0.5f);
             path.close();
             c.drawPath(path, paint);
-            // 机体
-            path.reset();
-            path.moveTo(w.x, w.y - r);
-            path.lineTo(w.x + r * 0.8f, w.y + r * 0.55f);
-            path.lineTo(w.x, w.y + r * 0.25f);
-            path.lineTo(w.x - r * 0.8f, w.y + r * 0.55f);
-            path.close();
-            paint.setColor(color);
-            c.drawPath(path, paint);
-            paint.setColor(0xCCFFFFFF);
-            c.drawCircle(w.x, w.y - r * 0.15f, r * 0.16f, paint);
+            art.wing(c, w.x, w.y, r, color);
         }
     }
 
@@ -3444,59 +3532,23 @@ public class GameWorld {
         c.rotate(player.bank * 9, x, y);
         c.scale(1 - 0.22f * Math.abs(player.bank), 1, x, y);
 
-        // 尾焰
-        float flick = 0.7f + 0.3f * (float) Math.sin(gameTime * 40);
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(0x66FF9800);
-        path.reset();
-        path.moveTo(x - size * 0.2f, y + size * 0.6f);
-        path.lineTo(x, y + size * (1.15f + 0.4f * flick));
-        path.lineTo(x + size * 0.2f, y + size * 0.6f);
-        path.close();
-        c.drawPath(path, paint);
-        paint.setColor(0xCCFFC107);
-        path.reset();
-        path.moveTo(x - size * 0.12f, y + size * 0.62f);
-        path.lineTo(x, y + size * (0.95f + 0.3f * flick));
-        path.lineTo(x + size * 0.12f, y + size * 0.62f);
-        path.close();
-        c.drawPath(path, paint);
-
-        // 机身
-        path.reset();
-        path.moveTo(x, y - size);
-        path.lineTo(x + size * 0.2f, y - size * 0.25f);
-        path.lineTo(x + size * 0.9f, y + size * 0.4f);
-        path.lineTo(x + size * 0.62f, y + size * 0.55f);
-        path.lineTo(x + size * 0.2f, y + size * 0.38f);
-        path.lineTo(x + size * 0.26f, y + size * 0.82f);
-        path.lineTo(x, y + size * 0.62f);
-        path.lineTo(x - size * 0.26f, y + size * 0.82f);
-        path.lineTo(x - size * 0.2f, y + size * 0.38f);
-        path.lineTo(x - size * 0.62f, y + size * 0.55f);
-        path.lineTo(x - size * 0.9f, y + size * 0.4f);
-        path.lineTo(x - size * 0.2f, y - size * 0.25f);
-        path.close();
-        paint.setShader(new LinearGradient(x, y - size, x, y + size,
-                Ships.TOP[shipIdx], Ships.BOT[shipIdx], Shader.TileMode.CLAMP));
-        c.drawPath(path, paint);
-        paint.setShader(null);
+        art.flame(c, shipIdx, x, y, size, 0.5f + 0.5f * (float) Math.sin(gameTime * 40));
+        art.ship(c, shipIdx, x, y, size, false);
 
         // 翼灯
+        float tipX = size * Art.tipX(shipIdx), tipY = y + size * Art.tipY(shipIdx);
+        paint.setStyle(Paint.Style.FILL);
         paint.setColor(0xFFFF5252);
-        c.drawCircle(x - size * 0.78f, y + size * 0.42f, 3.5f * S, paint);
+        c.drawCircle(x - tipX, tipY, 3.5f * S, paint);
         paint.setColor(0xFF69F0AE);
-        c.drawCircle(x + size * 0.78f, y + size * 0.42f, 3.5f * S, paint);
-
-        // 座舱
-        paint.setColor(0xFFFFF59D);
-        c.drawCircle(x, y - size * 0.15f, size * 0.14f, paint);
+        c.drawCircle(x + tipX, tipY, 3.5f * S, paint);
 
         // 炮口火光
         if (player.muzzle > 0) {
-            float k = player.muzzle / 0.05f;
+            float k = player.muzzle / 0.05f, mx = size * Art.muzzleX(shipIdx);
             paint.setColor(Color.argb((int) (200 * k), 255, 240, 150));
-            c.drawCircle(x, y - size * 1.05f, 10 * S * k, paint);
+            c.drawCircle(x - mx, y - size * 1.05f, 10 * S * k, paint);
+            if (mx > 0) c.drawCircle(x + mx, y - size * 1.05f, 10 * S * k, paint);
         }
 
         // 暴走金色光环
@@ -3523,6 +3575,21 @@ public class GameWorld {
             paint.setColor(Color.argb(a / 5, 0, 229, 255));
             c.drawCircle(x, y, 62 * S, paint);
         }
+        // 机身下方的生命弧,不用抬头看左上角
+        float arc = size + 32 * S;
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(7 * S);
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        tmpRect.set(x - arc, y - arc, x + arc, y + arc);
+        paint.setColor(0x2EEDF2F5);
+        c.drawArc(tmpRect, 40, 100, false, paint);
+        float hpLeft = clampF(hp / hpMax, 0, 1);
+        if (hpLeft > 0) {
+            paint.setColor(hpColor());
+            c.drawArc(tmpRect, 140 - 100 * hpLeft, 100 * hpLeft, false, paint);
+        }
+        paint.setStrokeCap(Paint.Cap.BUTT);
+        paint.setStyle(Paint.Style.FILL);
         // 护盾(D):更明显的蓝色能量罩 + 剩余时间环
         if (shieldT > 0) {
             float br = 70 * S;
@@ -3653,21 +3720,9 @@ public class GameWorld {
         float y = player.y;
         float size = 46 * S * shipScale;
         float shimmer = 0.55f + 0.25f * (float) Math.sin(gameTime * 12 + x);
-        int top = Ships.TOP[shipIdx];
-        path.reset();
-        path.moveTo(x, y - size);
-        path.lineTo(x + size * 0.5f, y + size * 0.45f);
-        path.lineTo(x, y + size * 0.22f);
-        path.lineTo(x - size * 0.5f, y + size * 0.45f);
-        path.close();
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(Color.argb((int) (140 * shimmer), Color.red(top), Color.green(top), Color.blue(top)));
-        c.drawPath(path, paint);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(2 * S);
-        paint.setColor(Color.argb((int) (180 * shimmer), 255, 255, 255));
-        c.drawPath(path, paint);
-        paint.setStyle(Paint.Style.FILL);
+        int top = Ships.TOP[shipIdx] & 0xFFFFFF;
+        art.silhouette(c, shipIdx, x, y, size, (int) (140 * shimmer) << 24 | top,
+                (int) (180 * shimmer) << 24 | 0xFFFFFF, 2 * S);
     }
 
     /** 大招护体能量罩:战机与僚机全程无敌的可视化(用战机配色)。 */
@@ -4012,9 +4067,8 @@ public class GameWorld {
                     c.drawLine(x, y + r * 0.6f, x, H, paint);
                     paint.setColor(0xFFFF5252);
                     paint.setTextAlign(Paint.Align.CENTER);
-                    paint.setTextSize(34 * S);
                     paint.setTypeface(Typeface.DEFAULT_BOLD);
-                    c.drawText("⚠ 必杀蓄力", x, y + r + 60 * S, paint);
+                    drawFitted(c, t(R.string.hud_ult_charge), x, y + r + 60 * S, 34 * S, 360 * S);
                 } else if (e.ultPhase == 2) {
                     float lx = e.ultX;
                     float pulse2 = 0.85f + 0.15f * (float) Math.sin(gameTime * 50);
@@ -4309,9 +4363,8 @@ public class GameWorld {
                 paint.setColor(p.color);
                 paint.setAlpha((int) (255 * k));
                 paint.setTextAlign(Paint.Align.CENTER);
-                paint.setTextSize(p.size);
                 paint.setTypeface(Typeface.DEFAULT_BOLD);
-                c.drawText(p.text, p.x, p.y, paint);
+                drawFitted(c, p.text, p.x, p.y, p.size, W - 48 * S);
             } else if (p.kind == P_FLASH) {
                 paint.setColor(p.color);
                 paint.setAlpha((int) (160 * k));
@@ -4342,276 +4395,282 @@ public class GameWorld {
     }
 
     private void drawHud(Canvas c) {
-        paint.setStyle(Paint.Style.FILL);
-        // 分数 + 波数(顶部居中)
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
-        paint.setTextSize(44 * S);
-        paint.setColor(Color.WHITE);
-        c.drawText(String.format(Locale.getDefault(), "%,d", score), W / 2f, 52 * S + hudTop, paint);
-        paint.setTextSize(24 * S);
-        paint.setColor(0xFF78909C);
-        c.drawText("第 " + wave + " 波", W / 2f, 84 * S + hudTop, paint);
-
-        // 生命值条(分数下方居中,不再与分数重叠)
-        float hbW = 300 * S, hbH = 22 * S;
-        float hbX = (W - hbW) / 2f, hbY = 98 * S + hudTop;
-        paint.setColor(0x66000000);
-        tmpRect.set(hbX, hbY, hbX + hbW, hbY + hbH);
-        c.drawRoundRect(tmpRect, 11 * S, 11 * S, paint);
+        float top = hudTop;
+        // 生命(左上)
         float hpRatio = Math.max(0, hp / hpMax);
-        int hpColor = hpRatio > 0.5f ? 0xFF66BB6A : (hpRatio > 0.25f ? 0xFFFFB300 : 0xFFEF5350);
-        paint.setColor(hpColor);
-        tmpRect.set(hbX, hbY, hbX + hbW * hpRatio, hbY + hbH);
-        c.drawRoundRect(tmpRect, 11 * S, 11 * S, paint);
-        paint.setColor(Color.WHITE);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTextSize(18 * S);
-        c.drawText((int) hp + " / " + (int) hpMax, W / 2f, hbY + hbH - 6 * S, paint);
+        art.panel(c, 24 * S, top + 18 * S, 214 * S, 30 * S, 0xBF0F161D, Art.LINE, 8 * S, 2 * S);
+        art.fillBar(c, 27 * S, top + 21 * S, 208 * S, 24 * S, hpRatio, hpColor(), 6 * S);
+        art.outlined(c, (int) hp + " / " + (int) hpMax, 131 * S, top + 40 * S, 20 * S, 200 * S);
 
-        // 连击 / 暴走(HP 条下方居中)
-        float infoY = 150 * S + hudTop;
+        // 金币(显示总库存持有量)+ 钻石
+        float moneyY = top + 74 * S;
+        art.icon(c, Art.I_COIN, 35 * S, moneyY, 10 * S, Art.COIN);
+        float cw = art.text(c, Lang.number(Prefs.getCoins(getContext()) + pendingBank),
+                52 * S, moneyY + 8 * S, 24 * S, Art.COIN, Art.LEFT, Art.NUM, 130 * S);
+        float dx = 52 * S + cw + 26 * S;
+        art.icon(c, Art.I_DIAMOND, dx, moneyY, 11 * S, Art.DIAMOND);
+        art.text(c, Lang.number(Prefs.getDiamonds(getContext())),
+                dx + 17 * S, moneyY + 8 * S, 24 * S, Art.DIAMOND, Art.LEFT, Art.NUM, 90 * S);
+
+        // 分数 + 波数(正中)
+        art.text(c, Lang.number(score), W / 2f, top + 54 * S, 50 * S, Color.WHITE, Art.CENTER, Art.NUM, 230 * S);
+        art.text(c, t(R.string.hud_wave, wave), 380 * S, top + 84 * S, 23 * S, Art.SUB, Art.CENTER, Art.BOLD, 180 * S);
+
+        // 暂停(右上)
+        art.panel(c, pauseBtn, 0xBF1D2A35, Art.LINE, 16 * S, 2 * S);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(Art.INK);
+        float pcx = pauseBtn.centerX(), pcy = pauseBtn.centerY();
+        c.drawRect(pcx - 15 * S, pcy - 16 * S, pcx - 5 * S, pcy + 16 * S, paint);
+        c.drawRect(pcx + 5 * S, pcy - 16 * S, pcx + 15 * S, pcy + 16 * S, paint);
+
+        drawBossBar(c);
+        drawCombo(c);
+
+        // 炸弹按钮(冷却中显示进度环 + 剩余秒数);Boss 进场/变身期间禁用变灰
+        boolean bombReady = bombs > 0 && bombCooldown <= 0 && !(boss != null && (boss.entering || boss.morphing));
+        drawRoundButton(c, bombBtn, Art.I_BOMB, Art.DIAMOND, bombReady, bombCooldown > 0, "×" + bombs);
+        if (bombCooldown > 0) {
+            ring(c, bombBtn, 1 - bombCooldown / BOMB_COOLDOWN, Art.DIAMOND);
+            art.text(c, String.valueOf((int) Math.ceil(bombCooldown)), bombBtn.centerX(), bombBtn.centerY() + 18 * S,
+                    52 * S, Art.INK, Art.CENTER, Art.NUM, 90 * S);
+        }
+
+        // 技能按钮(激活中显示倒计时环与技能名)
+        boolean active = skillActiveT > 0;
+        drawRoundButton(c, skillBtn, Art.I_SKILL, Art.SKILL, active || cheat() || skillStock > 0, false,
+                cheat() ? "∞" : "×" + skillStock);
+        if (active) {
+            ring(c, skillBtn, skillActiveT / Math.max(1f, skillDur), Art.SKILL);
+            paint.setColor(Art.SKILL);
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTypeface(Typeface.DEFAULT_BOLD);
+            drawFitted(c, t(Ships.SHIP_SKILL[shipIdx]), skillBtn.centerX(), skillBtn.top - 14 * S, 24 * S, 300 * S);
+        }
+
+        // 僚机库存(底部两个按钮之间)
+        String stock = t(R.string.hud_wings, wingStock);
+        float sw = Math.min(300 * S, art.width(stock, 23 * S, Art.BOLD)), sx = (W - sw - 34 * S) / 2f;
+        art.wing(c, sx + 13 * S, H - 34 * S, 17 * S, Ships.WING_COLORS[wingType]);
+        art.text(c, stock, sx + 34 * S, H - 28 * S, 23 * S, 0xCC9DB0BD, Art.LEFT, Art.BOLD, sw + 1);
+    }
+
+    private int hpColor() {
+        float r = hp / hpMax;
+        return r > 0.5f ? Art.GREEN : r > 0.25f ? Art.YELLOW : Art.RED;
+    }
+
+    /** Boss 名号与血条,独占一行:小 Boss 单管;大 Boss 蓝条(一阶段)覆盖在红条(二阶段)之上。 */
+    private void drawBossBar(Canvas c) {
+        if (boss == null || boss.entering || boss.dying) return;
+        float x = 24 * S, w = W - 48 * S, y = hudTop + 134 * S, h = 20 * S;
+        art.bar(c, x, y, w, h, 0, 0, 8 * S);
+        if (boss.miniBoss) {
+            art.fillBar(c, x, y, w, h, boss.hp / boss.maxHp, Art.RED, 8 * S);
+        } else {
+            float half = boss.maxHp / 2f;
+            art.fillBar(c, x, y, w, h, boss.hp / half, Art.RED, 8 * S);
+            art.fillBar(c, x, y, w, h, (boss.hp - half) / half, 0xFF4C8DFF, 8 * S);
+        }
+        int percent = (int) Math.ceil(100 * Math.max(0, boss.hp) / boss.maxHp);
+        art.text(c, percent + "%", W - 24 * S, y - 9 * S, 24 * S, Art.INK, Art.RIGHT, Art.NUM, 90 * S);
+        String kind = boss.miniBoss ? t(R.string.hud_mini_boss) : dir("BOSS");
+        float kw = art.text(c, kind, x, y - 9 * S, 22 * S, Art.RED, Art.LEFT, Art.BOLD, 200 * S);
+        String name = dir((boss.bossName != null ? boss.bossName : "")
+                + (boss.enraged ? " · " + Lang.text(context, R.string.hud_phase_two) : ""));
+        art.text(c, name, x + kw + 12 * S, y - 9 * S, 26 * S, boss.enraged ? Art.RED : Art.INK,
+                Art.LEFT, Art.BOLD, w - kw - 110 * S);
+    }
+
+    /** 连击(右侧):大数字 + 倍率 + 3 秒倒计时条;暴走剩余时间接在下面。 */
+    private void drawCombo(Canvas c) {
+        float right = W - 24 * S, y = hudTop + 262 * S;
         if (comboCount >= 3) {
             float m = comboMult();
-            int col = m >= 3 ? 0xFFFF5252 : m >= 2 ? 0xFFFFB300 : m >= 1.5f ? 0xFFFFEE58 : 0xFFB0BEC5;
-            paint.setColor(col);
-            paint.setTextSize(28 * S);
-            String txt = "连击 " + comboCount;
-            if (m > 1f) {
-                txt += m == (long) m ? String.format(Locale.getDefault(), "  x%d", (long) m)
-                        : String.format(Locale.getDefault(), "  x%.1f", m);
-            }
-            c.drawText(txt, W / 2f, infoY, paint);
+            int col = m >= 3 ? Art.RED : m >= 2 ? Art.YELLOW : m >= 1.5f ? Art.COIN : Art.INK;
+            art.text(c, String.valueOf(comboCount), right, y, 84 * S, col, Art.RIGHT, Art.NUM, 220 * S);
+            String label = t(R.string.hud_combo);
+            if (m > 1f) label += " ×" + (m == (long) m ? String.valueOf((long) m) : Lang.decimal(m));
+            art.text(c, label, right, y + 36 * S, 27 * S, Art.INK, Art.RIGHT, Art.BOLD, 240 * S);
+            float left = clampF(comboTimer / 3f, 0, 1), bw = 130 * S;
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor(0x33EDF2F5);
+            c.drawRect(right - bw, y + 50 * S, right, y + 58 * S, paint);
+            paint.setColor(left < 0.34f ? Art.RED : col);
+            c.drawRect(right - bw * left, y + 50 * S, right, y + 58 * S, paint);
         }
         if (overdriveT > 0) {
-            paint.setColor(0xFFFFD740);
-            paint.setTextSize(26 * S);
-            c.drawText(String.format(Locale.getDefault(), "⚡ 暴走 %.1fs", overdriveT),
-                    W / 2f, infoY + 30 * S, paint);
+            art.text(c, t(R.string.hud_overdrive, Lang.decimal(overdriveT)), right, y + 94 * S,
+                    25 * S, 0xFFFFE08A, Art.RIGHT, Art.BOLD, 200 * S);
         }
+    }
 
-        // 金币(显示总库存持有量)+ 钻石(左上角)
-        long coinsHeld = Prefs.getCoins(getContext()) + pendingBank;
-        float cy = 46 * S + hudTop;
-        paint.setColor(0xFFFFD54F);
-        c.drawCircle(34 * S, cy, 11 * S, paint);
-        paint.setColor(0xFFFFF8E1);
-        c.drawCircle(34 * S, cy, 6f * S, paint);
-        paint.setColor(0xFFFFE082);
-        paint.setTextAlign(Paint.Align.LEFT);
-        paint.setTextSize(26 * S);
-        c.drawText(String.valueOf(coinsHeld), 52 * S, cy + 9 * S, paint);
-        // 钻石(金币下一行)
-        float dy = 80 * S + hudTop;
-        paint.setColor(0xFF40C4FF);
-        path.reset();
-        path.moveTo(34 * S, dy - 11 * S);
-        path.lineTo(34 * S + 9 * S, dy);
-        path.lineTo(34 * S, dy + 11 * S);
-        path.lineTo(34 * S - 9 * S, dy);
-        path.close();
-        c.drawPath(path, paint);
-        paint.setColor(0xFF80D8FF);
-        c.drawText(String.valueOf(Prefs.getDiamonds(getContext())), 52 * S, dy + 9 * S, paint);
-
-        // 暂停按钮
-        paint.setColor(0x33FFFFFF);
-        c.drawRoundRect(pauseBtn, 16 * S, 16 * S, paint);
-        paint.setColor(0xFFECEFF1);
-        float pcx = pauseBtn.centerX(), pcy = pauseBtn.centerY();
-        tmpRect.set(pcx - 14 * S, pcy - 16 * S, pcx - 5 * S, pcy + 16 * S);
-        c.drawRoundRect(tmpRect, 3 * S, 3 * S, paint);
-        tmpRect.set(pcx + 5 * S, pcy - 16 * S, pcx + 14 * S, pcy + 16 * S);
-        c.drawRoundRect(tmpRect, 3 * S, 3 * S, paint);
-
-        // 僚机库存(右上,暂停键下方)
-        float wgy = pauseBtn.bottom + 44 * S;
-        float wgr = 14 * S;
-        path.reset();
-        path.moveTo(pcx - 24 * S, wgy - wgr);
-        path.lineTo(pcx - 24 * S + wgr * 0.8f, wgy + wgr * 0.55f);
-        path.lineTo(pcx - 24 * S, wgy + wgr * 0.25f);
-        path.lineTo(pcx - 24 * S - wgr * 0.8f, wgy + wgr * 0.55f);
-        path.close();
-        paint.setColor(0xFF4DD0E1);
-        c.drawPath(path, paint);
-        paint.setColor(Color.WHITE);
-        paint.setTextAlign(Paint.Align.LEFT);
-        paint.setTextSize(28 * S);
-        c.drawText("x" + wingStock, pcx - 2 * S, wgy + 10 * S, paint);
-
-        // 炸弹按钮(冷却中显示进度环 + 剩余秒数)
-        boolean bombReady = bombs > 0 && bombCooldown <= 0
-                && !(boss != null && (boss.entering || boss.morphing));   // Boss 进场/变身期间禁用变灰
-        float bcx = bombBtn.centerX(), bcy = bombBtn.centerY(), br = bombBtn.width() / 2;
-        paint.setColor(bombReady ? 0x332196F3 : 0x22FFFFFF);
-        c.drawCircle(bcx, bcy, br, paint);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(3 * S);
-        paint.setColor(bombReady ? 0xFF40C4FF : 0x55FFFFFF);
-        c.drawCircle(bcx, bcy, br, paint);
+    /** 左右下角的圆形按钮 + 数量角标。hideIcon 时留空给倒计时数字。 */
+    private void drawRoundButton(Canvas c, RectF r, int icon, int color, boolean ready, boolean hideIcon, String count) {
+        float cx = r.centerX(), cy = r.centerY(), rad = r.width() / 2 - 2 * S;
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(bombReady ? 0xFFECEFF1 : 0x66ECEFF1);
-        c.drawCircle(bcx, bcy + 6 * S, 22 * S, paint);
+        paint.setColor(0xCC1D2A35);
+        c.drawCircle(cx, cy, rad, paint);
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(4 * S);
-        c.drawLine(bcx + 8 * S, bcy - 12 * S, bcx + 18 * S, bcy - 26 * S, paint);
+        paint.setColor(ready ? color : 0x669DB0BD);
+        c.drawCircle(cx, cy, rad, paint);
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(0xFFFFA726);
-        c.drawCircle(bcx + 19 * S, bcy - 28 * S, 5 * S, paint);
-        paint.setColor(Color.WHITE);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTextSize(26 * S);
-        c.drawText("x" + bombs, bcx + br * 0.75f, bcy + br * 0.9f, paint);
-        if (bombCooldown > 0) {
-            float frac = 1 - bombCooldown / BOMB_COOLDOWN;
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(6 * S);
-            paint.setColor(0xFF40C4FF);
-            tmpRect.set(bcx - br + 4 * S, bcy - br + 4 * S, bcx + br - 4 * S, bcy + br - 4 * S);
-            c.drawArc(tmpRect, -90, 360 * frac, false, paint);
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(0xDDFFFFFF);
-            paint.setTextSize(40 * S);
-            c.drawText(String.valueOf((int) Math.ceil(bombCooldown)), bcx, bcy + 14 * S, paint);
-        }
+        if (!hideIcon) art.icon(c, icon, cx, cy - 4 * S, 36 * S, ready ? Art.INK : 0x669DB0BD);
+        float bw = Math.max(62 * S, art.width(count, 26 * S, Art.NUM) + 22 * S);
+        float bx = Math.min(cx + 26 * S, W - 14 * S - bw), by = cy + 38 * S;
+        art.panel(c, bx, by, bw, 40 * S, ready ? color : 0xFF56697A, 0, 8 * S, 0);
+        art.text(c, count, bx + bw / 2, by + 29 * S, 26 * S, Art.BG, Art.CENTER, Art.NUM, bw);
+    }
 
-        // 技能按钮(右下,激活中显示倒计时环)
-        boolean skillReady = (cheat() || skillStock > 0) && skillActiveT <= 0;
-        float scx = skillBtn.centerX(), scy = skillBtn.centerY(), sbr = skillBtn.width() / 2;
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(skillActiveT > 0 ? 0x55D500F9 : (skillReady ? 0x33D500F9 : 0x22FFFFFF));
-        c.drawCircle(scx, scy, sbr, paint);
+    private void ring(Canvas c, RectF r, float ratio, int color) {
         paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(3 * S);
-        paint.setColor(skillReady || skillActiveT > 0 ? 0xFFE040FB : 0x55FFFFFF);
-        c.drawCircle(scx, scy, sbr, paint);
+        paint.setStrokeWidth(8 * S);
+        paint.setColor(color);
+        tmpRect.set(r);
+        tmpRect.inset(10 * S, 10 * S);
+        c.drawArc(tmpRect, -90, 360 * clampF(ratio, 0, 1), false, paint);
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor(skillReady || skillActiveT > 0 ? 0xFFF3E5F5 : 0x66F3E5F5);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTextSize(46 * S);
-        c.drawText("S", scx, scy + 6 * S, paint);
-        paint.setTextSize(26 * S);
-        paint.setColor(Color.WHITE);
-        c.drawText(cheat() ? "∞" : ("x" + skillStock), scx + sbr * 0.7f, scy + sbr * 0.9f, paint);
-        if (skillActiveT > 0) {
-            float frac = skillActiveT / Math.max(1f, skillDur);
-            paint.setStyle(Paint.Style.STROKE);
-            paint.setStrokeWidth(6 * S);
-            paint.setColor(0xFFE040FB);
-            tmpRect.set(scx - sbr + 4 * S, scy - sbr + 4 * S, scx + sbr - 4 * S, scy + sbr - 4 * S);
-            c.drawArc(tmpRect, -90, 360 * frac, false, paint);
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(0xFFE040FB);
-            paint.setTextSize(24 * S);
-            c.drawText(Ships.SHIP_SKILL[shipIdx], scx, scy - sbr - 12 * S, paint);
-        }
-
-        // Boss 血条:小 Boss 单管;大 Boss 蓝条(一阶段)覆盖在红条(二阶段)之上
-        if (boss != null && !boss.entering && !boss.dying) {
-            float bw = W * 0.72f;
-            float bx = (W - bw) / 2f, by = 158 * S + hudTop, bh = 16 * S;
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(0x66000000);
-            tmpRect.set(bx, by, bx + bw, by + bh);
-            c.drawRoundRect(tmpRect, 8 * S, 8 * S, paint);
-
-            if (boss.miniBoss) {
-                float ratio = Math.max(0, boss.hp / boss.maxHp);
-                paint.setColor(0xFFFF5252);
-                tmpRect.set(bx, by, bx + bw * ratio, by + bh);
-                c.drawRoundRect(tmpRect, 8 * S, 8 * S, paint);
-            } else {
-                float half = boss.maxHp / 2f;
-                // 红条(下层 = 二阶段血池):hp<=half 时随之缩短
-                float redRatio = Math.min(boss.hp, half) / half;
-                paint.setColor(0xFFFF1744);
-                tmpRect.set(bx, by, bx + bw * redRatio, by + bh);
-                c.drawRoundRect(tmpRect, 8 * S, 8 * S, paint);
-                // 蓝条(上层 = 一阶段血池):覆盖在红条之上
-                float blueRatio = boss.hp > half ? (boss.hp - half) / half : 0f;
-                if (blueRatio > 0f) {
-                    paint.setColor(0xFF2979FF);
-                    tmpRect.set(bx, by, bx + bw * blueRatio, by + bh);
-                    c.drawRoundRect(tmpRect, 8 * S, 8 * S, paint);
-                }
-            }
-            paint.setColor(boss.enraged ? 0xFFFF1744 : 0xFFFF8A80);
-            paint.setTextSize(24 * S);
-            paint.setTextAlign(Paint.Align.CENTER);
-            String nm = boss.bossName != null ? boss.bossName : "";
-            String label = (boss.miniBoss ? "小BOSS " : "BOSS ") + nm
-                    + (boss.enraged ? " · 二阶段" : "");
-            c.drawText(label, W / 2f, by - 8 * S, paint);
-        }
     }
 
     private void drawBanner(Canvas c) {
         if (bannerTimer <= 0 || state == ST_GAMEOVER) return;
         float total = bossBanner ? 1.8f : 2.2f;
         float t = total - bannerTimer;
-        float a = Math.min(1f, Math.min(t / 0.25f, bannerTimer / 0.4f));
+        int a = (int) (255 * clampF(Math.min(t / 0.25f, bannerTimer / 0.4f), 0, 1)) << 24;
+        float y = H * 0.42f;
         paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
         if (bossBanner) {     // 仅 Boss 真正登场时才显示警告(波次开始不显示)
-            int flash = (int) (t * 6) % 2;
-            paint.setColor(Color.argb((int) (255 * a), 255, flash == 0 ? 60 : 120, 60));
-            paint.setTextSize(64 * S);
-            c.drawText("警 告 !", W / 2f, H * 0.4f, paint);
-            paint.setTextSize(48 * S);
-            c.drawText((wave % 10 == 0 ? "BOSS  " : "小BOSS  ") + bossNameForWave(wave),
-                    W / 2f, H * 0.4f + 70 * S, paint);
+            float h = 190 * S, topY = y - 96 * S;
+            paint.setStyle(Paint.Style.FILL);
+            paint.setColor((a >>> 24) * 220 / 255 << 24 | (Art.BG & 0xFFFFFF));
+            c.drawRect(0, topY, W, topY + h, paint);
+            hazard(c, topY - 22 * S, 22 * S, a, t * 90 * S);
+            hazard(c, topY + h, 22 * S, a, -t * 90 * S);
+            boolean flash = (int) (t * 6) % 2 == 0;
+            paint.setTypeface(Art.HEAD);
+            paint.setColor(a | (flash ? Art.RED : Art.YELLOW) & 0xFFFFFF);
+            drawFitted(c, t(R.string.hud_warning), W / 2f, topY + 82 * S, 66 * S, W - 48 * S);
+            paint.setTypeface(Typeface.DEFAULT_BOLD);
+            paint.setColor(a | Art.INK & 0xFFFFFF);
+            drawFitted(c, (wave % 10 == 0 ? dir("BOSS") : t(R.string.hud_mini_boss)) + "  " + bossNameForWave(wave),
+                    W / 2f, topY + 150 * S, 44 * S, W - 48 * S);
         } else {
-            paint.setColor(Color.argb((int) (255 * a), 255, 255, 255));
-            paint.setTextSize(64 * S);
-            c.drawText("第 " + wave + " 波", W / 2f, H * 0.42f, paint);
+            paint.setTypeface(Art.HEAD);
+            paint.setColor(a | Art.INK & 0xFFFFFF);
+            drawFitted(c, t(R.string.hud_wave, wave), W / 2f, y, 68 * S, W - 48 * S);
+            float grow = clampF(t / 0.35f, 0, 1) * 130 * S;
+            paint.setColor(a | Art.YELLOW & 0xFFFFFF);
+            c.drawRect(W / 2f - grow, y + 28 * S, W / 2f + grow, y + 34 * S, paint);
         }
     }
 
-    private void drawCanvasButton(Canvas c, RectF r, String text, int color) {
+    /** 黄黑斜纹警戒带。a 为已移到最高位的透明度。 */
+    private void hazard(Canvas c, float y, float h, int a, float shift) {
         paint.setStyle(Paint.Style.FILL);
-        paint.setColor((color & 0x00FFFFFF) | 0x33000000);
-        c.drawRoundRect(r, 18 * S, 18 * S, paint);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(3 * S);
-        paint.setColor(color);
-        c.drawRoundRect(r, 18 * S, 18 * S, paint);
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(Color.WHITE);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
-        // 自适应:文字过长时缩小字号以适配按钮宽度
-        float ts = 34 * S;
-        float maxW = r.width() - 26 * S;
-        paint.setTextSize(ts);
-        while (paint.measureText(text) > maxW && ts > 18 * S) {
-            ts -= 1.5f * S;
-            paint.setTextSize(ts);
+        paint.setColor(a | Art.ON_YELLOW & 0xFFFFFF);
+        c.drawRect(0, y, W, y + h, paint);
+        float step = 48 * S;
+        path.reset();
+        for (float x = -2 * step + (shift % step + step) % step; x < W + step; x += step) {
+            path.moveTo(x, y + h);
+            path.lineTo(x + h, y);
+            path.lineTo(x + h + step / 2, y);
+            path.lineTo(x + step / 2, y + h);
+            path.close();
         }
-        c.drawText(text, r.centerX(), r.centerY() + ts * 0.36f, paint);
+        paint.setColor(a | Art.YELLOW & 0xFFFFFF);
+        c.save();
+        c.clipRect(0, y, W, y + h);
+        c.drawPath(path, paint);
+        c.restore();
+    }
+
+    // ================= 覆盖层(暂停 / 补给站 / 复活 / 结算)=================
+    // 覆盖层用 720 宽的设计坐标绘制,屏幕太矮时整体缩小;按钮区域也存设计坐标,点击时用 hit() 换算。
+
+    private float ovX, ovY, ovScale = 1, ovH;
+
+    private void beginOverlay(Canvas c, float minHeight) {
+        float room = H - hudTop;
+        ovScale = Math.min(S, room / minHeight);
+        ovH = room / ovScale;
+        ovX = (W - 720 * ovScale) / 2f;
+        ovY = hudTop;
+        c.save();
+        c.translate(ovX, ovY);
+        c.scale(ovScale, ovScale);
+        art.mirror = rtl ? 720 : 0;
+    }
+
+    private void endOverlay(Canvas c) {
+        art.mirror = 0;
+        c.restore();
+    }
+
+    private boolean hit(RectF r, float x, float y) {
+        return r.contains((x - ovX) / ovScale, (y - ovY) / ovScale);
+    }
+
+    /** 主操作按钮:黄底大字,可带一行小字。 */
+    private void drawPrimary(Canvas c, RectF r, float y, float h, String text, String sub) {
+        art.panel(c, art.place(r, 40, y, 640, h), Art.YELLOW, 0, 26, 0);
+        art.text(c, text, 360, y + h / 2 + (sub == null ? 17 : 1), 48, Art.ON_YELLOW, Art.CENTER, Art.HEAD, 580);
+        if (sub != null) art.text(c, sub, 360, y + h / 2 + 41, 25, Art.ON_YELLOW_SUB, Art.CENTER, Art.BOLD, 580);
+    }
+
+    private void drawSecondary(Canvas c, RectF r, float x, float y, float w, float h, String text, int color) {
+        art.panel(c, art.place(r, x, y, w, h), Art.PANEL, color, 18, 2.5f);
+        art.text(c, text, x + w / 2, y + h / 2 + 11, 31, color, Art.CENTER, Art.BOLD, w - 40);
+    }
+
+    /** 本局战况三格:击坠 / 最高连击 / 用时。 */
+    private void drawRunStats(Canvas c, float y) {
+        String time = String.format(Locale.US, "%02d:%02d", (int) (playTime / 60), (int) playTime % 60);
+        String[] values = {Lang.number(kills), Lang.number(maxCombo), time};
+        int[] labels = {R.string.stat_kills, R.string.stat_max_combo, R.string.stat_time};
+        for (int i = 0; i < 3; i++) {
+            float x = 40 + i * 216;
+            art.panel(c, x, y, 208, 100, 0xB31D2A35, Art.LINE, 14, 2);
+            art.text(c, values[i], x + 20, y + 48, 36, Art.INK, Art.LEFT, Art.NUM, 170);
+            art.text(c, t(labels[i]), x + 20, y + 81, 22, Art.SUB, Art.LEFT, Art.PLAIN, 172);
+        }
+    }
+
+    /** 数字带正负号、百分号时,在从右往左的语言里也保持原样。 */
+    private String ltr(String s) {
+        return rtl ? "\u202A" + s + "\u202C" : s;
+    }
+
+    private String change(String from, String to) {
+        return dir(ltr(from) + (rtl ? " ← " : " → ") + ltr(to));
     }
 
     private void drawPauseMenu(Canvas c) {
-        c.drawColor(0xAA000000);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
-        paint.setColor(Color.WHITE);
-        paint.setTextSize(58 * S);
-        c.drawText("已 暂 停", W / 2f, H * 0.22f, paint);
+        c.drawColor(0xF00F161D);
+        beginOverlay(c, 1040);
+        float y = Math.max(0, (ovH - 1000) * 0.42f);
+        art.text(c, t(R.string.pause_title), 360, y + 80, 68, Art.INK, Art.CENTER, Art.HEAD, 640);
+        art.text(c, t(R.string.hud_wave, wave) + "  ·  " + t(R.string.scores_score) + " " + Lang.number(score),
+                360, y + 128, 28, Art.SUB, Art.CENTER, Art.BOLD, 640);
+        drawRunStats(c, y + 172);
+        drawPrimary(c, pauseRects[0], y + 312, 128, t(R.string.menu_continue), null);
 
-        float bw = 420 * S, bh = 86 * S, gap = 26 * S;
-        float y0 = H * 0.30f;
-        String ctrl = controlMode == 0 ? "操作:相对拖动 ⇄" : "操作:跟随手指 ⇄";
-        String[] labels = {"继 续 游 戏", "重 新 开 始", ctrl, "帮 助", "保存并退出"};
-        int[] colors = {UiUtil.C_ACCENT, UiUtil.C_PRIMARY, 0xFF26C6DA, UiUtil.C_GOLD, UiUtil.C_WARN};
-        for (int i = 0; i < 5; i++) {
-            pauseRects[i].set(W / 2f - bw / 2, y0 + i * (bh + gap),
-                    W / 2f + bw / 2, y0 + i * (bh + gap) + bh);
-            drawCanvasButton(c, pauseRects[i], labels[i], colors[i]);
+        // 操作方式:点哪个用哪个,立即生效
+        int[] modes = {R.string.control_relative, R.string.control_follow};
+        for (int i = 0; i < 2; i++) {
+            boolean on = controlMode == i;
+            RectF r = art.place(pauseRects[2 + i], 40 + i * 324, y + 464, 316, 92);
+            art.panel(c, r, on ? Art.INK : Art.PANEL, on ? 0 : Art.LINE, 16, 2);
+            art.text(c, t(modes[i]), 198 + i * 324, y + 521, 30, on ? Art.BG : Art.SUB, Art.CENTER, Art.BOLD, 276);
         }
-        paint.setColor(0xFF78909C);
-        paint.setTextSize(24 * S);
-        c.drawText("操作方式切换立即生效 · 进度会在退出时自动保存", W / 2f, y0 + 5 * (bh + gap) + 10 * S, paint);
+        drawSecondary(c, pauseRects[4], 40, y + 580, 316, 92, t(R.string.help_title), Art.INK);
+        drawSecondary(c, pauseRects[1], 364, y + 580, 316, 92, t(R.string.pause_restart), Art.INK);
+        drawSecondary(c, pauseRects[5], 40, y + 696, 640, 92, t(R.string.pause_save_exit), Art.INK);
+        paint.setColor(Art.MUTED);
+        paint.setTypeface(Typeface.DEFAULT);
+        drawHint(c, t(R.string.pause_hint), y + 836, 23);
+        endOverlay(c);
     }
 
     private void beginShopExit() {
@@ -4656,63 +4715,65 @@ public class GameWorld {
 
     private void handleShopTap(float x, float y) {
         Context ctx = getContext();
-        if (shopRects[0].contains(x, y)) {            // 增强炸弹威力(第 20 波后)
+        if (hit(shopRects[0], x, y)) {            // 增强炸弹威力(第 20 波后)
             long price = bombPowShopPrice();
             if (wave >= 20 && Prefs.getCoins(ctx) >= price) {
                 Prefs.addCoins(ctx, -price);
                 Prefs.setUpgrade(ctx, 5, Prefs.getUpgrade(ctx, 5) + 1);
                 snd.play(SoundManager.POWERUP);
             } else snd.play(SoundManager.CLICK);
-        } else if (shopRects[1].contains(x, y)) {     // 购买僚机
+        } else if (hit(shopRects[1], x, y)) {     // 购买僚机
             long price = wingShopPrice();
             if (Prefs.getCoins(ctx) >= price) {
                 Prefs.addCoins(ctx, -price);
                 wingStock += 2;
                 snd.play(SoundManager.POWERUP);
             } else snd.play(SoundManager.CLICK);
-        } else if (shopRects[2].contains(x, y)) {     // 购买 S(<5 可买)
+        } else if (hit(shopRects[2], x, y)) {     // 购买 S(<5 可买)
             long price = skillShopPrice();
             if (skillStock < SKILL_CAP && Prefs.getCoins(ctx) >= price) {
                 Prefs.addCoins(ctx, -price);
                 skillStock++;
                 snd.play(SoundManager.POWERUP);
             } else snd.play(SoundManager.CLICK);
-        } else if (shopRects[3].contains(x, y)) {     // 升级 S 持续时间
+        } else if (hit(shopRects[3], x, y)) {     // 升级 S 持续时间
             long price = skillDurShopPrice();
             if (Prefs.getSkillDurLevel(ctx) < SKILL_DUR_MAX && Prefs.getCoins(ctx) >= price) {
                 Prefs.addCoins(ctx, -price);
                 Prefs.setSkillDurLevel(ctx, Prefs.getSkillDurLevel(ctx) + 1);
                 snd.play(SoundManager.POWERUP);
             } else snd.play(SoundManager.CLICK);
-        } else if (shopRects[4].contains(x, y)) {     // 武器伤害
+        } else if (hit(shopRects[4], x, y)) {     // 武器伤害
             long price = dmgShopPrice();
             if (Prefs.getCoins(ctx) >= price) {
                 Prefs.addCoins(ctx, -price);
                 Prefs.setUpgrade(ctx, 4, Prefs.getUpgrade(ctx, 4) + 1);
                 snd.play(SoundManager.POWERUP);
             } else snd.play(SoundManager.CLICK);
-        } else if (shopRects[5].contains(x, y)) {     // 机库(局内换战机/僚机)
+        } else if (hit(shopRects[5], x, y)) {     // 机库(局内换战机/僚机)
             snd.play(SoundManager.CLICK);
             openActivity(new android.content.Intent(ctx, HangarActivity.class));
-        } else if (shopRects[6].contains(x, y)) {     // 钻石兑换金币(20 钻 → 10000 金)
-            if (Prefs.getDiamonds(ctx) >= EXCHANGE_DIAMONDS) {
-                Prefs.addDiamonds(ctx, -EXCHANGE_DIAMONDS);
-                Prefs.addCoins(ctx, EXCHANGE_COINS);
-                snd.play(SoundManager.POWERUP);
-            } else snd.play(SoundManager.CLICK);
-        } else if (shopRects[7].contains(x, y)) {     // 基础补给(钻石强化:火力/装甲/炸弹/磁铁)
+        } else if (hit(shopRects[6], x, y)) {     // 钻石兑换金币:弹窗确认后才扣
+            snd.play(SoundManager.CLICK);
+            if (context instanceof Activity) {
+                final Activity a = (Activity) context;
+                a.runOnUiThread(() -> {
+                    if (!a.isFinishing()) UiUtil.exchangeDialog(a, null);
+                });
+            }
+        } else if (hit(shopRects[7], x, y)) {     // 基础补给(钻石强化:火力/装甲/炸弹/磁铁)
             snd.play(SoundManager.CLICK);
             android.content.Intent it = new android.content.Intent(ctx, PrebattleActivity.class);
             it.putExtra("shop", true);
             openActivity(it);
-        } else if (shopRects[8].contains(x, y)) {     // 维修回血(满血不可用)
+        } else if (hit(shopRects[8], x, y)) {     // 维修回血(满血不可用)
             long price = repairPrice();
             if (hp < hpMax && price > 0 && Prefs.getCoins(ctx) >= price) {
                 Prefs.addCoins(ctx, -price);
                 hp = hpMax;
                 snd.play(SoundManager.POWERUP);
             } else snd.play(SoundManager.CLICK);
-        } else if (shopRects[9].contains(x, y)) {     // 返回(航母退场)
+        } else if (hit(shopRects[9], x, y)) {     // 返回(航母退场)
             beginShopExit();
         }
     }
@@ -4773,75 +4834,158 @@ public class GameWorld {
                 paint.setColor(0x4400E6A0);
                 c.drawCircle(cxc, cyc, ringR * 1.12f * pulse, paint);
                 paint.setStyle(Paint.Style.FILL);
-                paint.setColor(0xFFB0BEC5);
-                paint.setTextSize(26 * S);
-                c.drawText("驾驶战机进入光圈接受补给", cxc, cyc + ringR + 44 * S, paint);
+                paint.setColor(Art.INK);
+                drawFitted(c, t(R.string.shop_enter_hint), cxc, cyc + ringR + 44 * S, 26 * S, W - 48 * S);
             }
             return;
         }
 
-        // ===== 菜单阶段(不画航母,腾出空间放下 8 个按钮)=====
-        c.drawColor(0xDD000000);
-        paint.setColor(UiUtil.C_ACCENT);
-        paint.setTextSize(48 * S);
-        c.drawText("补 给 站", cxc, H * 0.115f + hudTop, paint);
-        long coins = Prefs.getCoins(getContext());
-        long dia = Prefs.getDiamonds(getContext());
-        paint.setTextSize(26 * S);
-        paint.setColor(UiUtil.C_GOLD);
-        c.drawText(String.format(Locale.getDefault(), "金币:%,d    钻石:%,d", coins, dia),
-                cxc, H * 0.155f + hudTop, paint);
+        // ===== 菜单阶段 =====
+        c.drawColor(Art.BG);
+        beginOverlay(c, 1140);
+        drawShopMenu(c);
+        endOverlay(c);
+    }
 
-        long wingP = wingShopPrice();
-        long sP = skillShopPrice();
-        long dP = dmgShopPrice();
-        long bpP = bombPowShopPrice();
-        long sdP = skillDurShopPrice();
-        boolean bombUnlocked = wave >= 20;
-        boolean skillFull = skillStock >= SKILL_CAP;
-        int dmgLv = Prefs.getUpgrade(getContext(), 4);
-        int bpLv = Prefs.getUpgrade(getContext(), 5);
-        int sdLv = Prefs.getSkillDurLevel(getContext());
-        boolean durMax = sdLv >= SKILL_DUR_MAX;
+    private static final int CARD_BUY = 0, CARD_SHORT = 1, CARD_OFF = 2, CARD_OPEN = 3;
 
-        String[] labels = {
-                bombUnlocked
-                        ? "炸弹威力 Lv." + (bpLv + 1) + "(+" + (bpLv * 15) + "%)  (" + bpP + ")"
-                        : "炸弹威力 (20 波后解锁)",
-                "购买僚机 +2  (" + wingP + ")",
-                skillFull ? "购买 S  (FULL)" : "购买 S  (" + sP + ")",
-                durMax ? "S时长 已满(24s)"
-                        : "S时长↑ (升至" + (int) skillDurForLevel(sdLv + 1) + "s · " + sdP + ")",
-                "武器伤害 Lv." + (dmgLv + 1) + "(+" + (dmgLv * 10) + "%)  (" + dP + ")",
-                "机  库(换战机/僚机)",
-                "兑换:" + EXCHANGE_DIAMONDS + " 钻 → " + EXCHANGE_COINS + " 金",
-                "基础补给(钻石强化)",
-                hp >= hpMax ? "维修回血(已满血)" : "维修回血(" + repairPrice() + ")",
-                "继 续 战 斗"};
-        long rP = repairPrice();
-        int[] colors = {
-                (bombUnlocked && coins >= bpP) ? 0xFFFF9800 : 0xFF546E7A,
-                coins >= wingP ? 0xFF26C6DA : 0xFF546E7A,
-                (!skillFull && coins >= sP) ? 0xFFD500F9 : 0xFF546E7A,
-                (!durMax && coins >= sdP) ? 0xFFAB47BC : 0xFF546E7A,
-                coins >= dP ? 0xFF42A5F5 : 0xFF546E7A,
-                0xFF8C9EFF,
-                dia >= EXCHANGE_DIAMONDS ? 0xFF26A69A : 0xFF546E7A,
-                0xFF40C4FF,
-                (hp < hpMax && coins >= rP) ? 0xFF66BB6A : 0xFF546E7A,
-                UiUtil.C_ACCENT};
+    private void drawShopMenu(Canvas c) {
+        Context ctx = getContext();
+        long coins = Prefs.getCoins(ctx), dia = Prefs.getDiamonds(ctx);
 
-        float bw = 480 * S, bh = 54 * S, gap = 9 * S;
-        float y0 = H * 0.16f + hudTop;
-        for (int i = 0; i < 10; i++) {
-            shopRects[i].set(cxc - bw / 2, y0 + i * (bh + gap),
-                    cxc + bw / 2, y0 + i * (bh + gap) + bh);
-            drawCanvasButton(c, shopRects[i], labels[i], colors[i]);
+        // 甲板边线
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(Art.DECK);
+        c.drawRect(18, -hudTop / ovScale, 702, ovH, paint);
+        paint.setColor(0x4DEDF2F5);
+        c.drawRect(14, -hudTop / ovScale, 18, ovH, paint);
+        c.drawRect(702, -hudTop / ovScale, 706, ovH, paint);
+
+        // 按剩余高度安排:卡片尽量高,放得下时再加「本局战况」
+        float fixed = 564, statsH = 152;
+        boolean stats = ovH - fixed - statsH >= 3 * 196;
+        float room = ovH - fixed - (stats ? statsH : 0);
+        float cardH = clampF(room / 3, 150, 236), slack = Math.max(0, room - 3 * cardH);
+        float y = 24 + Math.min(slack * 0.25f, 40);
+
+        // ---- 标题 + 钱包 ----
+        RectF plus = art.place(shopRects[6], 616, y, 64, 64);
+        art.panel(c, plus, Art.PANEL, Art.LINE, 10, 2);
+        art.icon(c, Art.I_PLUS, 648, y + 32, 17, Art.YELLOW);
+        float x = money(c, 600, y + 32, dia, Art.I_DIAMOND, Art.DIAMOND);
+        x = money(c, x - 24, y + 32, coins, Art.I_COIN, Art.COIN);
+        art.text(c, t(R.string.shop_title), 40, y + 51, 52, Art.INK, Art.LEFT, Art.HEAD, x - 64);
+        y += 84;
+
+        // ---- 机体与维修 ----
+        art.panel(c, 40, y, 640, 120, Art.PANEL, Art.LINE, 16, 2);
+        art.ship(c, shipIdx, 100, y + 62, 40, false);
+        float lw = art.text(c, t(R.string.stat_hp), 160, y + 45, 24, Art.SUB, Art.LEFT, Art.BOLD, 150);
+        art.text(c, ltr((int) hp + " / " + (int) hpMax), 172 + lw, y + 45, 27, Art.INK, Art.LEFT, Art.NUM, 130);
+        art.bar(c, 160, y + 64, 280, 26, hp / hpMax, hpColor(), 8);
+        long rp = repairPrice();
+        boolean full = hp >= hpMax, canRepair = !full && coins >= rp;
+        art.panel(c, art.place(shopRects[8], 460, y + 16, 204, 88), canRepair ? Art.RAISED : Art.DIM,
+                canRepair ? Art.GREEN : Art.LINE, 14, canRepair ? 3 : 2);
+        art.icon(c, full ? Art.I_CHECK : Art.I_REPAIR, 490, y + (full ? 60 : 43), 15, canRepair || full ? Art.GREEN : Art.MUTED);
+        art.text(c, t(R.string.repair), 516, y + (full ? 70 : 53), 28, canRepair ? Art.INK : Art.MUTED, Art.LEFT, Art.BOLD, 136);
+        if (!full) {
+            art.icon(c, Art.I_COIN, 490, y + 80, 10, canRepair ? Art.COIN : Art.MUTED);
+            art.text(c, Lang.number(rp), 516, y + 89, 26, canRepair ? Art.COIN : Art.RED, Art.LEFT, Art.NUM, 136);
         }
-        paint.setColor(0xFF78909C);
-        paint.setTextSize(20 * S);
-        c.drawText("局内金币购买 · 基础补给用钻石 · 返回后航母离场",
-                cxc, y0 + 10 * (bh + gap) + 4 * S, paint);
+        y += 140;
+
+        // ---- 六张强化卡 ----
+        int dmg = Prefs.getUpgrade(ctx, 4), bomb = Prefs.getUpgrade(ctx, 5), dur = Prefs.getSkillDurLevel(ctx);
+        boolean durMax = dur >= SKILL_DUR_MAX, skillFull = skillStock >= SKILL_CAP;
+        float step = cardH + 14;
+        priceCard(c, 4, 0, y, cardH, Art.I_GUN, t(R.string.up_damage), change("Lv." + dmg, "" + (dmg + 1)),
+                change("+" + dmg * 10 + "%", "+" + (dmg + 1) * 10 + "%"), dmgShopPrice(), coins);
+        if (wave >= 20) {
+            priceCard(c, 0, 1, y, cardH, Art.I_BOMB, t(R.string.shop_bomb), change("Lv." + bomb, "" + (bomb + 1)),
+                    change("+" + bomb * 15 + "%", "+" + (bomb + 1) * 15 + "%"), bombPowShopPrice(), coins);
+        } else {
+            card(c, 0, 1, y, cardH, Art.I_BOMB, t(R.string.shop_bomb), "Lv." + bomb, "", CARD_OFF, t(R.string.shop_unlock));
+        }
+        y += step;
+        String now = (int) skillDurForLevel(dur) + "s";
+        if (durMax) {
+            card(c, 3, 0, y, cardH, Art.I_TIME, t(R.string.shop_duration), "Lv." + (dur + 1), dir(ltr(now)), CARD_OFF, t(R.string.level_max));
+        } else {
+            priceCard(c, 3, 0, y, cardH, Art.I_TIME, t(R.string.shop_duration), change("Lv." + (dur + 1), "" + (dur + 2)),
+                    change(now, (int) skillDurForLevel(dur + 1) + "s"), skillDurShopPrice(), coins);
+        }
+        String owned = t(R.string.owned_count, ltr(skillStock + "/" + SKILL_CAP));
+        if (skillFull) {
+            card(c, 2, 1, y, cardH, Art.I_SKILL, t(R.string.shop_skill), owned, "", CARD_OFF, "MAX");
+        } else {
+            priceCard(c, 2, 1, y, cardH, Art.I_SKILL, t(R.string.shop_skill), owned, dir(ltr("+1")), skillShopPrice(), coins);
+        }
+        y += step;
+        priceCard(c, 1, 0, y, cardH, Art.I_WING, t(R.string.shop_wing), t(R.string.owned_count, wingStock),
+                dir(ltr("+2")), wingShopPrice(), coins);
+        card(c, 5, 1, y, cardH, Art.I_HANGAR, t(R.string.menu_hangar), t(Ships.NAMES[shipIdx]),
+                t(Ships.WING_NAMES[wingType]), CARD_OPEN, t(R.string.change));
+        y += cardH + 20;
+
+        // ---- 基础补给(钻石)----
+        art.panel(c, art.place(shopRects[7], 40, y, 640, 96), Art.PANEL, Art.LINE, 16, 2);
+        art.icon(c, Art.I_DIAMOND, 84, y + 48, 21, Art.DIAMOND);
+        art.text(c, t(R.string.basic_title), 124, y + 43, 30, Art.INK, Art.LEFT, Art.BOLD, 490);
+        art.text(c, t(R.string.basic_sub), 124, y + 75, 21, Art.SUB, Art.LEFT, Art.PLAIN, 490);
+        art.icon(c, Art.I_NEXT, 646, y + 48, 15, Art.SUB);
+        y += 96;
+
+        if (stats) {
+            float sy = y + Math.min(slack * 0.35f, 40);
+            art.text(c, t(R.string.run_stats), 40, sy + 42, 24, Art.SUB, Art.LEFT, Art.BOLD, 600);
+            drawRunStats(c, sy + 56);
+        }
+        drawPrimary(c, shopRects[9], ovH - 36 - 124, 124, t(R.string.shop_continue), t(R.string.hud_wave, wave));
+    }
+
+    /** 从右往左画「图标 + 数额」,返回左端横坐标。 */
+    private float money(Canvas c, float right, float cy, long amount, int icon, int color) {
+        float w = art.text(c, Lang.number(amount), right, cy + 11, 30, Art.INK, Art.RIGHT, Art.NUM, 150);
+        art.icon(c, icon, right - w - 22, cy, 13, color);
+        return right - w - 36;
+    }
+
+    private void priceCard(Canvas c, int rect, int col, float y, float h, int icon, String name, String line,
+                           String effect, long price, long coins) {
+        boolean ok = coins >= price;
+        card(c, rect, col, y, h, icon, name, line, effect, ok ? CARD_BUY : CARD_SHORT,
+                ok ? Lang.number(price) : t(R.string.need_coins, Lang.number(price - coins)));
+    }
+
+    /** 强化卡:整张都能点。上方图标 + 名称 + 等级,中间效果,底部价格或原因。 */
+    private void card(Canvas c, int rect, int col, float y, float h, int icon, String name, String line,
+                      String effect, int kind, String action) {
+        float x = 40 + col * 328, w = 312;
+        boolean on = kind == CARD_BUY || kind == CARD_OPEN;
+        art.panel(c, art.place(shopRects[rect], x, y, w, h), on ? Art.PANEL : Art.DIM, Art.LINE, 16, 2);
+        // 高度不足时先压缩间距,再省掉效果行
+        float btnH = h >= 200 ? 58 : 50, btnY = y + h - btnH - 14, headY = y + Math.min(20, (h - 130) * 0.25f + 8);
+        art.icon(c, icon, x + 46, headY + 32, 23, on ? Art.YELLOW : Art.MUTED);
+        art.text(c, name, x + 86, headY + 28, 29, on ? Art.INK : Art.MUTED, Art.LEFT, Art.BOLD, w - 104);
+        art.text(c, line, x + 86, headY + 59, 22, Art.SUB, Art.LEFT, Art.PLAIN, w - 104);
+        float gap = btnY - headY - 66;
+        if (gap > 34) {
+            art.text(c, effect, x + 24, headY + 66 + gap / 2 + 9, 26, on ? Art.INK : Art.MUTED, Art.LEFT, Art.BOLD, w - 48);
+        }
+        float bx = x + 18, bw = w - 36, mid = x + w / 2, base = btnY + btnH / 2 + 10;
+        if (kind == CARD_BUY) {
+            art.panel(c, bx, btnY, bw, btnH, Art.RAISED, Art.COIN, 12, 2);
+            float tw = art.width(action, 29, Art.NUM);
+            art.icon(c, Art.I_COIN, mid - tw / 2 - 12, btnY + btnH / 2, 11, Art.COIN);
+            art.text(c, action, mid + 11, base, 29, Art.INK, Art.CENTER, Art.NUM, bw - 60);
+        } else if (kind == CARD_OPEN) {
+            art.panel(c, bx, btnY, bw, btnH, Art.RAISED, Art.INK, 12, 2);
+            art.text(c, action, mid, base, 27, Art.INK, Art.CENTER, Art.BOLD, bw - 28);
+        } else {
+            art.panel(c, bx, btnY, bw, btnH, Art.BG, 0, 12, 0);
+            art.text(c, action, mid, base, 25, kind == CARD_SHORT ? Art.RED : Art.SUB, Art.CENTER, Art.BOLD, bw - 24);
+        }
     }
 
     /** 航空母舰俯视剪影:舰体 + 甲板条纹 + 舰岛 + 灯。 */
@@ -4880,105 +5024,71 @@ public class GameWorld {
         c.drawCircle(cx + hw * 0.46f, cy - hh * 0.5f, 4 * S, paint);
     }
 
-    private void drawMiniShip(Canvas c, float x, float y, float size) {
-        paint.setStyle(Paint.Style.FILL);
-        path.reset();
-        path.moveTo(x, y - size);
-        path.lineTo(x + size * 0.7f, y + size * 0.5f);
-        path.lineTo(x, y + size * 0.2f);
-        path.lineTo(x - size * 0.7f, y + size * 0.5f);
-        path.close();
-        paint.setColor(Ships.TOP[shipIdx]);
-        c.drawPath(path, paint);
-    }
-
     private void handleReviveTap(float x, float y) {
-        if (reviveRects[0].contains(x, y)) {
+        if (hit(reviveRects[0], x, y)) {
             snd.play(SoundManager.CLICK);
             doRevive();
-        } else if (reviveRects[1].contains(x, y)) {
+        } else if (hit(reviveRects[1], x, y)) {
             snd.play(SoundManager.CLICK);
             gameOver();
         }
     }
 
     private void drawRevive(Canvas c) {
-        c.drawColor(0xCC000000);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
-        paint.setColor(0xFFFF5252);
-        paint.setTextSize(64 * S);
-        c.drawText("战 机 被 击 坠", W / 2f, H * 0.26f, paint);
-
+        c.drawColor(0xF00F161D);
+        beginOverlay(c, 980);
+        float y = Math.max(0, (ovH - 940) * 0.42f);
         long cost = REVIVE_COSTS[Math.min(revivesUsed, REVIVE_MAX - 1)];
         long bank = Prefs.getDiamonds(getContext());
+        int left = REVIVE_MAX - revivesUsed;
 
-        paint.setColor(Color.WHITE);
-        paint.setTextSize(32 * S);
-        c.drawText("剩余复活机会:" + (REVIVE_MAX - revivesUsed) + " / " + REVIVE_MAX, W / 2f, H * 0.35f, paint);
-        paint.setColor(0xFF40C4FF);
-        paint.setTextSize(36 * S);
-        c.drawText("复活费用:" + cost + " 钻石", W / 2f, H * 0.41f, paint);
-        paint.setColor(bank >= cost ? 0xFF90A4AE : 0xFFFF8A80);
-        paint.setTextSize(28 * S);
-        c.drawText("当前钻石:" + bank, W / 2f, H * 0.455f, paint);
+        art.text(c, t(R.string.revive_title), 360, y + 76, 66, Art.RED, Art.CENTER, Art.HEAD, 640);
+        art.ship(c, shipIdx, 360, y + 236, 112, true);
+        // 每一格代表一次复活机会
+        for (int i = 0; i < REVIVE_MAX; i++) {
+            art.panel(c, 360 - REVIVE_MAX * 35 + i * 70, y + 382, 60, 16, i < left ? Art.GREEN : 0xFF33424E, 0, 6, 0);
+        }
+        art.text(c, t(R.string.revive_left, left, REVIVE_MAX), 360, y + 442, 29, Art.INK, Art.CENTER, Art.BOLD, 640);
 
-        float bw = 420 * S, bh = 92 * S, gap = 34 * S;
-        float y0 = H * 0.52f;
-        reviveRects[0].set(W / 2f - bw / 2, y0, W / 2f + bw / 2, y0 + bh);
-        reviveRects[1].set(W / 2f - bw / 2, y0 + bh + gap, W / 2f + bw / 2, y0 + 2 * bh + gap);
-        drawCanvasButton(c, reviveRects[0],
-                bank >= cost ? "复 活(" + cost + " 钻石)" : "钻石不足",
-                bank >= cost ? 0xFF40C4FF : 0xFF607D8B);
-        drawCanvasButton(c, reviveRects[1], "放弃,查看统计", 0xFF9E9E9E);
-
-        paint.setColor(0xFF78909C);
-        paint.setTextSize(24 * S);
-        c.drawText("复活后满血复出,并获得 3 秒无敌", W / 2f, y0 + 2 * (bh + gap) + 16 * S, paint);
+        if (bank >= cost) {
+            drawPrimary(c, reviveRects[0], y + 500, 136, t(R.string.revive_button, cost), t(R.string.revive_bank, Lang.number(bank)));
+        } else {
+            art.panel(c, art.place(reviveRects[0], 40, y + 500, 640, 136), Art.DIM, Art.LINE, 26, 2);
+            art.text(c, t(R.string.revive_button, cost), 360, y + 562, 40, Art.MUTED, Art.CENTER, Art.HEAD, 580);
+            art.text(c, t(R.string.need_diamonds, Lang.number(cost - bank)), 360, y + 606, 27, Art.RED, Art.CENTER, Art.BOLD, 580);
+        }
+        drawSecondary(c, reviveRects[1], 40, y + 660, 640, 96, t(R.string.revive_give_up), Art.INK);
+        paint.setColor(Art.MUTED);
+        paint.setTypeface(Typeface.DEFAULT);
+        drawHint(c, t(R.string.revive_hint), y + 808, 24);
+        endOverlay(c);
     }
 
     private void drawGameOver(Canvas c) {
-        c.drawColor(0xCC000000);
-        paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTypeface(Typeface.DEFAULT_BOLD);
-        paint.setColor(0xFFFF5252);
-        paint.setTextSize(72 * S);
-        c.drawText("游 戏 结 束", W / 2f, H * 0.25f, paint);
+        c.drawColor(0xF00F161D);
+        beginOverlay(c, 980);
+        float y = Math.max(0, (ovH - 940) * 0.42f);
+        art.text(c, t(R.string.over_title), 360, y + 76, 66, Art.INK, Art.CENTER, Art.HEAD, 640);
+        art.text(c, t(R.string.over_wave, wave), 360, y + 124, 28, Art.SUB, Art.CENTER, Art.BOLD, 640);
 
-        paint.setColor(Color.WHITE);
-        paint.setTextSize(44 * S);
-        c.drawText(String.format(Locale.getDefault(), "本局得分  %,d", score), W / 2f, H * 0.34f, paint);
-
-        paint.setTextSize(30 * S);
+        art.panel(c, 40, y + 168, 640, 250, Art.PANEL, newRecord ? Art.YELLOW : Art.LINE, 20, newRecord ? 4 : 2);
+        art.text(c, Lang.number(score), 360, y + 274, 100, newRecord ? Art.YELLOW : Art.INK, Art.CENTER, Art.NUM, 580);
         if (newRecord) {
             int a = (int) (180 + 75 * Math.sin(gameTime * 3));
-            paint.setColor(Color.argb(a, 255, 193, 7));
-            c.drawText("★ 新纪录! ★", W / 2f, H * 0.40f, paint);
+            art.text(c, t(R.string.over_new_record), 360, y + 324, 30, a << 24 | Art.YELLOW & 0xFFFFFF, Art.CENTER, Art.BOLD, 580);
         } else {
-            paint.setColor(0xFF90A4AE);
-            c.drawText(String.format(Locale.getDefault(), "历史最高  %,d",
-                    Prefs.getBestScore(getContext())), W / 2f, H * 0.40f, paint);
+            art.text(c, t(R.string.over_best, Lang.number(Prefs.getBestScore(getContext()))),
+                    360, y + 324, 27, Art.SUB, Art.CENTER, Art.BOLD, 580);
         }
-        paint.setColor(0xFFFFD54F);
-        paint.setTextSize(28 * S);
-        c.drawText("金币 +" + runCoins + "    钻石 +" + runDiamonds, W / 2f, H * 0.455f, paint);
-        paint.setColor(0xFF78909C);
-        paint.setTextSize(26 * S);
-        c.drawText("坚持到了第 " + wave + " 波", W / 2f, H * 0.50f, paint);
+        // 本局收获:左右各一半
+        art.icon(c, Art.I_COIN, 168, y + 376, 14, Art.COIN);
+        art.text(c, ltr("+" + Lang.number(runCoins)), 192, y + 387, 32, Art.COIN, Art.LEFT, Art.NUM, 160);
+        art.icon(c, Art.I_DIAMOND, 418, y + 376, 15, Art.DIAMOND);
+        art.text(c, ltr("+" + Lang.number(runDiamonds)), 442, y + 387, 32, Art.DIAMOND, Art.LEFT, Art.NUM, 160);
 
-        // 本局统计
-        paint.setColor(0xFF90A4AE);
-        paint.setTextSize(26 * S);
-        String tm = String.format(Locale.getDefault(), "%02d:%02d",
-                (int) (playTime / 60), (int) playTime % 60);
-        c.drawText("击坠 " + kills + " · 最高连击 " + maxCombo + " · 用时 " + tm,
-                W / 2f, H * 0.54f, paint);
-
-        float bw = 380 * S, bh = 92 * S, gap = 36 * S;
-        float y0 = H * 0.585f;
-        overRects[0].set(W / 2f - bw / 2, y0, W / 2f + bw / 2, y0 + bh);
-        overRects[1].set(W / 2f - bw / 2, y0 + bh + gap, W / 2f + bw / 2, y0 + 2 * bh + gap);
-        drawCanvasButton(c, overRects[0], "再 来 一 局", UiUtil.C_PRIMARY);
-        drawCanvasButton(c, overRects[1], "返回主菜单", 0xFF9E9E9E);
+        drawRunStats(c, y + 436);
+        drawPrimary(c, overRects[0], y + 590, 128, t(R.string.over_again), null);
+        drawSecondary(c, overRects[1], 40, y + 742, 640, 96, t(R.string.over_menu), Art.INK);
+        endOverlay(c);
     }
 }

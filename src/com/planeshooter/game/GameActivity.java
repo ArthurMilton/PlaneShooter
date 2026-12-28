@@ -1,5 +1,6 @@
 package com.planeshooter.game;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.os.Build;
 import android.view.View;
@@ -15,6 +16,11 @@ public class GameActivity extends AndroidApplication {
     public static final String EXTRA_CONTINUE = "continue";
 
     private PlaneShooterGame game;
+
+    @Override
+    protected void attachBaseContext(Context base) {
+        super.attachBaseContext(Lang.wrap(base));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +66,7 @@ public class GameActivity extends AndroidApplication {
     protected void onResume() {
         super.onResume();
         UiUtil.applyImmersive(this);
+        Lang.useAsDefault(this);
         SoundManager.get(this).startMusic();
     }
 

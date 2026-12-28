@@ -1,180 +1,174 @@
 package com.planeshooter.game;
 
-import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.Shader;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
-import java.util.Locale;
 import java.util.Random;
 
-/** 游戏主菜单:继续游戏(有存档时)/ 新游戏 / 最高分 / 设置 / 退出。 */
-public class MainMenuActivity extends Activity {
+/** 游戏主菜单:当前战机停在航母跑道上,下方是继续 / 新游戏,底部是机库、最高分、帮助。 */
+public class MainMenuActivity extends LocalizedActivity {
 
-    private Button btnContinue;
-    private TextView bestText;
+    private UiUtil.Wallet wallet;
+    private TextView best, shipName, shipStats, primaryTitle, primarySub, btnNew;
+    private DeckView deck;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UiUtil.applyImmersive(this);
+        // 矮屏手机上收紧标题和跑道,尽量一屏放下
+        boolean compact = getResources().getDisplayMetrics().heightPixels < UiUtil.dp(this, 700);
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(UiUtil.C_BG);
+        root.setBackgroundColor(Art.BG);
+        root.addView(new StarsView(this), match());
 
-        // 动态星空背景
-        root.addView(new MenuBackgroundView(this),
-                new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
-                        FrameLayout.LayoutParams.MATCH_PARENT));
+        // 屏幕太矮或系统字号很大时可以滚动,平时正好铺满
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.setVerticalScrollBarEnabled(false);
+        LinearLayout col = UiUtil.box(this, LinearLayout.VERTICAL);
+        int side = UiUtil.sidePad(this);
+        col.setPadding(side, 0, side, UiUtil.dp(this, 10));
+        UiUtil.padForCutout(col, compact ? 14 : 24);
+        scroll.addView(col);
+        root.addView(scroll, match());
 
-        // 按钮列
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.setGravity(Gravity.CENTER_HORIZONTAL);
-        int pad = UiUtil.dp(this, 32);
-        col.setPadding(pad, 0, pad, UiUtil.dp(this, 24));
+        col.addView(topBar(), UiUtil.rowLp(this, 0));
 
-        bestText = UiUtil.makeText(this, "", 15, UiUtil.C_GOLD, false);
-        bestText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                // 点击货币栏:20 钻石兑换 10000 金币
-                if (Prefs.getDiamonds(MainMenuActivity.this) >= 20) {
-                    Prefs.addDiamonds(MainMenuActivity.this, -20);
-                    Prefs.addCoins(MainMenuActivity.this, 10000);
-                    SoundManager.get(MainMenuActivity.this).play(SoundManager.POWERUP);
-                    onResume();   // 刷新显示
-                } else {
-                    SoundManager.get(MainMenuActivity.this).play(SoundManager.CLICK);
-                }
-            }
-        });
-        col.addView(bestText, lp(0));
+        // ---- 标题 ----
+        TextView title = new UiUtil.FitText(this, t(R.string.title_main), compact ? 46 : 58, TypedValue.COMPLEX_UNIT_DIP, Art.INK, Art.HEAD);
+        title.setIncludeFontPadding(false);
+        col.addView(title, UiUtil.rowLp(this, compact ? 6 : 14));
+        LinearLayout sub = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        sub.setGravity(Gravity.CENTER);
+        sub.addView(stripe());
+        TextView subText = UiUtil.makeText(this, t(R.string.title_sub), 14, Art.SUB, true);
+        subText.setTypeface(Art.NUM);
+        subText.setPadding(UiUtil.dp(this, 14), 0, UiUtil.dp(this, 14), 0);
+        sub.addView(subText);
+        sub.addView(stripe());
+        col.addView(sub, UiUtil.rowLp(this, 4));
+        best = UiUtil.makeText(this, "", 15, Art.COIN, true);
+        col.addView(best, UiUtil.rowLp(this, compact ? 4 : 10));
 
-        btnContinue = UiUtil.makeButton(this, "继 续 游 戏", UiUtil.C_ACCENT);
-        btnContinue.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SoundManager.get(MainMenuActivity.this).play(SoundManager.CLICK);
-                startGame(true);
-            }
-        });
-        col.addView(btnContinue, lp(14));
+        // ---- 跑道与当前战机 ----
+        FrameLayout scene = new FrameLayout(this);
+        deck = new DeckView(this);
+        scene.addView(deck, match());
+        FrameLayout.LayoutParams plp = new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        plp.bottomMargin = UiUtil.dp(this, compact ? 6 : 14);
+        scene.addView(shipCard(), plp);
+        UiUtil.onClick(scene, this::openHangar);
+        scene.setContentDescription(t(R.string.menu_hangar));
+        scene.setMinimumHeight(UiUtil.dp(this, compact ? 170 : 210));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1);
+        slp.topMargin = UiUtil.dp(this, 8);
+        col.addView(scene, slp);
 
-        Button btnNew = UiUtil.makeButton(this, "新 游 戏", UiUtil.C_PRIMARY);
-        btnNew.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SoundManager.get(MainMenuActivity.this).play(SoundManager.CLICK);
-                if (Prefs.hasSave(MainMenuActivity.this)) {
-                    confirmNewGame();
-                } else {
-                    startGame(false);
-                }
-            }
-        });
-        col.addView(btnNew, lp(14));
+        // ---- 主操作:有存档时是继续,否则是新游戏 ----
+        LinearLayout primary = UiUtil.box(this, LinearLayout.VERTICAL);
+        primary.setGravity(Gravity.CENTER);
+        primary.setBackground(UiUtil.buttonBackground(this, UiUtil.PRIMARY));
+        primary.setMinimumHeight(UiUtil.dp(this, 74));
+        primary.setPadding(UiUtil.dp(this, 18), UiUtil.dp(this, 6), UiUtil.dp(this, 18), UiUtil.dp(this, 8));
+        primaryTitle = new UiUtil.FitText(this, "", 26, TypedValue.COMPLEX_UNIT_SP, Art.ON_YELLOW, Art.HEAD);
+        primaryTitle.setIncludeFontPadding(false);
+        primarySub = UiUtil.makeText(this, "", 14, Art.ON_YELLOW_SUB, true);
+        primary.addView(primaryTitle, UiUtil.rowLp(this, 0));
+        primary.addView(primarySub, UiUtil.rowLp(this, 4));
+        UiUtil.onClick(primary, () -> startGame(Prefs.hasSave(this)));
+        col.addView(primary, UiUtil.rowLp(this, 12));
 
-        Button btnHangar = UiUtil.makeButton(this, "机  库", 0xFF8C9EFF);
-        btnHangar.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SoundManager.get(MainMenuActivity.this).play(SoundManager.CLICK);
-                startActivity(new Intent(MainMenuActivity.this, HangarActivity.class));
-            }
-        });
-        col.addView(btnHangar, lp(12));
+        btnNew = UiUtil.makeButton(this, t(R.string.menu_new), UiUtil.NORMAL);
+        UiUtil.onClick(btnNew, () -> UiUtil.dialog(this, t(R.string.newgame_title), t(R.string.newgame_message),
+                t(R.string.ok), UiUtil.PRIMARY, () -> startGame(false)));
+        col.addView(btnNew, UiUtil.rowLp(this, 10));
 
-        Button btnScore = UiUtil.makeButton(this, "最 高 分", UiUtil.C_GOLD);
-        btnScore.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SoundManager.get(MainMenuActivity.this).play(SoundManager.CLICK);
-                startActivity(new Intent(MainMenuActivity.this, HighScoreActivity.class));
-            }
-        });
-        col.addView(btnScore, lp(14));
+        // ---- 底部入口 ----
+        LinearLayout nav = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        nav.addView(navItem(Art.I_HANGAR, R.string.menu_hangar, this::openHangar), UiUtil.fillLp(this, 0));
+        nav.addView(navItem(Art.I_RANK, R.string.menu_scores, () -> open(HighScoreActivity.class)), UiUtil.fillLp(this, 0));
+        nav.addView(navItem(Art.I_HELP, R.string.menu_help, () -> open(HelpActivity.class)), UiUtil.fillLp(this, 0));
+        col.addView(nav, UiUtil.rowLp(this, 10));
 
-        Button btnSettings = UiUtil.makeButton(this, "设  置", 0xFF9E9E9E);
-        btnSettings.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SoundManager.get(MainMenuActivity.this).play(SoundManager.CLICK);
-                startActivity(new Intent(MainMenuActivity.this, SettingsActivity.class));
-            }
-        });
-        col.addView(btnSettings, lp(12));
-
-        Button btnHelp = UiUtil.makeButton(this, "帮  助", 0xFF26A69A);
-        btnHelp.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SoundManager.get(MainMenuActivity.this).play(SoundManager.CLICK);
-                startActivity(new Intent(MainMenuActivity.this, HelpActivity.class));
-            }
-        });
-        col.addView(btnHelp, lp(12));
-
-        Button btnExit = UiUtil.makeButton(this, "退  出", UiUtil.C_WARN);
-        btnExit.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                finish();
-            }
-        });
-        col.addView(btnExit, lp(12));
-
-        String verName = "";
+        String version = "";
         try {
-            verName = "v" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            version = "v" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
         } catch (Exception ignored) {
         }
-        TextView ver = UiUtil.makeText(this, verName, 12, 0x6690A4AE, false);
-        col.addView(ver, lp(18));
-
-        FrameLayout.LayoutParams colLp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT);
-        colLp.gravity = Gravity.BOTTOM;
-        root.addView(col, colLp);
+        col.addView(UiUtil.makeText(this, version, 11, 0xFF5E7282, false), UiUtil.rowLp(this, 4));
 
         setContentView(root);
     }
 
-    private LinearLayout.LayoutParams lp(int topDp) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
-                UiUtil.dp(this, 260), LinearLayout.LayoutParams.WRAP_CONTENT);
-        p.topMargin = UiUtil.dp(this, topDp);
-        return p;
+    private static FrameLayout.LayoutParams match() {
+        return new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT);
     }
 
-    private void confirmNewGame() {
-        new AlertDialog.Builder(this, AlertDialog.THEME_DEVICE_DEFAULT_DARK)
-                .setTitle("开始新游戏")
-                .setMessage("当前有未完成的游戏进度,开始新游戏将清除该进度。确定继续吗?")
-                .setPositiveButton("确定", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface d, int w) {
-                        startGame(false);
-                    }
-                })
-                .setNegativeButton("取消", null)
-                .show();
+    private View topBar() {
+        LinearLayout bar = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        wallet = new UiUtil.Wallet(this, null);
+        bar.addView(wallet);
+        View gear = UiUtil.iconButton(this, Art.I_GEAR, Art.INK, t(R.string.menu_settings), true);
+        UiUtil.onClick(gear, () -> open(SettingsActivity.class));
+        bar.addView(gear, UiUtil.wrapLp(this, 10));
+        return bar;
+    }
+
+    private View stripe() {
+        View v = new View(this);
+        v.setBackgroundColor(Art.YELLOW);
+        v.setLayoutParams(new LinearLayout.LayoutParams(UiUtil.dp(this, 42), UiUtil.dp(this, 3)));
+        return v;
+    }
+
+    private View shipCard() {
+        LinearLayout card = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        card.setBackground(new UiUtil.CutDrawable(this, 0xEB0F161D, Art.LINE, 9));
+        card.setPadding(UiUtil.dp(this, 14), UiUtil.dp(this, 7), UiUtil.dp(this, 12), UiUtil.dp(this, 9));
+        LinearLayout info = UiUtil.box(this, LinearLayout.VERTICAL);
+        shipName = UiUtil.startText(this, "", 17, Art.INK, true);
+        shipStats = UiUtil.startText(this, "", 12, Art.SUB, false);
+        info.addView(shipName);
+        info.addView(shipStats);
+        card.addView(info, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        android.widget.ImageView arrow = new android.widget.ImageView(this);
+        arrow.setImageDrawable(new UiUtil.IconDrawable(this, Art.I_NEXT, Art.SUB, 7));
+        card.addView(arrow, UiUtil.wrapLp(this, 12));
+        return card;
+    }
+
+    private View navItem(int icon, int label, Runnable action) {
+        TextView v = new UiUtil.FitText(this, t(label), 14, TypedValue.COMPLEX_UNIT_SP, Art.SUB, Art.BOLD);
+        v.setCompoundDrawablesRelativeWithIntrinsicBounds(null, new UiUtil.IconDrawable(this, icon, Art.INK, 13), null, null);
+        v.setCompoundDrawablePadding(UiUtil.dp(this, 5));
+        v.setPadding(UiUtil.dp(this, 4), UiUtil.dp(this, 8), UiUtil.dp(this, 4), UiUtil.dp(this, 6));
+        v.setBackground(UiUtil.pressable(this, 0, Art.RAISED, 0, 9));
+        UiUtil.onClick(v, action);
+        return v;
+    }
+
+    private void open(Class<?> page) {
+        startActivity(new Intent(this, page));
+    }
+
+    private void openHangar() {
+        open(HangarActivity.class);
     }
 
     private void startGame(boolean continueSave) {
@@ -184,115 +178,94 @@ public class MainMenuActivity extends Activity {
             startActivity(i);
         } else {
             // 新游戏:先进入"战前准备"(钻石强化),再出战
-            startActivity(new Intent(this, PrebattleActivity.class));
+            open(PrebattleActivity.class);
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        UiUtil.applyImmersive(this);
-        // 从游戏 / 设置返回后刷新
-        boolean hasSave = Prefs.hasSave(this);
-        btnContinue.setVisibility(hasSave ? View.VISIBLE : View.GONE);
-        long best = Prefs.getBestScore(this);
-        long coins = Prefs.getCoins(this);
-        long diamonds = Prefs.getDiamonds(this);
-        StringBuilder sb = new StringBuilder();
-        sb.append(String.format(Locale.getDefault(), "金币:%,d    钻石:%,d", coins, diamonds));
-        sb.append("\n(点此:20 钻 → 10000 金)");
-        if (best > 0) {
-            sb.append(String.format(Locale.getDefault(), "\n历史最高分:%,d", best));
+        // 从游戏 / 机库 / 设置返回后刷新
+        wallet.refresh();
+        long top = Prefs.getBestScore(this);
+        best.setText(t(R.string.menu_best, Lang.number(top)));
+        best.setVisibility(top > 0 ? View.VISIBLE : View.INVISIBLE);
+
+        int ship = Prefs.getSelectedShip(this);
+        shipName.setText(t(Ships.NAMES[ship]));
+        shipName.setTextColor(Ships.TOP[ship]);
+        shipStats.setText(t(R.string.ship_stats, Ships.ATK[ship], Ships.HP[ship], Ships.SLOTS[ship]));
+        deck.show(ship, Prefs.getSelectedWing(this));
+
+        Prefs.SaveData save = Prefs.loadGame(this);
+        primaryTitle.setText(t(save != null ? R.string.menu_continue : R.string.menu_new));
+        primarySub.setVisibility(save != null ? View.VISIBLE : View.GONE);
+        if (save != null) {
+            primarySub.setText(t(R.string.hud_wave, save.wave) + " · "
+                    + t(R.string.scores_score) + " " + Lang.number(save.score));
         }
-        bestText.setText(sb.toString());
+        btnNew.setVisibility(save != null ? View.VISIBLE : View.GONE);
     }
 
-    /** 主菜单动态背景:滚动星空 + 标题 + 巡航的小战机。 */
-    private static class MenuBackgroundView extends View {
-
+    /** 滚动闪烁的星空。 */
+    private static final class StarsView extends View {
+        private static final int COUNT = 100;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Path path = new Path();
         private final long start = SystemClock.uptimeMillis();
-        private float[] sx, sy, sr, sv;
+        private final float[] x = new float[COUNT], y = new float[COUNT], r = new float[COUNT], v = new float[COUNT];
 
-        MenuBackgroundView(Context c) {
+        StarsView(Context c) {
             super(c);
+            Random rnd = new Random(13);
+            for (int i = 0; i < COUNT; i++) {
+                x[i] = rnd.nextFloat();
+                y[i] = rnd.nextFloat();
+                r[i] = 0.5f + rnd.nextFloat() * 2f;
+                v[i] = 20 + rnd.nextFloat() * 70;
+            }
         }
 
         @Override
         protected void onDraw(Canvas canvas) {
             int w = getWidth(), h = getHeight();
-            if (w == 0) return;
-            float s = w / 720f;
-            float t = (SystemClock.uptimeMillis() - start) / 1000f;
-
-            if (sx == null) {
-                Random r = new Random(13);
-                int n = 100;
-                sx = new float[n];
-                sy = new float[n];
-                sr = new float[n];
-                sv = new float[n];
-                for (int i = 0; i < n; i++) {
-                    sx[i] = r.nextFloat() * w;
-                    sy[i] = r.nextFloat() * h;
-                    sr[i] = (0.5f + r.nextFloat() * 2f) * s;
-                    sv[i] = (20 + r.nextFloat() * 70) * s;
-                }
-            }
-
-            // 星空
-            paint.setStyle(Paint.Style.FILL);
-            for (int i = 0; i < sx.length; i++) {
-                float y = (sy[i] + t * sv[i]) % h;
-                int a = 90 + (int) (90 * Math.sin(t * 2.4 + i * 1.7));
-                if (a < 30) a = 30;
+            if (w == 0 || h == 0) return;
+            float s = w / 720f, t = (SystemClock.uptimeMillis() - start) / 1000f;
+            for (int i = 0; i < COUNT; i++) {
+                int a = Math.max(30, 90 + (int) (90 * Math.sin(t * 2.4 + i * 1.7)));
                 paint.setColor(Color.argb(a, 190, 215, 255));
-                canvas.drawCircle(sx[i], y, sr[i], paint);
+                canvas.drawCircle(x[i] * w, (y[i] * h + t * v[i] * s) % h, r[i] * s, paint);
             }
-
-            // 标题
-            float cx = w / 2f;
-            float titleY = h * 0.20f;
-            paint.setTypeface(Typeface.DEFAULT_BOLD);
-            paint.setTextAlign(Paint.Align.CENTER);
-            paint.setTextSize(86 * s);
-            paint.setShader(new LinearGradient(cx - 200 * s, 0, cx + 200 * s, 0,
-                    0xFF40C4FF, 0xFFAB47BC, Shader.TileMode.CLAMP));
-            canvas.drawText("星河战机", cx, titleY, paint);
-            paint.setShader(null);
-            paint.setTextSize(24 * s);
-            paint.setColor(0xFF78909C);
-            canvas.drawText("— PLANE SHOOTER —", cx, titleY + 46 * s, paint);
-
-            // 巡航小战机
-            float px = cx + (float) Math.sin(t * 0.8) * w * 0.28f;
-            float py = h * 0.34f + (float) Math.sin(t * 1.7) * 24 * s;
-            drawSmallPlane(canvas, px, py, 40 * s);
-
             postInvalidateOnAnimation();
         }
+    }
 
-        private void drawSmallPlane(Canvas canvas, float x, float y, float size) {
-            path.reset();
-            path.moveTo(x, y - size);
-            path.lineTo(x + size * 0.8f, y + size * 0.45f);
-            path.lineTo(x + size * 0.2f, y + size * 0.35f);
-            path.lineTo(x, y + size * 0.6f);
-            path.lineTo(x - size * 0.2f, y + size * 0.35f);
-            path.lineTo(x - size * 0.8f, y + size * 0.45f);
-            path.close();
-            paint.setStyle(Paint.Style.FILL);
-            paint.setColor(0xFF4FC3F7);
-            canvas.drawPath(path, paint);
-            paint.setColor(0xAAFFA726);
-            float flick = 0.7f + 0.3f * (float) Math.sin(SystemClock.uptimeMillis() / 50.0);
-            path.reset();
-            path.moveTo(x - size * 0.1f, y + size * 0.55f);
-            path.lineTo(x, y + size * (0.85f + 0.2f * flick));
-            path.lineTo(x + size * 0.1f, y + size * 0.55f);
-            path.close();
-            canvas.drawPath(path, paint);
+    /** 航母跑道 + 当前装备的战机与僚机。 */
+    private static final class DeckView extends View {
+        private final long start = SystemClock.uptimeMillis();
+        private int ship, wing;
+
+        DeckView(Context c) {
+            super(c);
+        }
+
+        void show(int ship, int wing) {
+            this.ship = ship;
+            this.wing = wing;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight();
+            if (w == 0 || h == 0) return;
+            float u = Math.min(w / 624f, h / 520f), cx = w / 2f;
+            float free = h - UiUtil.dp(getContext(), 74), cy = Math.min(h * .43f, free * .5f);   // 下方留给战机信息牌
+            float t = (SystemClock.uptimeMillis() - start) / 1000f;
+            Art art = UiUtil.art();
+            float bottom = Math.min(w * .48f, 330 * u);
+            art.deck(c, cx, 4 * u, h, bottom * .46f, bottom, u, t * 90 * u);
+            UiUtil.formation(c, art, ship, wing, cx, cy + 5 * u * (float) Math.sin(t * 1.6), Math.min(118 * u, free * .4f), t);
+            postInvalidateOnAnimation();
         }
     }
 }

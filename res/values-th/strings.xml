@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">เริ่มเกมใน %1$s วินาที</string>
+    <string name="splash_skip">แตะเพื่อข้าม</string>
+
+    <!-- 通用 -->
+    <string name="back">กลับ</string>
+    <string name="ok">ตกลง</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="need_coins">ขาดอีก %1$s เหรียญ</string>
+    <string name="need_diamonds">ขาดอีก %1$s เพชร</string>
+    <string name="exchange_title">แลกเพชร</string>
+    <string name="exchange_message">%1$s เพชร → %2$s เหรียญ</string>
+    <string name="exchange_ok">แลก</string>
+    <string name="menu_best">คะแนนสูงสุด: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">เล่นต่อ</string>
+    <string name="menu_new">เกมใหม่</string>
+    <string name="menu_hangar">โรงเก็บยาน</string>
+    <string name="menu_scores">คะแนนสูงสุด</string>
+    <string name="menu_settings">ตั้งค่า</string>
+    <string name="menu_help">วิธีเล่น</string>
+    <string name="newgame_title">เริ่มเกมใหม่</string>
+    <string name="newgame_message">มีเกมที่ยังเล่นไม่จบอยู่ หากเริ่มเกมใหม่ ความคืบหน้านั้นจะถูกลบ ต้องการเริ่มใหม่หรือไม่?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">ตั้งค่า</string>
+    <string name="settings_language">ภาษา</string>
+    <string name="language_system">ตามระบบ</string>
+    <string name="settings_feedback">เสียงและการสั่น</string>
+    <string name="settings_sound">เสียงเอฟเฟกต์</string>
+    <string name="settings_music">เพลงประกอบ</string>
+    <string name="settings_vibrate">การสั่น</string>
+    <string name="settings_difficulty">ความยาก (มีผลกับเกมใหม่)</string>
+    <string name="difficulty_easy">ง่าย</string>
+    <string name="difficulty_normal">ปกติ</string>
+    <string name="difficulty_hard">ยาก</string>
+    <string name="settings_control">การควบคุม (เปลี่ยนในเมนูหยุดเกมได้ด้วย)</string>
+    <string name="control_relative">ลากอิสระ</string>
+    <string name="control_follow">ตามนิ้ว</string>
+    <string name="settings_sensitivity">ความไว (เฉพาะโหมดลากอิสระ)</string>
+    <string name="settings_hint">เคล็ดลับ: ลากนิ้วตรงไหนของจอก็ได้เพื่อบังคับยานรบ ยิ่งความไวสูง ยานยิ่งเคลื่อนที่เร็ว</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">โรงเก็บยาน</string>
+    <string name="tab_ships">ยานรบ</string>
+    <string name="tab_wings">ยานคุ้มกัน</string>
+    <string name="stat_attack">โจมตี</string>
+    <string name="stat_hp">HP</string>
+    <string name="stat_slots">ช่องยานคุ้มกัน</string>
+    <string name="in_use">ใช้งานอยู่</string>
+    <string name="owned">มีแล้ว</string>
+    <string name="owned_count">มีอยู่ %1$s</string>
+    <string name="buy_equip">ซื้อและใช้</string>
+    <string name="change">เปลี่ยน</string>
+    <string name="hangar_hint">การเปลี่ยนยานรบ/ยานคุ้มกันมีผลเมื่อเริ่มเกมใหม่หรืออยู่ที่สถานีเสบียง HP ของยานคุ้มกันคงที่ตามประเภท ยิ่งแพงยิ่งทน</string>
+    <string name="hangar_equip">เลือกใช้</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">โจมตี %1$s · HP %2$s · ช่องยานคุ้มกัน %3$s</string>
+    <string name="ship_falcon">เหยี่ยวเวหา</string>
+    <string name="ship_flame">เพลิงแดง</string>
+    <string name="ship_thunder">อัสนี</string>
+    <string name="ship_phantom">แฟนทอม</string>
+    <string name="ship_flagship">เรือธงกาแล็กซี</string>
+    <string name="ship_annihilator">ผู้ทำลายล้าง</string>
+    <string name="ship_fortress">ป้อมบินทิ้งระเบิด</string>
+    <string name="ship_falcon_desc">ยิงตรงผสมยิงเฉียงอย่างสมดุล</string>
+    <string name="ship_flame_desc">ปืนกลหลายลำกล้องยิงเกาะกลุ่ม อัตรายิงสูงมาก</string>
+    <string name="ship_thunder_desc">ปืนรางแม่เหล็กไฟฟ้าหนัก ยิงน้อยแต่เจ็บ (ดาเมจต่อนัด x2 ไม่ทะลุ)</string>
+    <string name="ship_phantom_desc">ยิงกระจายรูปพัดมุมกว้าง เจ้าแห่งการเก็บกวาดศัตรูตัวเล็ก</string>
+    <string name="ship_flagship_desc">กำแพงกระสุนกว้าง + ยิงเฉียงจากปีกสองข้าง</string>
+    <string name="ship_annihilator_desc">ปืนใหญ่คลื่นทะลวง ยิงทะลุศัตรูทุกลำ (ดาเมจ x2)</string>
+    <string name="ship_fortress_desc">กระสุนหนักเรียงแถว (ดาเมจ x2) + มิสไซล์นำวิถีหลายลูก (4 ลูกเมื่อพลังยิงเต็ม) มีช่องยานคุ้มกัน 4 ช่อง</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">ล็อกเป้าล่าสังหาร</string>
+    <string name="skill_flame">ธารเพลิงหลอมเหลว</string>
+    <string name="skill_thunder">พายุสายฟ้าคลั่ง</string>
+    <string name="skill_phantom">ร่างแยกมายา</string>
+    <string name="skill_flagship">ม่านกระสุนทะเลดาว</string>
+    <string name="skill_annihilator">ลำแสงทำลายล้าง</string>
+    <string name="skill_fortress">ระดมทิ้งระเบิด</string>
+    <string name="skill_falcon_desc">ปล่อยใบมีดขนนกนำวิถีจำนวนมากอย่างต่อเนื่อง ไล่ล่าศัตรูทุกลำบนจอ</string>
+    <string name="skill_flame_desc">พ่นเปลวเพลิงรูปกรวยครึ่งจอจากหัวยาน เผาไหม้ต่อเนื่อง</string>
+    <string name="skill_thunder_desc">ไม่ยิงกระสุน แต่ปล่อยสายฟ้าลูกโซ่กระโดดไปมาระหว่างศัตรูทุกลำในสนาม</string>
+    <string name="skill_phantom_desc">เรียกร่างแยกสองร่างมาประกบสองข้าง (ยานคุ้มกันขยับออกไปด้านนอก) แล้วยิงพร้อมกันทั้งสามลำ</string>
+    <string name="skill_flagship_desc">กำแพงกระสุนเต็มความกว้างจอ</string>
+    <string name="skill_annihilator_desc">ยิงลำเลเซอร์ยักษ์จากหัวยาน ทะลุทุกสิ่ง</string>
+    <string name="skill_fortress_desc">ยิงมิสไซล์นำวิถี 24 ลูกต่อวินาทีในรูปขบวน 8×3 ระเบิดเป็นวงกว้างเมื่อถึงเป้า</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">ยานคุ้มกันปืนกล</string>
+    <string name="wing_spread">ยานคุ้มกันยิงกระจาย</string>
+    <string name="wing_missile">ยานคุ้มกันมิสไซล์</string>
+    <string name="wing_beam">ยานคุ้มกันลำแสง</string>
+    <string name="wing_arc">ยานคุ้มกันสายฟ้า</string>
+    <string name="wing_piercer">ยานคุ้มกันเจาะเกราะ</string>
+    <string name="wing_gun_desc">ยิงตรง ดาเมจสม่ำเสมอ</string>
+    <string name="wing_spread_desc">ยิงกระจายสามทิศ ครอบคลุมกว้างขึ้น</string>
+    <string name="wing_missile_desc">มิสไซล์นำวิถี ล็อกเป้าอัตโนมัติ</string>
+    <string name="wing_beam_desc">ยิงเลเซอร์ 1 วินาทีทุกประมาณ 4 วินาที กันกระสุนศัตรูได้</string>
+    <string name="wing_arc_desc">สายฟ้าลูกโซ่ กระโดดใส่ศัตรูได้สูงสุด 3 ลำ</string>
+    <string name="wing_piercer_desc">ปืนใหญ่เจาะเกราะ ยิงทะลุศัตรูทุกลำ (ดาเมจ x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">แตนแดง</string>
+    <string name="boss_small_1">แมงป่องพิษ</string>
+    <string name="boss_small_2">ยมโลก</string>
+    <string name="boss_small_3">กรามเหล็ก</string>
+    <string name="boss_small_4">ฉลามคลั่ง</string>
+    <string name="boss_small_5">ผู้กลืนดวงดาว</string>
+    <string name="boss_small_6">เงามืด</string>
+    <string name="boss_small_7">เหยี่ยวโลหิต</string>
+    <string name="boss_small_8">ขุนพลตั๊กแตน</string>
+    <string name="boss_small_9">ผู้ฉีกนภา</string>
+    <string name="boss_big_0">มหายักษ์ล้างโลก</string>
+    <string name="boss_big_1">จ้าวแห่งหุบเหว</string>
+    <string name="boss_big_2">ทรราชแห่งเวหา</string>
+    <string name="boss_big_3">จอมมารโลกันตร์</string>
+    <string name="boss_big_4">ยานแม่แห่งความว่างเปล่า</string>
+    <string name="boss_big_5">เทพสงครามอัสนี</string>
+    <string name="boss_big_6">ทูตมรณะ</string>
+    <string name="boss_big_7">ไททันทะเลดาว</string>
+    <string name="boss_big_8">วันพิพากษา</string>
+    <string name="boss_big_9">ราชาแห่งการดับสูญ</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">เตรียมพร้อมก่อนรบ</string>
+    <string name="prebattle_sub">ใช้เพชรอัปเกรดก่อนเริ่มแต่ละรอบ มีผลเฉพาะรอบนี้และรีเซ็ตเมื่อเริ่มใหม่</string>
+    <string name="basic_title">เสบียงพื้นฐาน</string>
+    <string name="basic_sub">ใช้เพชรอัปเกรดได้ที่นี่ (มีผลทันที)</string>
+    <string name="prebattle_fight">ออกรบ</string>
+    <string name="level_label">เลเวล</string>
+    <string name="level_max">เต็มแล้ว</string>
+    <string name="up_fire">พลังยิงเริ่มต้น</string>
+    <string name="up_fire_desc">เลเวลพลังยิงตอนเริ่ม +1</string>
+    <string name="up_armor">เกราะเสริมแกร่ง</string>
+    <string name="up_armor_desc">HP สูงสุด +25</string>
+    <string name="up_bomb">แท่นติดระเบิด</string>
+    <string name="up_bomb_desc">ระเบิดตอนเริ่ม +1</string>
+    <string name="up_magnet">แม่เหล็กดูดเหรียญ</string>
+    <string name="up_magnet_desc">ดูดเหรียญและไอเทมได้ไกลขึ้น</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">ดาเมจอาวุธ</string>
+    <string name="up_damage_desc" formatted="false">ดาเมจอาวุธทั้งหมด +10% อัปเกรดได้ไม่จำกัด</string>
+    <string name="up_damage_bonus">(ดาเมจ +%1$s%%)</string>
+    <string name="upgrade_title">อัปเกรดยานรบ</string>
+    <string name="upgrade_hint">ยิงศัตรูตกเพื่อรับเหรียญ เหรียญจะสะสมให้อัตโนมัติ การอัปเกรดมีผลเมื่อกด “เกมใหม่”</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">คะแนนสูงสุด</string>
+    <string name="scores_clear">ล้างสถิติ</string>
+    <string name="scores_clear_message">ต้องการล้างคะแนนสูงสุดทั้งหมดหรือไม่? ล้างแล้วกู้คืนไม่ได้</string>
+    <string name="scores_clear_ok">ล้าง</string>
+    <string name="scores_empty">ยังไม่มีสถิติ\nเล่นสักรอบแล้วทำสถิติแรกกันเลย!</string>
+    <string name="scores_score">คะแนน</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">เวฟ %1$s</string>
+    <string name="hud_combo">คอมโบ</string>
+    <string name="hud_wings">ยานคุ้มกัน ×%1$s</string>
+    <string name="hud_overdrive">⚡ โอเวอร์ไดรฟ์ %1$s วิ</string>
+    <string name="hud_ult_charge">⚠ กำลังชาร์จเลเซอร์</string>
+    <string name="hud_warning">ระวัง!</string>
+    <string name="hud_mini_boss">มินิ BOSS</string>
+    <string name="hud_phase_two">เฟส 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">เพชร +%1$s</string>
+    <string name="pop_shield_break">โล่แตก!</string>
+    <string name="pop_fire_up">พลังยิงเพิ่ม!</string>
+    <string name="pop_overdrive">โอเวอร์ไดรฟ์!!</string>
+    <string name="pop_wing">ยานคุ้มกัน +2</string>
+    <string name="pop_skill">สกิล +1</string>
+    <string name="pop_bomb">ระเบิด +1</string>
+    <string name="pop_shield">เปิดโล่!</string>
+    <string name="pop_repair">ซ่อมแซม +%1$s</string>
+    <string name="pop_revive">คืนชีพ!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">หยุดชั่วคราว</string>
+    <string name="pause_restart">เริ่มใหม่</string>
+    <string name="help_title">วิธีเล่น</string>
+    <string name="pause_save_exit">บันทึกและออก</string>
+    <string name="pause_hint">เปลี่ยนการควบคุมแล้วมีผลทันที · บันทึกความคืบหน้าอัตโนมัติเมื่อออก</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">บินเข้าวงแสงเพื่อรับเสบียง</string>
+    <string name="shop_title">สถานีเสบียง</string>
+    <string name="shop_bomb">พลังระเบิด</string>
+    <string name="shop_unlock">ปลดล็อกที่เวฟ 20</string>
+    <string name="shop_wing">ซื้อยานคุ้มกัน</string>
+    <string name="shop_skill">ซื้อ S</string>
+    <string name="shop_duration">เวลา S</string>
+    <string name="shop_continue">สู้ต่อ</string>
+    <string name="repair">ซ่อม</string>
+    <string name="run_stats">รอบนี้</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">ยานรบถูกยิงตก</string>
+    <string name="revive_left">คืนชีพได้อีก: %1$s / %2$s</string>
+    <string name="revive_bank">เพชรที่มี: %1$s</string>
+    <string name="revive_button">คืนชีพ (%1$s เพชร)</string>
+    <string name="revive_give_up">ยอมแพ้และดูผลสรุป</string>
+    <string name="revive_hint">คืนชีพพร้อม HP เต็มและเป็นอมตะ 3 วินาที</string>
+
+    <!-- 结算 -->
+    <string name="over_title">จบเกม</string>
+    <string name="over_new_record">★ สถิติใหม่! ★</string>
+    <string name="over_best">"สูงสุด  %1$s"</string>
+    <string name="over_wave">ไปถึงเวฟ %1$s</string>
+    <string name="over_again">เล่นอีกครั้ง</string>
+    <string name="over_menu">กลับเมนูหลัก</string>
+    <string name="stat_kills">ยิงตก</string>
+    <string name="stat_max_combo">คอมโบสูงสุด</string>
+    <string name="stat_time">เวลา</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 การควบคุม</string>
+    <string name="help_controls_body" formatted="false">ลากนิ้วตรงไหนของจอก็ได้เพื่อบังคับยานรบ ยานจะยิงให้อัตโนมัติ\n\nการควบคุมมี 2 แบบ (เปลี่ยนได้ทุกเมื่อในหน้าตั้งค่าหรือเมนูหยุดเกม):\n· ลากอิสระ — ยานเคลื่อนที่ตามทิศทางที่ลากนิ้ว ปรับความไวได้\n· ตามนิ้ว — ยานลอยอยู่เหนือนิ้วตลอด ชี้ตรงไหนก็ไปตรงนั้น\n\nปุ่มระเบิด (มุมซ้ายล่าง): ล้างกระสุนศัตรูทั้งจอ ทำดาเมจหนักใส่ศัตรูทุกลำ และทำดาเมจใส่บอสถึง 60–75% ของ HP สูงสุด! หลังใช้ต้องรอคูลดาวน์ 5 วินาที (นับถอยหลังบนปุ่ม) ใช้ไม่ได้ขณะบอสกำลังปรากฏตัวหรือกำลังแปลงร่างเข้าเฟส 2 (ปุ่มจะเป็นสีเทา) พลังระเบิดจะลดลงเล็กน้อยเมื่อเวฟสูงขึ้น แต่เพิ่มได้ไม่จำกัดด้วย “พลังระเบิด” ที่สถานีเสบียง และพกระเบิดได้ไม่จำกัดจำนวน</string>
+    <string name="help_items_title">🎁 ไอเทม</string>
+    <string name="help_items_body" formatted="false">"ศัตรูที่ถูกยิงตกมีโอกาสดรอปไอเทม เมื่อไอเทมเข้าระยะดูดแล้วจะลอยมาหาเสมอ:\n· P (น้ำเงิน) — เพิ่มเลเวลพลังยิง สูงสุดเลเวล 5 ที่เลเวล 3 ปลดล็อกมิสไซล์นำวิถี ที่เลเวล 5 ยิงมิสไซล์เป็นคู่\n  เก็บ P อีกเมื่อพลังยิงเต็มแล้วจะเข้าสู่ “โอเวอร์ไดรฟ์” 6 วินาที ยิงรัวขึ้นมหาศาล!\n· B (ส้ม) — ระเบิด +1\n· W (ฟ้า) — ยานคุ้มกัน +2\n· H (เขียว) — ซ่อมแซมฉุกเฉิน ฟื้นฟู 40% ของ HP สูงสุด (การันตีดรอปทุก 4–7 เวฟ)\n· D (น้ำเงิน) — โล่ แตะแล้วเปิดโล่พลังงาน 6 วินาทีทันที คลุมทั้งฝูงบิน (ยานรบ + ยานคุ้มกัน) กระสุนศัตรูที่โดนโล่จะถูกดูดซับหายไป (การันตีดรอปทุก 2–3 เวฟ)\n· S (ม่วง) — สกิล (ดูด้านล่าง)\n· เพชร (อัญมณีสีฟ้า) — เงินตราพรีเมียม (การันตีดรอป 10–20 เม็ดทุก 3–6 เวฟ ใช้เตรียมพร้อมก่อนรบและคืนชีพ)\n\nไอเทมอย่าง P/W/B/S/D จะเด้งกลับเมื่อชนขอบจอและไม่มีวันหายไป ส่วนเหรียญที่ตกพ้นจอจะหายไป\nทุกครั้งที่โดนโจมตี: เสีย HP พลังยิงลดลง 1 เลเวล และล้างกระสุนรอบตัว (เป็นอมตะ 2 วินาที)"</string>
+    <string name="help_wingmen_title">✈️ ยานคุ้มกัน</string>
+    <string name="help_wingmen_body">ศัตรูที่ถูกยิงตกมีโอกาสดรอปไอเทม W แต่ละชิ้นให้ยานคุ้มกัน +2 ลำ (จำนวนสำรองแสดงที่ด้านล่างของหน้าจอ)\nยานคุ้มกันจะเข้าประจำช่องของยานรบให้อัตโนมัติ (ยานรบทั่วไปมี 2 ช่อง ป้อมบินทิ้งระเบิดมี 4 ช่อง: ซ้าย ขวา ซ้ายบน และขวาบน)\n\nยานคุ้มกันแต่ละลำมี HP คงที่ของตัวเองตามประเภท ยิ่งระดับสูงยิ่งทน (ไม่แสดงแถบ HP) เมื่อ HP หมดจะระเบิดและถูกหักจากจำนวนสำรอง อีกสักครู่ลำใหม่จากจำนวนที่เหลือจะเข้ามาแทน หากยานรบถูกยิงตก ยานคุ้มกันในสนามทั้งหมดจะระเบิดตามและถูกหักด้วย!\n\nซื้อและเปลี่ยนประเภทยานคุ้มกันได้ที่ “โรงเก็บยาน”: ปืนกล (ยิงตรง) / ยิงกระจาย (สามทิศ) / มิสไซล์ (ล็อกเป้าอัตโนมัติ) / ลำแสง (ยิง 1 วินาทีทุกประมาณ 4 วินาที กันกระสุนศัตรูได้) / สายฟ้า (สายฟ้าลูกโซ่ ใส่ศัตรูสูงสุด 3 ลำ) / เจาะเกราะ (กระสุนหนักทะลุศัตรูทุกลำ)\nกระสุนของยานคุ้มกันใช้สีของตัวเองเสมอ ไม่เปลี่ยนตามยานรบ</string>
+    <string name="help_hangar_title">🛩 โรงเก็บยาน</string>
+    <string name="help_hangar_body">มียานรบให้ซื้อ 7 ลำ (4 ลำแรกใช้เหรียญ 3 ลำหลังใช้เพชร) ยิ่งแพงยิ่งแกร่ง (HP สูงสุดต่างกัน) และแต่ละลำมีรูปแบบการยิงเฉพาะตัว:\n· เหยี่ยวเวหา (ลำเริ่มต้น) — ยิงตรงผสมยิงเฉียงอย่างสมดุล\n· เพลิงแดง — ปืนกลหลายลำกล้องยิงเกาะกลุ่ม อัตรายิงสูงมาก\n· อัสนี — ปืนรางแม่เหล็กไฟฟ้าหนัก ยิงน้อยแต่เจ็บ (ดาเมจต่อนัด x2 ไม่ทะลุ)\n· แฟนทอม — ยิงกระจายรูปพัดมุมกว้าง เจ้าแห่งการเก็บกวาดศัตรูตัวเล็ก\n· เรือธงกาแล็กซี — กำแพงกระสุนกว้าง + ยิงเฉียงจากปีกสองข้าง\n· ป้อมบินทิ้งระเบิด — กระสุนหนักเรียงแถว (ดาเมจ x2) + มิสไซล์นำวิถีหลายลูก (4 ลูกเมื่อพลังยิงเต็ม) มีช่องยานคุ้มกัน 4 ช่อง\n· ผู้ทำลายล้าง — ปืนใหญ่คลื่นทะลวง ยิงทะลุศัตรูทุกลำ (ดาเมจ x2)\nการเปลี่ยนยานรบและยานคุ้มกันมีผลเมื่อเริ่มเกมใหม่หรืออยู่ที่สถานีเสบียง เมื่อเปลี่ยนยานรบ HP จะคงสัดส่วนเปอร์เซ็นต์เดิม หากเล่นต่อจากเกมที่บันทึกไว้ HP จะเท่ากับตอนที่ออก</string>
+    <string name="help_life_title">❤️ HP และการคืนชีพ</string>
+    <string name="help_life_body" formatted="false">ยานรบมี HP (ค่าพื้นฐานขึ้นอยู่กับยาน เพิ่มค่าสูงสุดได้ด้วย “เกราะเสริมแกร่ง”):\n· กระสุนศัตรูทั่วไป: เสีย 10–25% ของ HP สูงสุด\n· กระสุนบอส: เสีย 20–50% ของ HP สูงสุด\n· เลเซอร์ทะลวงของบอส (ท่าไม้ตาย): โดนแล้ว HP หมดทันที!\n· ชนกับศัตรู: ประมาณ 20–30% (ชนบอส 50% ส่วนซากที่กำลังระเบิดไม่ทำอันตราย)\nตัวเลขข้างต้นคิดจากยานเริ่มต้นที่มี HP 100 ยิ่ง HP สูงสุดมาก สัดส่วนที่เสียจริงยิ่งน้อยลง: เกราะเต็มเลเวลทนขึ้นประมาณ 20% ส่วนยานที่แกร่งที่สุดทนขึ้นประมาณ 40%\n\nเมื่อยานรบถูกยิงตก จะมีฉากระเบิดประมาณ 1.5 วินาที แล้วหน้าจอคืนชีพจะปรากฏขึ้น ใช้เพชรคืนชีพได้สูงสุด 4 ครั้งต่อรอบ ค่าใช้จ่ายเพิ่มขึ้นเรื่อยๆ 20 → 40 → 80 → 160 เพชร คืนชีพแล้ว HP เต็มและเป็นอมตะ 3 วินาที หรือจะยอมแพ้แล้วไปหน้าสรุปผลทันทีก็ได้ จำนวนครั้งที่คืนชีพจะถูกบันทึกไว้กับเกม หากออกจากเกมที่หน้าจอคืนชีพ เมื่อเล่นต่อจะกลับมาที่หน้าจอเดิม</string>
+    <string name="help_money_title">💰 เหรียญ เพชร และการอัปเกรด</string>
+    <string name="help_money_body" formatted="false">ศัตรูที่ถูกยิงตกดรอปเหรียญ 3 แบบ: เหรียญทองแดง = 1 (ดรอปเสมอ) / เหรียญเงิน = 10 (50%) / เหรียญทอง = 100 (30%) บอสดรอปเหรียญจำนวนมากเสมอ เหรียญที่เข้าระยะดูดแล้วได้รับแน่นอน\n\n[เพชร] เงินตราพรีเมียม (การันตีดรอป 10–20 เม็ดทุก 3–6 เวฟ) ใช้สำหรับ:\n· “เตรียมพร้อมก่อนรบ” หลังกด “เกมใหม่” — ซื้ออัปเกรดที่มีผลตลอดรอบ: พลังยิงเริ่มต้น / เกราะเสริมแกร่ง / แท่นติดระเบิด / แม่เหล็กดูดเหรียญ (เริ่มที่ 30 เพชรและแพงขึ้นเรื่อยๆ รีเซ็ตทุกรอบ กด “เริ่มใหม่” ก็จะกลับมาที่นี่)\n· คืนชีพยานรบ\n\n[เหรียญ] ใช้ระหว่างเล่น เฉพาะที่สถานีเสบียง (ดูด้านล่าง) ความยากมีผลต่อเหรียญที่ได้: ง่าย -20% ยาก +30%</string>
+    <string name="help_combo_title">🔥 คอมโบ</string>
+    <string name="help_combo_body">ยิงศัตรูตกต่อเนื่องเพื่อสะสมคอมโบและเพิ่มตัวคูณคะแนน:\n· คอมโบ 8 → x1.5\n· คอมโบ 20 → x2\n· คอมโบ 40 → x3\nคอมโบจะรีเซ็ตหากไม่ได้ยิงศัตรูตกภายใน 3 วินาทีหรือโดนโจมตี</string>
+    <string name="help_enemies_title">👾 รวมศัตรู</string>
+    <string name="help_enemies_body">· ยานเล็กสีแดง — พุ่งดิ่งลงมาเร็ว ในเวฟหลังจะเล็งยิงด้วย\n· ฝูงบินสีฟ้า — บินมาเป็นกลุ่ม โฉบโค้งโจมตีจากด้านข้าง\n· ยานพลีชีพสีเหลือง — ล็อกเป้าก่อน (มีเส้นแดงเตือน) แล้วพุ่งชนเต็มกำลัง รีบหลบ!\n· ยานกลางสีส้ม — เล็งยิงมาที่คุณ\n· ยานใหญ่สีม่วง — ยิงกระสุนรูปพัดสามทิศ HP เยอะ\n· ยานวางทุ่นระเบิดสีเขียวมะกอก (ตั้งแต่เวฟ 8) — บินตัดจอพร้อมปล่อยทุ่นระเบิดลอย เมื่อหมดเวลาจะระเบิดเป็นสะเก็ด\n· ยานโล่สีเขียวอมฟ้า (ตั้งแต่เวฟ 12) — ต้องทำลายโล่พลังงานก่อนจึงจะทำดาเมจตัวยานได้\n· มินิบอส (เวฟ 5/15/25…) — มี HP แถบเดียว บอสแต่ละตัวมีรูปร่าง ชื่อ และรูปแบบกระสุนต่างกัน ลำดับการปรากฏตัวจะสุ่มใหม่ทุกรอบ\n· บอสใหญ่ (เวฟ 10/20/30…) — แถบ HP สีน้ำเงินซ้อนทับแถบสีแดง ยิงแถบสีน้ำเงินให้หมดก่อน (เฟส 1) แล้วแถบสีแดงจะเผยออกมา → บอสกลับไปกลางจอและแปลงร่างเข้าเฟส 2 (งอกหนามแหลม เร็วขึ้น ใช้ท่าไม้ตายถี่ขึ้น และเพิ่มกระสุนเกลียวคู่)\n\nบอสทุกตัว: เมื่อปรากฏตัวจะมีเสียงเตือนสองครั้ง ระหว่างบอสเข้าฉาก ทั้งบอสและคุณจะเป็นอมตะ (กระสุนที่เหลืออยู่จะทะลุผ่านไป) จากนั้นจึงเริ่มสู้จริง บอสจะบินวนโจมตีอยู่กลางจอ และชาร์จพลังเป็นระยะ (มีเส้นแดงเตือน) ก่อนยิงเลเซอร์ทะลวง — โดนแล้วตายทันที ต้องหลบไปด้านข้าง! เมื่อปราบบอสได้จะมีฉากระเบิด แล้วสักครู่จึงเข้าสู่สถานีเสบียง</string>
+    <string name="help_skill_title">⚡ สกิล S</string>
+    <string name="help_skill_body">ยานรบแต่ละลำมีสกิล S เฉพาะตัว (ปุ่มมุมขวาล่าง) เมื่อเปิดใช้ กระสุนปกติจะเปลี่ยนเป็นการโจมตีสุดแรง (ดาเมจประมาณ 5 เท่าของกระสุนปกติ ส่วนร่างแยกของแฟนทอม 2 เท่า และแรงขึ้นตามอัปเกรด “ดาเมจอาวุธ” ที่สถานีเสบียงด้วย) ยานรบและยานคุ้มกันเป็นอมตะตลอดช่วงที่ใช้สกิล\nเริ่มต้นอยู่ได้ 6 วินาที อัปเกรดได้ที่สถานีเสบียง: 6→8→10→12→14→16→20 วินาที (ยิ่งสูงยิ่งแพง)\nสกิลการันตีดรอปทุก 3–6 เวฟ (ค้างในสนามได้สูงสุด 2 ชิ้น) และซื้อได้ที่สถานีเสบียง ถือได้สูงสุด 5\n\n· เหยี่ยวเวหา · ล็อกเป้าล่าสังหาร — ปล่อยใบมีดขนนกนำวิถีจำนวนมากอย่างต่อเนื่อง ไล่ล่าศัตรูทุกลำบนจอ\n· เพลิงแดง · ธารเพลิงหลอมเหลว — พ่นเปลวเพลิงรูปกรวยครึ่งจอจากหัวยาน เผาไหม้ต่อเนื่อง\n· อัสนี · พายุสายฟ้าคลั่ง — ไม่ยิงกระสุน แต่ปล่อยสายฟ้าลูกโซ่กระโดดไปมาระหว่างศัตรูทุกลำในสนาม\n· แฟนทอม · ร่างแยกมายา — เรียกร่างแยกสองร่างมาประกบสองข้าง (ยานคุ้มกันขยับออกไปด้านนอก) แล้วยิงพร้อมกันทั้งสามลำ\n· เรือธงกาแล็กซี · ม่านกระสุนทะเลดาว — กำแพงกระสุนเต็มความกว้างจอ\n· ผู้ทำลายล้าง · ลำแสงทำลายล้าง — ยิงลำเลเซอร์ยักษ์จากหัวยาน ทะลุทุกสิ่ง\n· ป้อมบินทิ้งระเบิด · ระดมทิ้งระเบิด — ยิงมิสไซล์นำวิถี 24 ลูกต่อวินาทีในรูปขบวน 8×3 ระเบิดเป็นวงกว้างเมื่อถึงเป้า\n\nนอกจากนี้: เก็บ P อีกเมื่อพลังยิงเต็มแล้วจะเข้าสู่ “โอเวอร์ไดรฟ์” 6 วินาที ปืนหลักและยานคุ้มกันทำดาเมจสองเท่า (x2) และยิงเร็วขึ้น (ระหว่างนั้นยานคุ้มกันลำแสงยิงต่อเนื่อง และยานคุ้มกันสายฟ้าโจมตีถี่ขึ้น)</string>
+    <string name="help_shop_title">🚢 สถานีเสบียง (เรือบรรทุกเครื่องบิน)</string>
+    <string name="help_shop_body" formatted="false">เรือบรรทุกเครื่องบินฝ่ายเราจะมาทุก 10 เวฟจนถึงเวฟ 80 หลังจากนั้นมาทุก 5 เวฟ บินเข้าวงแสงของเรือเพื่อรับเสบียง หากไม่เข้าภายใน 8 วินาทีหรือกด “สู้ต่อ” เรือจะจากไป\n\nสถานีเสบียงใช้ [เหรียญ] ที่ได้ระหว่างเล่น (มีผลทันที):\n· พลังระเบิด (ปลดล็อกที่เวฟ 20 ไม่จำกัด)\n· ซื้อยานคุ้มกัน +2 (ราคาขึ้นตามจำนวนยานคุ้มกัน และลดลงเมื่อเสียยานไป)\n· ซื้อ S (ครบ 5 จะแสดง MAX เมื่อใช้ไปแล้วราคาจะลดลง)\n· เพิ่มเวลา S (6→20 วินาที)\n· ดาเมจอาวุธ (ไม่จำกัด +10% ต่อเลเวล)\n· ซ่อมแซม HP (คิดราคาตาม HP ที่เสียไป ยิ่งเหลือน้อยยิ่งแพง ใช้ไม่ได้เมื่อ HP เต็ม)\n· โรงเก็บยาน / แลกเพชร / เสบียงพื้นฐาน (ใช้เพชรอัปเกรดได้ทันที)</string>
+    <string name="help_difficulty_title">📈 ความยากที่เพิ่มขึ้น</string>
+    <string name="help_difficulty_body">ทุกเวฟที่ผ่านไป HP ของศัตรูและบอสจะค่อยๆ เพิ่มขึ้น และกระสุนจะเร็วขึ้นเรื่อยๆ (มีขีดจำกัด) ใช้อัปเกรด ยานคุ้มกัน และระเบิดให้คุ้มค่าเพื่อไปให้ไกลกว่าเดิม</string>
+    <string name="help_save_title">💾 ความคืบหน้าและการบันทึก</string>
+    <string name="help_save_body">เกมบันทึกอัตโนมัติเมื่อเริ่มแต่ละเวฟ รวมถึงเมื่อกด “บันทึกและออก” ในเมนูหยุดเกมหรือสลับไปแอปอื่น\nเมื่อมีเกมที่บันทึกไว้ เมนูหลักจะแสดงปุ่ม “เล่นต่อ” เพื่อเล่นต่อจากเวฟที่บันทึกไว้\nเมื่อจบเกม ข้อมูลบันทึกจะถูกลบ และคะแนนจะเข้าสู่ตารางคะแนนสูงสุดโดยอัตโนมัติ (10 อันดับแรก)</string>
+</resources>

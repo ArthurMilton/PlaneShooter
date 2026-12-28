@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">%1$s সেকেন্ডে গেম শুরু হবে</string>
+    <string name="splash_skip">এড়িয়ে যেতে ট্যাপ করুন</string>
+
+    <!-- 通用 -->
+    <string name="back">ফিরে যান</string>
+    <string name="ok">ঠিক আছে</string>
+    <string name="cancel">বাতিল</string>
+    <string name="need_coins">%1$s কয়েন কম আছে</string>
+    <string name="need_diamonds">%1$s ডায়মন্ড কম আছে</string>
+    <string name="exchange_title">ডায়মন্ড বিনিময়</string>
+    <string name="exchange_message">%1$s ডায়মন্ড → %2$s কয়েন</string>
+    <string name="exchange_ok">বিনিময় করুন</string>
+    <string name="menu_best">সর্বোচ্চ স্কোর: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">চালিয়ে যান</string>
+    <string name="menu_new">নতুন গেম</string>
+    <string name="menu_hangar">হ্যাঙ্গার</string>
+    <string name="menu_scores">সেরা স্কোর</string>
+    <string name="menu_settings">সেটিংস</string>
+    <string name="menu_help">সাহায্য</string>
+    <string name="newgame_title">নতুন গেম শুরু</string>
+    <string name="newgame_message">আপনার একটি গেম এখনও শেষ হয়নি। নতুন গেম শুরু করলে সেটি মুছে যাবে। তবু শুরু করবেন?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_system">সিস্টেমের ভাষা</string>
+    <string name="settings_feedback">সাউন্ড ও ভাইব্রেশন</string>
+    <string name="settings_sound">সাউন্ড ইফেক্ট</string>
+    <string name="settings_music">মিউজিক</string>
+    <string name="settings_vibrate">ভাইব্রেশন</string>
+    <string name="settings_difficulty">কঠিনতার মাত্রা (নতুন গেমে কার্যকর)</string>
+    <string name="difficulty_easy">সহজ</string>
+    <string name="difficulty_normal">সাধারণ</string>
+    <string name="difficulty_hard">কঠিন</string>
+    <string name="settings_control">কন্ট্রোল (পজ মেনু থেকেও বদলানো যায়)</string>
+    <string name="control_relative">রিলেটিভ ড্র্যাগ</string>
+    <string name="control_follow">আঙুল অনুসরণ</string>
+    <string name="settings_sensitivity">সেনসিটিভিটি (শুধু রিলেটিভ ড্র্যাগে)</string>
+    <string name="settings_hint">টিপ: বিমান চালাতে স্ক্রিনের যেকোনো জায়গায় আঙুল টানুন। সেনসিটিভিটি যত বেশি, বিমান তত দ্রুত চলবে।</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">হ্যাঙ্গার</string>
+    <string name="tab_ships">বিমান</string>
+    <string name="tab_wings">উইংম্যান</string>
+    <string name="stat_attack">আক্রমণ</string>
+    <string name="stat_hp">হেলথ</string>
+    <string name="stat_slots">উইংম্যান স্লট</string>
+    <string name="in_use">ব্যবহৃত হচ্ছে</string>
+    <string name="owned">কেনা আছে</string>
+    <string name="owned_count">আছে: %1$s</string>
+    <string name="buy_equip">কিনুন ও বেছে নিন</string>
+    <string name="change">বদলান</string>
+    <string name="hangar_hint">বিমান বা উইংম্যান বদলালে তা নতুন গেমে বা সাপ্লাই স্টেশনে কার্যকর হয়। উইংম্যানের হেলথ ধরন অনুযায়ী নির্দিষ্ট: যত দামি, তত মজবুত।</string>
+    <string name="hangar_equip">বেছে নিন</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">আক্রমণ %1$s · হেলথ %2$s · উইংম্যান স্লট %3$s</string>
+    <string name="ship_falcon">বাজপাখি</string>
+    <string name="ship_flame">অগ্নিশিখা</string>
+    <string name="ship_thunder">বজ্র</string>
+    <string name="ship_phantom">ফ্যান্টম</string>
+    <string name="ship_flagship">গ্যালাক্সি ফ্ল্যাগশিপ</string>
+    <string name="ship_annihilator">বিনাশক</string>
+    <string name="ship_fortress">বোমারু দুর্গ</string>
+    <string name="ship_falcon_desc">ভারসাম্যপূর্ণ সোজা গুলি + উঁচু লেভেলে কোনাকুনি গুলি</string>
+    <string name="ship_flame_desc">পাশাপাশি বসানো অনেকগুলো মেশিনগান, গুলির গতি অত্যন্ত বেশি</string>
+    <string name="ship_thunder_desc">ভারী রেলগান: গুলি কম, আঘাত প্রচণ্ড (প্রতি গুলিতে ড্যামেজ x2, ভেদ করে না)</string>
+    <string name="ship_phantom_desc">চওড়া পাখার মতো ছড়ানো গুলি, ছোট শত্রুর ঝাঁক সাফ করতে সেরা</string>
+    <string name="ship_flagship_desc">গুলির চওড়া দেয়াল + দুই পাশ থেকে কোনাকুনি গুলি</string>
+    <string name="ship_annihilator_desc">ওয়েভ ক্যানন, সব শত্রুকে ভেদ করে যায় (ড্যামেজ x2)</string>
+    <string name="ship_fortress_desc">ভারী গুলির সারি (ড্যামেজ x2) + একাধিক হোমিং মিসাইল (সর্বোচ্চ ফায়ার লেভেলে 4টি), 4টি উইংম্যান স্লট</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">লক-অন শিকার</string>
+    <string name="skill_flame">গলিত অগ্নিধারা</string>
+    <string name="skill_thunder">বজ্রঝড়</string>
+    <string name="skill_phantom">ফ্যান্টম ক্লোন</string>
+    <string name="skill_flagship">তারার বর্ষণ</string>
+    <string name="skill_annihilator">বিনাশ রশ্মি</string>
+    <string name="skill_fortress">কার্পেট বোম্বিং</string>
+    <string name="skill_falcon_desc">অবিরাম ছুটে চলা হোমিং পালক-ব্লেড স্ক্রিনের প্রতিটি শত্রুকে তাড়া করে</string>
+    <string name="skill_flame_desc">বিমানের নাক থেকে আধা স্ক্রিন জোড়া আগুনের শঙ্কু বেরিয়ে শত্রুদের একটানা পোড়ায়</string>
+    <string name="skill_thunder_desc">গুলি নয়, সব শত্রুর মধ্যে বারবার লাফিয়ে চলা চেইন লাইটনিং</string>
+    <string name="skill_phantom_desc">দুই পাশে দুটি হুবহু প্রতিরূপ আসে (উইংম্যান আরও বাইরে সরে যায়), তিনটি বিমান একসঙ্গে গুলি ছোড়ে</string>
+    <string name="skill_flagship_desc">পুরো স্ক্রিন জুড়ে গুলির নিরেট দেয়াল</string>
+    <string name="skill_annihilator_desc">বিমানের নাক থেকে ছোড়া বিশাল লেজার, যা সবকিছু ভেদ করে</string>
+    <string name="skill_fortress_desc">প্রতি সেকেন্ডে 8×3 সারিতে 24টি হোমিং মিসাইল, যা পড়ার জায়গায় বড় এলাকা জুড়ে ফাটে</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">গান উইংম্যান</string>
+    <string name="wing_spread">স্প্রেড উইংম্যান</string>
+    <string name="wing_missile">মিসাইল উইংম্যান</string>
+    <string name="wing_beam">বিম উইংম্যান</string>
+    <string name="wing_arc">আর্ক উইংম্যান</string>
+    <string name="wing_piercer">পিয়ার্সার উইংম্যান</string>
+    <string name="wing_gun_desc">সোজা গুলি ছোড়ে, স্থির ড্যামেজ</string>
+    <string name="wing_spread_desc">তিন দিকে গুলি, বেশি জায়গা জুড়ে</string>
+    <string name="wing_missile_desc">হোমিং মিসাইল, নিজেই শত্রুকে লক করে</string>
+    <string name="wing_beam_desc">প্রায় প্রতি 4 সেকেন্ডে 1 সেকেন্ড লেজার ছোড়ে, যা শত্রুর গুলিও আটকায়</string>
+    <string name="wing_arc_desc">চেইন লাইটনিং, সর্বোচ্চ 3টি শত্রুর মধ্যে লাফায়</string>
+    <string name="wing_piercer_desc">ভারী কামান, সব শত্রুকে ভেদ করে যায় (ড্যামেজ x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">লাল ভিমরুল</string>
+    <string name="boss_small_1">বিষধর বিছা</string>
+    <string name="boss_small_2">প্রেতলোক</string>
+    <string name="boss_small_3">লৌহ চোয়াল</string>
+    <string name="boss_small_4">উন্মত্ত হাঙর</string>
+    <string name="boss_small_5">নক্ষত্রভুক</string>
+    <string name="boss_small_6">কালো ছায়া</string>
+    <string name="boss_small_7">রক্তপিপাসু বাজ</string>
+    <string name="boss_small_8">পঙ্গপাল সেনাপতি</string>
+    <string name="boss_small_9">আকাশবিদারী</string>
+    <string name="boss_big_0">প্রলয় দানব</string>
+    <string name="boss_big_1">অতলের অধিপতি</string>
+    <string name="boss_big_2">আকাশের ত্রাস</string>
+    <string name="boss_big_3">নরকের রাজা</string>
+    <string name="boss_big_4">মহাশূন্যের মাদারশিপ</string>
+    <string name="boss_big_5">বজ্রের রণনায়ক</string>
+    <string name="boss_big_6">মৃত্যুদূত</string>
+    <string name="boss_big_7">নক্ষত্র টাইটান</string>
+    <string name="boss_big_8">শেষ বিচার</string>
+    <string name="boss_big_9">বিনাশের সম্রাট</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">যুদ্ধের প্রস্তুতি</string>
+    <string name="prebattle_sub">প্রতি গেমের আগে ডায়মন্ড খরচ করুন। আপগ্রেড শুধু এই গেমেই থাকবে, আবার শুরু করলে মুছে যাবে।</string>
+    <string name="basic_title">বেসিক সাপ্লাই</string>
+    <string name="basic_sub">ডায়মন্ড দিয়ে এখানেই আপগ্রেড করুন (সঙ্গে সঙ্গে কার্যকর)</string>
+    <string name="prebattle_fight">যুদ্ধে চলুন</string>
+    <string name="level_label">লেভেল</string>
+    <string name="level_max">সর্বোচ্চ</string>
+    <string name="up_fire">শুরুর ফায়ারপাওয়ার</string>
+    <string name="up_fire_desc">শুরুতে ফায়ার লেভেল +1</string>
+    <string name="up_armor">মজবুত বর্ম</string>
+    <string name="up_armor_desc">সর্বোচ্চ হেলথ +25</string>
+    <string name="up_bomb">বোমার ভাণ্ডার</string>
+    <string name="up_bomb_desc">শুরুতে বোমা +1</string>
+    <string name="up_magnet">কয়েন ম্যাগনেট</string>
+    <string name="up_magnet_desc">আরও দূর থেকে কয়েন ও আইটেম টেনে আনে</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">অস্ত্রের ড্যামেজ</string>
+    <string name="up_damage_desc" formatted="false">সব অস্ত্রের ড্যামেজ +10%, আপগ্রেডের সীমা নেই</string>
+    <string name="up_damage_bonus">(ড্যামেজ +%1$s%%)</string>
+    <string name="upgrade_title">বিমান আপগ্রেড</string>
+    <string name="upgrade_hint">শত্রু বিমান ধ্বংস করে কয়েন পান, নিজে থেকেই জমা হয়। আপগ্রেড “নতুন গেম”-এ কার্যকর হয়।</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">সেরা স্কোর</string>
+    <string name="scores_clear">রেকর্ড মুছুন</string>
+    <string name="scores_clear_message">সব সেরা স্কোর মুছে ফেলবেন? এটি আর ফেরানো যাবে না।</string>
+    <string name="scores_clear_ok">মুছুন</string>
+    <string name="scores_empty">এখনও কোনো রেকর্ড নেই\nএকটি গেম খেলে আপনার প্রথম স্কোর গড়ুন!</string>
+    <string name="scores_score">স্কোর</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">ওয়েভ %1$s</string>
+    <string name="hud_combo">কম্বো</string>
+    <string name="hud_wings">উইংম্যান ×%1$s</string>
+    <string name="hud_overdrive">⚡ ওভারড্রাইভ %1$s সে.</string>
+    <string name="hud_ult_charge">⚠ লেজার চার্জ</string>
+    <string name="hud_warning">সাবধান!</string>
+    <string name="hud_mini_boss">মিনি BOSS</string>
+    <string name="hud_phase_two">ধাপ 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">ডায়মন্ড +%1$s</string>
+    <string name="pop_shield_break">শিল্ড ভেঙেছে!</string>
+    <string name="pop_fire_up">ফায়ারপাওয়ার বেড়েছে!</string>
+    <string name="pop_overdrive">ওভারড্রাইভ!!</string>
+    <string name="pop_wing">উইংম্যান +2</string>
+    <string name="pop_skill">স্কিল +1</string>
+    <string name="pop_bomb">বোমা +1</string>
+    <string name="pop_shield">শিল্ড চালু!</string>
+    <string name="pop_repair">মেরামত +%1$s</string>
+    <string name="pop_revive">আবার জীবিত!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">গেম থামানো আছে</string>
+    <string name="pause_restart">আবার শুরু করুন</string>
+    <string name="help_title">সাহায্য</string>
+    <string name="pause_save_exit">সেভ করে বের হোন</string>
+    <string name="pause_hint">কন্ট্রোল বদলালে সঙ্গে সঙ্গে কার্যকর হয় · বের হলে গেম নিজে থেকেই সেভ হয়</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">সাপ্লাই নিতে আলোর বলয়ে ঢুকুন</string>
+    <string name="shop_title">সাপ্লাই স্টেশন</string>
+    <string name="shop_bomb">বোমার শক্তি</string>
+    <string name="shop_unlock">ওয়েভ 20-এর পর খুলবে</string>
+    <string name="shop_wing">উইংম্যান কিনুন</string>
+    <string name="shop_skill">S কিনুন</string>
+    <string name="shop_duration">S-এর সময়</string>
+    <string name="shop_continue">যুদ্ধ চালিয়ে যান</string>
+    <string name="repair">মেরামত</string>
+    <string name="run_stats">এই গেম</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">বিমান ভূপাতিত</string>
+    <string name="revive_left">রিভাইভ বাকি: %1$s / %2$s</string>
+    <string name="revive_bank">আপনার ডায়মন্ড: %1$s</string>
+    <string name="revive_button">রিভাইভ (%1$s ডায়মন্ড)</string>
+    <string name="revive_give_up">হার মানুন, ফলাফল দেখুন</string>
+    <string name="revive_hint">পূর্ণ হেলথ নিয়ে ফিরবেন এবং 3 সেকেন্ড অজেয় থাকবেন</string>
+
+    <!-- 结算 -->
+    <string name="over_title">গেম শেষ</string>
+    <string name="over_new_record">★ নতুন রেকর্ড! ★</string>
+    <string name="over_best">"সর্বোচ্চ স্কোর  %1$s"</string>
+    <string name="over_wave">আপনি ওয়েভ %1$s পর্যন্ত টিকেছেন</string>
+    <string name="over_again">আবার খেলুন</string>
+    <string name="over_menu">প্রধান মেনু</string>
+    <string name="stat_kills">ধ্বংস</string>
+    <string name="stat_max_combo">সেরা কম্বো</string>
+    <string name="stat_time">সময়</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 কন্ট্রোল</string>
+    <string name="help_controls_body" formatted="false">বিমান চালাতে স্ক্রিনের যেকোনো জায়গায় আঙুল টানুন। বিমান নিজে থেকেই গুলি ছোড়ে।\n\nকন্ট্রোলের দুটি ধরন আছে (সেটিংস বা পজ মেনু থেকে যেকোনো সময় বদলানো যায়):\n· রিলেটিভ ড্র্যাগ — আঙুল যেদিকে নড়ে, বিমানও সেদিকে চলে; সেনসিটিভিটি বদলানো যায়।\n· আঙুল অনুসরণ — বিমান সবসময় আঙুলের ঠিক উপরে থাকে, আঙুল যেখানে যায় সেখানেই যায়।\n\nবোমার বোতাম (নিচে বাঁয়ে): স্ক্রিনের সব শত্রুর গুলি মুছে দেয়, সব শত্রুকে প্রচণ্ড আঘাত করে এবং বসের সর্বোচ্চ হেলথের 60%~75% উড়িয়ে দেয়! ব্যবহারের পর 5 সেকেন্ড অপেক্ষা করতে হয় (বোতামে কাউন্টডাউন দেখা যায়)। বস আসার সময় এবং ধাপ 2-এ রূপ বদলের সময় বোমা ব্যবহার করা যায় না (বোতাম ধূসর হয়ে যায়)। ওয়েভ বাড়ার সঙ্গে বোমার শক্তি সামান্য কমে, তবে সাপ্লাই স্টেশনে “বোমার শক্তি” কিনে তা যত খুশি বাড়ানো যায়। বোমা জমানোর কোনো সীমা নেই।</string>
+    <string name="help_items_title">🎁 আইটেম</string>
+    <string name="help_items_body" formatted="false">"শত্রু ধ্বংস হলে কখনও কখনও আইটেম পড়ে। টানার সীমার মধ্যে এলে আইটেম নিশ্চিতভাবে আপনার কাছে উড়ে আসে:\n· P (নীল) — ফায়ার লেভেল বাড়ায়, সর্বোচ্চ লেভেল 5। লেভেল 3-এ হোমিং মিসাইল খোলে, লেভেল 5-এ মিসাইল জোড়ায় জোড়ায় ছোটে।\n  সর্বোচ্চ লেভেলে আবার P নিলে 6 সেকেন্ডের জন্য “ওভারড্রাইভ” চালু হয়, গুলির গতি বহুগুণ বেড়ে যায়!\n· B (কমলা) — বোমা +1।\n· W (সায়ান) — উইংম্যান +2।\n· H (সবুজ) — জরুরি মেরামত, সর্বোচ্চ হেলথের 40% ফিরিয়ে দেয় (প্রতি 4~7 ওয়েভে নিশ্চিত)।\n· D (নীল) — শিল্ড: ছোঁয়ামাত্র 6 সেকেন্ডের জন্য পুরো দলকে (বিমান + উইংম্যান) ঢেকে রাখে। শত্রুর গুলি শিল্ডে লাগলে শোষিত হয়ে মিলিয়ে যায় (প্রতি 2~3 ওয়েভে নিশ্চিত)।\n· S (বেগুনি) — স্কিল (বিস্তারিত নিচে)।\n· ডায়মন্ড (সায়ান রত্ন) — প্রিমিয়াম মুদ্রা (প্রতি 3~6 ওয়েভে 10~20টি নিশ্চিত; যুদ্ধের প্রস্তুতি ও রিভাইভে লাগে)।\n\nP/W/B/S/D-এর মতো আইটেম স্ক্রিনের কিনারায় ধাক্কা খেয়ে ফিরে আসে, কখনও হারায় না। কয়েন স্ক্রিনের বাইরে পড়লে হারিয়ে যায়।\nপ্রতিবার আঘাত পেলে হেলথ কমে, ফায়ার লেভেল 1 ধাপ নামে এবং আশপাশের গুলি মুছে যায় (2 সেকেন্ড অজেয়)।"</string>
+    <string name="help_wingmen_title">✈️ উইংম্যান</string>
+    <string name="help_wingmen_body">শত্রু ধ্বংস হলে কখনও কখনও W আইটেম পড়ে। প্রতিটিতে +2 উইংম্যান পাওয়া যায় (মজুত দেখা যায় স্ক্রিনের নিচে)।\nউইংম্যান নিজে থেকেই বিমানের স্লট পূরণ করে (সাধারণ বিমানে 2টি, বোমারু দুর্গে 4টি: দুই পাশে একটি করে এবং উপরে বাঁয়ে ও ডানে একটি করে)।\n\nপ্রতিটি উইংম্যানের হেলথ তার ধরন অনুযায়ী নির্দিষ্ট; ভালো ধরনগুলো বেশি মজবুত। প্রত্যেকের হেলথ আলাদাভাবে হিসাব হয় (হেলথ বার নেই)। হেলথ শেষ হলে সেটি বিস্ফোরিত হয়ে মজুত থেকে বাদ যায়, আর একটু পরে মজুত থেকে নতুন একটি এসে জায়গা নেয়। আপনার বিমান ভূপাতিত হলে মাঠে থাকা সব উইংম্যানও একসঙ্গে ধ্বংস হয়ে মজুত থেকে বাদ যায়!\n\nউইংম্যানের ধরন “হ্যাঙ্গার”-এ কিনুন ও বদলান: গান (সোজা গুলি) / স্প্রেড (তিন দিকে) / মিসাইল (নিজেই লক করে) / বিম (প্রায় প্রতি 4 সেকেন্ডে 1 সেকেন্ড ছোড়ে, শত্রুর গুলি আটকায়) / আর্ক (চেইন লাইটনিং, সর্বোচ্চ 3টি শত্রু) / পিয়ার্সার (ভারী গোলা সব শত্রুকে ভেদ করে)।\nআপনি যে বিমানই চালান, উইংম্যানের গুলির রং সবসময় তার নিজের থাকে।</string>
+    <string name="help_hangar_title">🛩 হ্যাঙ্গার</string>
+    <string name="help_hangar_body">কেনার জন্য আছে 7টি বিমান (প্রথম 4টি কয়েনে, শেষ 3টি ডায়মন্ডে)। যত দামি, তত শক্তিশালী (সর্বোচ্চ হেলথও আলাদা), আর প্রতিটির গুলির ধরন নিজস্ব:\n· বাজপাখি (শুরুর বিমান) — ভারসাম্যপূর্ণ সোজা গুলি + উঁচু লেভেলে কোনাকুনি গুলি।\n· অগ্নিশিখা — পাশাপাশি বসানো অনেকগুলো মেশিনগান, গুলির গতি অত্যন্ত বেশি।\n· বজ্র — ভারী রেলগান: গুলি কম, আঘাত প্রচণ্ড (প্রতি গুলিতে ড্যামেজ x2, ভেদ করে না)।\n· ফ্যান্টম — চওড়া পাখার মতো ছড়ানো গুলি, ছোট শত্রুর ঝাঁক সাফ করতে সেরা।\n· গ্যালাক্সি ফ্ল্যাগশিপ — গুলির চওড়া দেয়াল + দুই পাশ থেকে কোনাকুনি গুলি।\n· বোমারু দুর্গ — ভারী গুলির সারি (ড্যামেজ x2) + একাধিক হোমিং মিসাইল (সর্বোচ্চ ফায়ার লেভেলে 4টি), 4টি উইংম্যান স্লট।\n· বিনাশক — ওয়েভ ক্যানন, সব শত্রুকে ভেদ করে যায় (ড্যামেজ x2)।\nবিমান ও উইংম্যান বদলালে তা নতুন গেমে বা সাপ্লাই স্টেশনে কার্যকর হয়। বিমান বদলালে হেলথের অনুপাত একই থাকে। সেভ করা গেম চালিয়ে গেলে বের হওয়ার সময়ের হেলথই ফিরে পাবেন।</string>
+    <string name="help_life_title">❤️ হেলথ ও রিভাইভ</string>
+    <string name="help_life_body" formatted="false">আপনার বিমানের হেলথ আছে (মূল পরিমাণ বিমানের উপর নির্ভর করে, “মজবুত বর্ম” দিয়ে সর্বোচ্চ সীমা বাড়ে):\n· সাধারণ শত্রুর গুলি: সর্বোচ্চ হেলথের 10%~25%।\n· বসের গুলি: সর্বোচ্চ হেলথের 20%~50%।\n· বসের ভেদকারী লেজার (চরম আঘাত): একবার ছুঁলেই সব হেলথ শেষ!\n· শত্রুর সঙ্গে ধাক্কা: প্রায় 20%~30% (বসের সঙ্গে 50%; বিস্ফোরিত ধ্বংসাবশেষে ক্ষতি হয় না)।\nএই হিসাব 100 হেলথের শুরুর বিমানের জন্য। সর্বোচ্চ হেলথ যত বেশি, আসলে তত কম অনুপাতে হেলথ কমে: বর্ম সর্বোচ্চ হলে প্রায় 20% বেশি, আর সবচেয়ে শক্তিশালী বিমানে প্রায় 40% বেশি আঘাত সহ্য করা যায়।\n\nবিমান ভূপাতিত হলে প্রায় 1.5 সেকেন্ড বিস্ফোরণ চলে ও ধোঁয়া মিলিয়ে যায়, তারপর রিভাইভ স্ক্রিন আসে। ডায়মন্ড দিয়ে রিভাইভ করা যায়, প্রতি গেমে সর্বোচ্চ 4 বার, আর খরচ বাড়তে থাকে: 20 → 40 → 80 → 160 ডায়মন্ড। রিভাইভ করলে পূর্ণ হেলথ নিয়ে ফিরবেন এবং 3 সেকেন্ড অজেয় থাকবেন। চাইলে হার মেনে সরাসরি ফলাফলে যেতে পারেন। কতবার রিভাইভ করেছেন তা গেমের সঙ্গে সেভ থাকে; রিভাইভ স্ক্রিন থেকে বের হলে গেম চালিয়ে যাওয়ার সময় আবার সেই স্ক্রিনেই ফিরবেন।</string>
+    <string name="help_money_title">💰 কয়েন, ডায়মন্ড ও আপগ্রেড</string>
+    <string name="help_money_body" formatted="false">শত্রু ধ্বংস হলে তিন ধরনের কয়েন পড়ে: ব্রোঞ্জ = 1 (সবসময়) / রুপা = 10 (50%) / সোনা = 100 (30%)। বস সবসময় প্রচুর কয়েন ফেলে। ম্যাগনেটের সীমার মধ্যে আসা কয়েন নিশ্চিতভাবে জমা হয়।\n\n[ডায়মন্ড] প্রিমিয়াম মুদ্রা (প্রতি 3~6 ওয়েভে 10~20টি নিশ্চিত), যে কাজে লাগে:\n· “নতুন গেম” চাপার পর “যুদ্ধের প্রস্তুতি” — ডায়মন্ড দিয়ে পুরো গেমের জন্য আপগ্রেড কিনুন: শুরুর ফায়ারপাওয়ার / মজবুত বর্ম / বোমার ভাণ্ডার / কয়েন ম্যাগনেট (30 ডায়মন্ড থেকে শুরু, দাম বাড়তে থাকে, প্রতি গেমে নতুন করে শুরু; “আবার শুরু করুন” চাপলেও এখানে ফিরবেন)।\n· বিমান রিভাইভ করা।\n\n[কয়েন] গেমের মধ্যে শুধু সাপ্লাই স্টেশনে খরচ হয় (বিস্তারিত নিচে)। কঠিনতার মাত্রা অনুযায়ী কয়েনের আয় বদলায়: সহজ -20%, কঠিন +30%।</string>
+    <string name="help_combo_title">🔥 কম্বো</string>
+    <string name="help_combo_body">একটানা শত্রু ধ্বংস করে কম্বো গড়ুন আর স্কোরের গুণক বাড়ান:\n· 8 কম্বো → x1.5\n· 20 কম্বো → x2\n· 40 কম্বো → x3\n3 সেকেন্ড কোনো শত্রু ধ্বংস না হলে বা আঘাত পেলে কম্বো শূন্য হয়ে যায়।</string>
+    <string name="help_enemies_title">👾 শত্রু পরিচিতি</string>
+    <string name="help_enemies_body">· ছোট লাল বিমান — দ্রুত ঝাঁপিয়ে নামে; পরের দিকের ওয়েভে তাক করে গুলি ছোড়ে।\n· সায়ান স্কোয়াড্রন — দল বেঁধে দুই পাশ থেকে বাঁকা পথে হঠাৎ হামলা করে।\n· হলুদ কামিকাজে — আগে লক করে (লাল সতর্করেখা), তারপর পূর্ণ গতিতে ধেয়ে আসে। তাড়াতাড়ি সরে যান!\n· মাঝারি কমলা বিমান — আপনার দিকে তাক করে গুলি ছোড়ে।\n· বড় বেগুনি বিমান — তিন দিকে পাখার মতো গুলি, হেলথ অনেক বেশি।\n· জলপাই রঙের মাইন বিমান (ওয়েভ 8 থেকে) — স্ক্রিন পার হতে হতে ভাসমান মাইন ফেলে, সময় ফুরালে মাইন ফেটে টুকরো ছড়ায়।\n· নীলচে সবুজ শিল্ড বিমান (ওয়েভ 12 থেকে) — আগে এর এনার্জি শিল্ড ভাঙুন, তবেই একে আঘাত করা যাবে।\n· মিনি BOSS (ওয়েভ 5/15/25…) — একটিমাত্র হেলথ বার। প্রতিটি বসের চেহারা, নাম ও গুলির ধরন আলাদা, আর তাদের আসার ক্রম প্রতি গেমে এলোমেলো হয়।\n· বড় BOSS (ওয়েভ 10/20/30…) — লাল হেলথ বারের উপরে নীল বার: আগে নীল বার শেষ করুন (ধাপ 1), তখন লাল বার বেরিয়ে আসে → বস মাঝখানে ফিরে ধাপ 2-এ রূপ বদলায় (কাঁটা গজায়, গতি বাড়ে, চরম আঘাত আরও ঘন ঘন করে, সঙ্গে যোগ হয় গুলির জোড়া সর্পিল)।\n\nসব BOSS-এর ক্ষেত্রে: আসার সময় দুবার সতর্কসংকেত বাজে। তখন বস ও আপনি দুজনই অজেয় (বাকি থাকা গুলি আপনার ভেতর দিয়ে চলে যায়), একটু পরে আসল লড়াই শুরু হয়। বস মাঝখানে ঘুরে ঘুরে আক্রমণ করে, আর মাঝে মাঝে চার্জ নিয়ে (লাল সতর্করেখা) ভেদকারী লেজার ছোড়ে — ছুঁলেই মৃত্যু, তাই পাশে সরে বাঁচুন! বস হারলে বিস্ফোরণ হয়, আর একটু পরেই সাপ্লাই স্টেশন আসে।</string>
+    <string name="help_skill_title">⚡ S স্কিল</string>
+    <string name="help_skill_body">প্রতিটি বিমানের নিজস্ব S স্কিল আছে (নিচে ডানের বোতাম)। চালু করলে সাধারণ গুলির বদলে শক্তিশালী আক্রমণ চলে (ড্যামেজ সাধারণ গুলির প্রায় 5 গুণ, ফ্যান্টম ক্লোনের 2 গুণ; সাপ্লাই স্টেশনের “অস্ত্রের ড্যামেজ” আপগ্রেডে এটিও বাড়ে), আর পুরো সময় বিমান ও উইংম্যান অজেয় থাকে।\nশুরুতে স্থায়িত্ব 6 সেকেন্ড, সাপ্লাই স্টেশনে বাড়ানো যায়: 6→8→10→12→14→16→20 সেকেন্ড (প্রতি ধাপে দাম বাড়ে)।\nপ্রতি 3~6 ওয়েভে একটি স্কিল নিশ্চিতভাবে পড়ে (স্ক্রিনে একসঙ্গে সর্বোচ্চ 2টি থাকে)। সাপ্লাই স্টেশনেও কেনা যায়। সর্বোচ্চ 5টি রাখা যায়।\n\n· বাজপাখি · লক-অন শিকার — অবিরাম ছুটে চলা হোমিং পালক-ব্লেড স্ক্রিনের প্রতিটি শত্রুকে তাড়া করে।\n· অগ্নিশিখা · গলিত অগ্নিধারা — বিমানের নাক থেকে আধা স্ক্রিন জোড়া আগুনের শঙ্কু বেরিয়ে শত্রুদের একটানা পোড়ায়।\n· বজ্র · বজ্রঝড় — গুলি নয়, সব শত্রুর মধ্যে বারবার লাফিয়ে চলা চেইন লাইটনিং।\n· ফ্যান্টম · ফ্যান্টম ক্লোন — দুই পাশে দুটি হুবহু প্রতিরূপ আসে (উইংম্যান আরও বাইরে সরে যায়), তিনটি বিমান একসঙ্গে গুলি ছোড়ে।\n· গ্যালাক্সি ফ্ল্যাগশিপ · তারার বর্ষণ — পুরো স্ক্রিন জুড়ে গুলির নিরেট দেয়াল।\n· বিনাশক · বিনাশ রশ্মি — বিমানের নাক থেকে ছোড়া বিশাল লেজার, যা সবকিছু ভেদ করে।\n· বোমারু দুর্গ · কার্পেট বোম্বিং — প্রতি সেকেন্ডে 8×3 সারিতে 24টি হোমিং মিসাইল, যা পড়ার জায়গায় বড় এলাকা জুড়ে ফাটে।\n\nএছাড়া: সর্বোচ্চ ফায়ার লেভেলে P নিলে 6 সেকেন্ডের “ওভারড্রাইভ” চালু হয়: মূল কামান ও উইংম্যানের ড্যামেজ দ্বিগুণ (2 গুণ) এবং গুলির গতি বেশি (তখন বিম উইংম্যান একটানা লেজার ছোড়ে, আর্ক উইংম্যান আরও ঘন ঘন আঘাত করে)।</string>
+    <string name="help_shop_title">🚢 সাপ্লাই স্টেশন (বিমানবাহী রণতরী)</string>
+    <string name="help_shop_body" formatted="false">ওয়েভ 80 পর্যন্ত প্রতি 10 ওয়েভে, তারপর প্রতি 5 ওয়েভে মিত্রপক্ষের বিমানবাহী রণতরী আসে। সাপ্লাই নিতে বিমান নিয়ে এর আলোর বলয়ে ঢুকুন। 8 সেকেন্ডের মধ্যে না ঢুকলে বা “যুদ্ধ চালিয়ে যান” চাপলে রণতরী চলে যায়।\n\nএখানে [গেমে পাওয়া কয়েন] দিয়ে কেনা যায় (সবই সঙ্গে সঙ্গে কার্যকর):\n· বোমার শক্তি (ওয়েভ 20-এর পর খোলে, সীমা নেই)\n· উইংম্যান কিনুন +2 (সংখ্যা বাড়লে দাম বাড়ে, হারালে কমে)\n· S কিনুন (5টি হলে MAX দেখায়; ব্যবহার করলে দাম কমে)\n· S-এর সময় বাড়ান (6→20 সেকেন্ড)\n· অস্ত্রের ড্যামেজ (সীমা নেই, প্রতি লেভেলে +10%)\n· বিমান মেরামত (হারানো হেলথ অনুযায়ী দাম: হেলথ যত কম, খরচ তত বেশি; পূর্ণ হেলথে পাওয়া যায় না)\n· হ্যাঙ্গার / ডায়মন্ড বিনিময় / বেসিক সাপ্লাই (ডায়মন্ডে তাৎক্ষণিক আপগ্রেড)</string>
+    <string name="help_difficulty_title">📈 ক্রমশ বাড়তে থাকা চ্যালেঞ্জ</string>
+    <string name="help_difficulty_body">প্রতি ওয়েভে শত্রু ও বসের হেলথ একটু একটু করে বাড়ে, গুলিও আরও দ্রুত হয় (একটি সীমা পর্যন্ত)। আপগ্রেড, উইংম্যান ও বোমা বুদ্ধি করে কাজে লাগিয়ে আরও দূরে এগিয়ে যান।</string>
+    <string name="help_save_title">💾 অগ্রগতি ও সেভ</string>
+    <string name="help_save_body">প্রতি ওয়েভের শুরুতে গেম নিজে থেকেই সেভ হয়; পজ মেনুতে “সেভ করে বের হোন” চাপলে বা অন্য অ্যাপে গেলেও সেভ হয়।\nসেভ করা গেম থাকলে প্রধান মেনুতে “চালিয়ে যান” বোতাম আসে, যা সেভ করা ওয়েভ থেকে গেম শুরু করে।\nগেম শেষ হলে সেভ মুছে যায় এবং আপনার স্কোর নিজে থেকেই সেরা স্কোরের তালিকায় (সেরা 10) ওঠে।</string>
+</resources>
