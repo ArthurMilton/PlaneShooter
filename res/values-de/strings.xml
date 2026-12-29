@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">Start in %1$s s</string>
+    <string name="splash_skip">Zum Überspringen tippen</string>
+
+    <!-- 通用 -->
+    <string name="back">Zurück</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="need_coins">Es fehlen %1$s Münzen</string>
+    <string name="need_diamonds">Es fehlen %1$s Diamanten</string>
+    <string name="exchange_title">Diamanten tauschen</string>
+    <string name="exchange_message">%1$s Diamanten → %2$s Münzen</string>
+    <string name="exchange_ok">Tauschen</string>
+    <string name="menu_best">Highscore: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">Fortsetzen</string>
+    <string name="menu_new">Neues Spiel</string>
+    <string name="menu_hangar">Hangar</string>
+    <string name="menu_scores">Bestenliste</string>
+    <string name="menu_settings">Einstellungen</string>
+    <string name="menu_help">Hilfe</string>
+    <string name="newgame_title">Neues Spiel starten</string>
+    <string name="newgame_message">Du hast noch ein laufendes Spiel. Ein neues Spiel löscht diesen Spielstand. Fortfahren?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="settings_language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+    <string name="settings_feedback">Ton &amp; Vibration</string>
+    <string name="settings_sound">Soundeffekte</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_vibrate">Vibration</string>
+    <string name="settings_difficulty">Schwierigkeit (gilt für neue Spiele)</string>
+    <string name="difficulty_easy">Leicht</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Schwer</string>
+    <string name="settings_control">Steuerung (auch im Pausenmenü umschaltbar)</string>
+    <string name="control_relative">Relatives Ziehen</string>
+    <string name="control_follow">Finger folgen</string>
+    <string name="settings_sensitivity">Empfindlichkeit (nur bei relativem Ziehen)</string>
+    <string name="settings_hint">Tipp: Zieh den Finger irgendwo über den Bildschirm, um zu fliegen. Je höher die Empfindlichkeit, desto schneller bewegt sich dein Schiff.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">Hangar</string>
+    <string name="tab_ships">Schiffe</string>
+    <string name="tab_wings">Begleiter</string>
+    <string name="stat_attack">ANG</string>
+    <string name="stat_hp">LP</string>
+    <string name="stat_slots">Begleiter</string>
+    <string name="in_use">Aktiv</string>
+    <string name="owned">Vorhanden</string>
+    <string name="owned_count">Vorhanden: %1$s</string>
+    <string name="buy_equip">Kaufen und ausrüsten</string>
+    <string name="change">Wechseln</string>
+    <string name="hangar_hint">Ein Wechsel von Schiff oder Begleitertyp gilt ab einem neuen Spiel oder an der Versorgungsstation. Die LP der Begleiter hängen vom Typ ab: Je teurer, desto robuster.</string>
+    <string name="hangar_equip">Ausrüsten</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">ANG %1$s · LP %2$s · Begleiter %3$s</string>
+    <string name="ship_falcon">Falke</string>
+    <string name="ship_flame">Rote Flamme</string>
+    <string name="ship_thunder">Donner</string>
+    <string name="ship_phantom">Phantom</string>
+    <string name="ship_flagship">Galaxie-Flaggschiff</string>
+    <string name="ship_annihilator">Vernichter</string>
+    <string name="ship_fortress">Festungsbomber</string>
+    <string name="ship_falcon_desc">Ausgewogene gerade und schräge Schüsse</string>
+    <string name="ship_flame_desc">Eng gebündelte Mehrfach-MGs mit sehr hoher Feuerrate</string>
+    <string name="ship_thunder_desc">Schwere Railgun: wenige Schüsse, die richtig wehtun (Schaden x2 pro Schuss, kein Durchschlag)</string>
+    <string name="ship_phantom_desc">Breiter Fächerschuss, perfekt gegen Gegnerhorden</string>
+    <string name="ship_flagship_desc">Breite Geschosswand + schräge Schüsse an den Flanken</string>
+    <string name="ship_annihilator_desc">Wellenkanone, die alle Gegner durchschlägt (Schaden x2)</string>
+    <string name="ship_fortress_desc">Schwere Geschossreihen (Schaden x2) + mehrere Lenkraketen (4 bei maximaler Feuerstufe), 4 Begleiterplätze</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">Lock-on-Jagd</string>
+    <string name="skill_flame">Glutstrahl</string>
+    <string name="skill_thunder">Sturmüberladung</string>
+    <string name="skill_phantom">Phantomklone</string>
+    <string name="skill_flagship">Sternenhagel</string>
+    <string name="skill_annihilator">Vernichtungsstrahl</string>
+    <string name="skill_fortress">Flächenbombardement</string>
+    <string name="skill_falcon_desc">Ein Dauerfeuer zielsuchender Federklingen, die jeden Gegner auf dem Bildschirm verfolgen</string>
+    <string name="skill_flame_desc">Ein Flammenkegel über den halben Bildschirm, der Gegner fortlaufend verbrennt</string>
+    <string name="skill_thunder_desc">Keine Schüsse, sondern Kettenblitze, die immer wieder zwischen allen Gegnern überspringen</string>
+    <string name="skill_phantom_desc">Zwei Spiegelbilder erscheinen an deinen Seiten (Begleiter rücken weiter nach außen), und alle drei feuern gleichzeitig</string>
+    <string name="skill_flagship_desc">Eine Geschosswand über die volle Bildschirmbreite</string>
+    <string name="skill_annihilator_desc">Ein riesiger Laser aus dem Bug, der alles durchschlägt</string>
+    <string name="skill_fortress_desc">24 Lenkraketen pro Sekunde in 8×3-Formation mit Flächenexplosion beim Einschlag</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">MG-Begleiter</string>
+    <string name="wing_spread">Streu-Begleiter</string>
+    <string name="wing_missile">Raketen-Begleiter</string>
+    <string name="wing_beam">Laser-Begleiter</string>
+    <string name="wing_arc">Blitz-Begleiter</string>
+    <string name="wing_piercer">Panzerbrech-Begleiter</string>
+    <string name="wing_gun_desc">Schießt geradeaus, konstanter Schaden</string>
+    <string name="wing_spread_desc">Dreifacher Streuschuss, größere Abdeckung</string>
+    <string name="wing_missile_desc">Lenkraketen, die ihr Ziel automatisch erfassen</string>
+    <string name="wing_beam_desc">Feuert etwa alle 4 s einen Laser für 1 s ab, der Gegnerschüsse abblockt</string>
+    <string name="wing_arc_desc">Kettenblitz, der auf bis zu 3 Gegner überspringt</string>
+    <string name="wing_piercer_desc">Schweres Geschütz, das alle Gegner durchschlägt (Schaden x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">Rote Hornisse</string>
+    <string name="boss_small_1">Giftskorpion</string>
+    <string name="boss_small_2">Unterwelt</string>
+    <string name="boss_small_3">Eisenkiefer</string>
+    <string name="boss_small_4">Rasender Hai</string>
+    <string name="boss_small_5">Sternenfresser</string>
+    <string name="boss_small_6">Dunkler Schatten</string>
+    <string name="boss_small_7">Blutfalke</string>
+    <string name="boss_small_8">Heuschreckengeneral</string>
+    <string name="boss_small_9">Himmelsspalter</string>
+    <string name="boss_big_0">Weltuntergangskoloss</string>
+    <string name="boss_big_1">Herr des Abgrunds</string>
+    <string name="boss_big_2">Himmelstyrann</string>
+    <string name="boss_big_3">Höllenfürst</string>
+    <string name="boss_big_4">Mutterschiff der Leere</string>
+    <string name="boss_big_5">Kriegsgott des Donners</string>
+    <string name="boss_big_6">Todesbote</string>
+    <string name="boss_big_7">Sternentitan</string>
+    <string name="boss_big_8">Jüngstes Gericht</string>
+    <string name="boss_big_9">König der Vernichtung</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">Gefechtsvorbereitung</string>
+    <string name="prebattle_sub">Rüste dich vor jedem Spiel mit Diamanten auf. Gilt nur für dieses Spiel und verfällt beim Neustart.</string>
+    <string name="basic_title">Grundausrüstung</string>
+    <string name="basic_sub">Sofort-Upgrades für Diamanten (wirken direkt)</string>
+    <string name="prebattle_fight">Abflug!</string>
+    <string name="level_label">Stufe</string>
+    <string name="level_max">Max. Stufe</string>
+    <string name="up_fire">Start-Feuerkraft</string>
+    <string name="up_fire_desc">Feuerstufe zu Beginn +1</string>
+    <string name="up_armor">Verstärkte Panzerung</string>
+    <string name="up_armor_desc">Max. LP +25</string>
+    <string name="up_bomb">Bombenschacht</string>
+    <string name="up_bomb_desc">Bomben zu Beginn +1</string>
+    <string name="up_magnet">Münzmagnet</string>
+    <string name="up_magnet_desc">Zieht Münzen und Items aus größerer Entfernung an</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">Waffenschaden</string>
+    <string name="up_damage_desc" formatted="false">Schaden aller Waffen +10 %, unbegrenzt ausbaubar</string>
+    <string name="up_damage_bonus">(Schaden +%1$s %%)</string>
+    <string name="upgrade_title">Schiff verbessern</string>
+    <string name="upgrade_hint">Münzen bekommst du für abgeschossene Gegner. Upgrades gelten für neue Spiele.</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">Bestenliste</string>
+    <string name="scores_clear">Einträge löschen</string>
+    <string name="scores_clear_message">Alle Einträge der Bestenliste löschen? Das lässt sich nicht rückgängig machen.</string>
+    <string name="scores_clear_ok">Löschen</string>
+    <string name="scores_empty">Noch keine Einträge\nStarte ein Spiel und stell deinen ersten Rekord auf!</string>
+    <string name="scores_score">Punkte</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">Welle %1$s</string>
+    <string name="hud_combo">Combo</string>
+    <string name="hud_wings">Begleiter ×%1$s</string>
+    <string name="hud_overdrive">⚡ Overdrive %1$s s</string>
+    <string name="hud_ult_charge">⚠ Laser lädt</string>
+    <string name="hud_warning">WARNUNG!</string>
+    <string name="hud_mini_boss">MINI-BOSS</string>
+    <string name="hud_phase_two">Phase 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">Diamanten +%1$s</string>
+    <string name="pop_shield_break">Schild zerstört!</string>
+    <string name="pop_fire_up">Mehr Feuerkraft!</string>
+    <string name="pop_overdrive">OVERDRIVE!!</string>
+    <string name="pop_wing">Begleiter +2</string>
+    <string name="pop_skill">Skill +1</string>
+    <string name="pop_bomb">Bombe +1</string>
+    <string name="pop_shield">Schild aktiv!</string>
+    <string name="pop_repair">Reparatur +%1$s</string>
+    <string name="pop_revive">Wiederbelebt!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_restart">Neu starten</string>
+    <string name="help_title">Hilfe</string>
+    <string name="pause_save_exit">Speichern &amp; beenden</string>
+    <string name="pause_hint">Neue Steuerung gilt sofort · Beim Beenden wird automatisch gespeichert</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">Flieg in den Ring, um Nachschub zu holen</string>
+    <string name="shop_title">Versorgungsstation</string>
+    <string name="shop_bomb">Bombenstärke</string>
+    <string name="shop_unlock">Ab Welle 20</string>
+    <string name="shop_wing">Begleiter kaufen</string>
+    <string name="shop_skill">S kaufen</string>
+    <string name="shop_duration">S-Dauer</string>
+    <string name="shop_continue">Weiterkämpfen</string>
+    <string name="repair">Reparieren</string>
+    <string name="run_stats">Diese Runde</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">SCHIFF ABGESCHOSSEN</string>
+    <string name="revive_left">Wiederbelebungen übrig: %1$s / %2$s</string>
+    <string name="revive_bank">Deine Diamanten: %1$s</string>
+    <string name="revive_button">Wiederbeleben (%1$s Diamanten)</string>
+    <string name="revive_give_up">Aufgeben, Ergebnis ansehen</string>
+    <string name="revive_hint">Du kehrst mit vollen LP zurück und bist 3 Sekunden unverwundbar</string>
+
+    <!-- 结算 -->
+    <string name="over_title">GAME OVER</string>
+    <string name="over_new_record">★ Neuer Rekord! ★</string>
+    <string name="over_best">"Rekord  %1$s"</string>
+    <string name="over_wave">Du hast Welle %1$s erreicht</string>
+    <string name="over_again">Nochmal spielen</string>
+    <string name="over_menu">Hauptmenü</string>
+    <string name="stat_kills">Abschüsse</string>
+    <string name="stat_max_combo">Beste Combo</string>
+    <string name="stat_time">Zeit</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 Steuerung</string>
+    <string name="help_controls_body" formatted="false">Zieh den Finger irgendwo über den Bildschirm, um zu fliegen. Dein Schiff feuert automatisch.\n\nZwei Steuerungsarten (jederzeit in den Einstellungen oder im Pausenmenü umschaltbar):\n· Relatives Ziehen — das Schiff macht die Bewegung deines Fingers nach; Empfindlichkeit einstellbar.\n· Finger folgen — das Schiff bleibt direkt über deinem Finger und fliegt dorthin, wo du hinzeigst.\n\nBombenknopf (unten links): löscht alle Gegnerschüsse, richtet bei allen Gegnern auf dem Bildschirm schweren Schaden an und zieht einem Boss 60–75 % seiner max. LP ab! Danach ist der Knopf 5 Sekunden lang gesperrt (mit Countdown). Während ein Boss auftaucht oder sich für Phase 2 verwandelt, ist der Knopf ausgegraut. Die Bombenstärke lässt mit jeder Welle etwas nach, du kannst sie an der Versorgungsstation über „Bombenstärke“ aber unbegrenzt steigern. Bomben kannst du beliebig viele horten.</string>
+    <string name="help_items_title">🎁 Items</string>
+    <string name="help_items_body" formatted="false">"Abgeschossene Gegner lassen manchmal Items fallen. Sobald eins in Reichweite ist, fliegt es dir garantiert zu:\n· P (blau) — Feuerstufe +1, maximal Stufe 5. Ab Stufe 3 gibt es Lenkraketen, auf Stufe 5 im Doppelpack.\n  Sammelst du auf der Maximalstufe noch ein P ein, startet für 6 Sekunden der Overdrive mit extrem hoher Feuerrate!\n· B (orange) — Bombe +1.\n· W (cyan) — Begleiter +2.\n· H (grün) — Notreparatur, stellt 40 % der max. LP wieder her (garantiert alle 4–7 Wellen).\n· D (blau) — Schild: schützt sofort die ganze Formation (Schiff + Begleiter) für 6 Sekunden. Gegnerschüsse, die ihn treffen, werden absorbiert (garantiert alle 2–3 Wellen).\n· S (lila) — Skill (siehe unten).\n· Diamant (cyanfarbener Edelstein) — Premium-Währung (garantiert 10–20 Stück alle 3–6 Wellen, für Gefechtsvorbereitung und Wiederbelebung).\n\nItems wie P/W/B/S/D prallen vom Bildschirmrand ab und verschwinden nie. Münzen, die aus dem Bild fallen, sind weg.\nJeder Treffer kostet dich LP und 1 Feuerstufe, löscht aber die Schüsse in deiner Nähe (2 Sekunden unverwundbar)."</string>
+    <string name="help_wingmen_title">✈️ Begleiter</string>
+    <string name="help_wingmen_body">Abgeschossene Gegner lassen manchmal ein W fallen. Jedes bringt dir +2 Begleiter (dein Vorrat steht unten in der Mitte).\nBegleiter besetzen automatisch die Begleiterplätze deines Schiffs (2 bei normalen Schiffen, 4 beim Festungsbomber: je einer links und rechts sowie oben links und oben rechts).\n\nJeder Begleiter hat eigene, vom Typ abhängige LP; bessere Typen halten mehr aus. Eine LP-Leiste gibt es nicht. Bei null explodiert er und wird vom Vorrat abgezogen; kurz darauf rückt Ersatz aus dem Vorrat nach. Wird dein Schiff abgeschossen, gehen alle Begleiter im Einsatz mit ihm verloren!\n\nBegleitertypen kaufst und wechselst du im Hangar: MG-Begleiter (schießt geradeaus) / Streu-Begleiter (dreifach) / Raketen-Begleiter (automatische Zielerfassung) / Laser-Begleiter (feuert etwa alle 4 Sekunden 1 Sekunde lang und blockt Gegnerschüsse ab) / Blitz-Begleiter (Kettenblitz, bis zu 3 Gegner) / Panzerbrech-Begleiter (schwere Geschosse, die alle Gegner durchschlagen).\nDie Schüsse der Begleiter behalten immer ihre eigene Farbe, egal welches Schiff du fliegst.</string>
+    <string name="help_hangar_title">🛩 Hangar</string>
+    <string name="help_hangar_body">Du kannst 7 Schiffe kaufen (die ersten 4 für Münzen, die letzten 3 für Diamanten). Je teurer, desto stärker (auch die max. LP unterscheiden sich), und jedes hat sein eigenes Schussmuster:\n· Falke (Startschiff) — ausgewogene gerade und schräge Schüsse.\n· Rote Flamme — eng gebündelte Mehrfach-MGs mit sehr hoher Feuerrate.\n· Donner — schwere Railgun: wenige Schüsse, die richtig wehtun (Schaden x2 pro Schuss, kein Durchschlag).\n· Phantom — breiter Fächerschuss, perfekt gegen Gegnerhorden.\n· Galaxie-Flaggschiff — breite Geschosswand + schräge Schüsse an den Flanken.\n· Festungsbomber — schwere Geschossreihen (Schaden x2) + mehrere Lenkraketen (4 bei maximaler Feuerstufe), 4 Begleiterplätze.\n· Vernichter — Wellenkanone, die alle Gegner durchschlägt (Schaden x2).\nEin Wechsel von Schiff oder Begleitertyp gilt ab einem neuen Spiel oder an der Versorgungsstation. Beim Schiffswechsel bleibt dein prozentualer LP-Stand erhalten. Setzt du ein Spiel fort, hast du die LP vom letzten Beenden.</string>
+    <string name="help_life_title">❤️ LP &amp; Wiederbelebung</string>
+    <string name="help_life_body" formatted="false">Dein Schiff hat LP (der Grundwert hängt vom Schiff ab, „Verstärkte Panzerung“ erhöht das Maximum):\n· Schüsse normaler Gegner: 10–25 % der max. LP.\n· Boss-Schüsse: 20–50 % der max. LP.\n· Durchschlagender Boss-Laser (Ultimate): Eine Berührung kostet dich alle LP!\n· Zusammenstoß mit Gegnern: etwa 20–30 % (50 % bei einem Boss; explodierende Wracks sind harmlos).\nDie Werte gelten für das Startschiff mit 100 LP. Je höher deine max. LP, desto kleiner der Anteil, den du verlierst: Mit voller Panzerung hältst du rund 20 % mehr aus, mit dem stärksten Schiff rund 40 %.\n\nWirst du abgeschossen, explodiert dein Schiff etwa 1,5 Sekunden lang. Hat sich der Rauch verzogen, erscheint der Wiederbelebungsbildschirm. Du kannst dich bis zu 4-mal pro Spiel für Diamanten wiederbeleben, die Kosten steigen dabei: 20 → 40 → 80 → 160 Diamanten. Du kehrst mit vollen LP zurück und bist 3 Sekunden unverwundbar. Oder du gibst auf und kommst direkt zum Ergebnis. Die Zahl der genutzten Wiederbelebungen wird mitgespeichert. Beendest du das Spiel auf dem Wiederbelebungsbildschirm, landest du beim Fortsetzen wieder dort.</string>
+    <string name="help_money_title">💰 Münzen, Diamanten &amp; Upgrades</string>
+    <string name="help_money_body" formatted="false">Abgeschossene Gegner lassen drei Arten von Münzen fallen: Bronze = 1 (immer) / Silber = 10 (50 %) / Gold = 100 (30 %). Bosse lassen immer viele Münzen fallen. Münzen in Magnetreichweite bekommst du garantiert.\n\n[Diamanten] Premium-Währung (garantiert 10–20 Stück alle 3–6 Wellen) für:\n· die „Gefechtsvorbereitung“ nach dem Tippen auf „Neues Spiel“ — hier kaufst du Upgrades: Start-Feuerkraft / Verstärkte Panzerung / Bombenschacht / Münzmagnet (ab 30 Diamanten, steigend; bei jedem Spiel zurückgesetzt; auch „Neu starten“ führt hierher).\n· die Wiederbelebung deines Schiffs.\n\n[Münzen] Gibst du während des Spiels nur an der Versorgungsstation aus (siehe unten). Die Schwierigkeit beeinflusst deine Münzausbeute: Leicht -20 %, Schwer +30 %.</string>
+    <string name="help_combo_title">🔥 Combo</string>
+    <string name="help_combo_body">Schieß Gegner in Serie ab, um deine Combo und damit deinen Punktemultiplikator zu steigern:\n· 8er-Combo → x1.5\n· 20er-Combo → x2\n· 40er-Combo → x3\nNach 3 Sekunden ohne Abschuss oder wenn du getroffen wirst, ist die Combo weg.</string>
+    <string name="help_enemies_title">👾 Gegnerübersicht</string>
+    <string name="help_enemies_body">· Kleiner roter Jäger — schneller Sturzflug; zielt in späteren Wellen auf dich.\n· Cyanfarbene Staffel — greift in Gruppen von den Seiten in Kurven an.\n· Gelber Kamikaze — erfasst dich erst (rote Warnlinie) und rast dann mit Vollgas auf dich zu. Nichts wie weg!\n· Mittelgroßer orangefarbener Jäger — schießt gezielt auf dich.\n· Großes lila Kampfschiff — dreifacher Fächerschuss, viele LP.\n· Olivgrüner Minenleger (ab Welle 8) — überquert den Bildschirm und legt Schwebeminen, die nach einer Weile in Splitter zerplatzen.\n· Türkises Schildschiff (ab Welle 12) — erst wenn sein Energieschild zerstört ist, nimmt es Schaden.\n· Mini-Boss (Welle 5/15/25…) — eine LP-Leiste. Jeder Boss hat eigenes Aussehen, eigenen Namen und eigene Schussmuster; die Reihenfolge wechselt mit jedem Spiel.\n· Großer Boss (Welle 10/20/30…) — eine blaue LP-Leiste über einer roten. Ist die blaue leer (Phase 1), kommt die rote zum Vorschein → der Boss kehrt in die Mitte zurück und verwandelt sich für Phase 2 (bekommt Stacheln, wird schneller, setzt sein Ultimate öfter ein und feuert zusätzlich Doppelspiralen).\n\nFür alle Bosse gilt: Zwei Warntöne kündigen sie an. Während des Auftritts seid ihr beide unverwundbar (übrige Schüsse fliegen durch dich hindurch), dann beginnt der Kampf. Der Boss kreuzt angreifend um die Mitte und lädt regelmäßig (rote Warnlinie) einen durchschlagenden Laser auf — eine Berührung ist tödlich, also weich zur Seite aus! Nach dem Sieg explodiert der Boss, kurz darauf folgt die Versorgungsstation.</string>
+    <string name="help_skill_title">⚡ S-Skills</string>
+    <string name="help_skill_body">Jedes Schiff hat einen eigenen S-Skill (Knopf unten rechts). Solange er aktiv ist, ersetzt er deine Schüsse durch einen mächtigen Angriff (etwa 5-facher Schaden, 2-facher bei den Klonen des Phantoms; das Upgrade „Waffenschaden“ der Versorgungsstation verstärkt auch ihn). Dein Schiff und deine Begleiter sind dabei die ganze Zeit unverwundbar.\nEr dauert anfangs 6 Sekunden und lässt sich an der Versorgungsstation verlängern: 6→8→10→12→14→16→20 Sekunden (jede Stufe kostet mehr).\nAlle 3–6 Wellen fällt garantiert ein Skill (höchstens 2 warten gleichzeitig auf dem Bildschirm). Du kannst sie auch an der Versorgungsstation kaufen und bis zu 5 mitführen.\n\n· Falke · Lock-on-Jagd — ein Dauerfeuer zielsuchender Federklingen, die jeden Gegner auf dem Bildschirm verfolgen.\n· Rote Flamme · Glutstrahl — ein Flammenkegel über den halben Bildschirm, der Gegner fortlaufend verbrennt.\n· Donner · Sturmüberladung — keine Schüsse, sondern Kettenblitze, die immer wieder zwischen allen Gegnern überspringen.\n· Phantom · Phantomklone — zwei Spiegelbilder erscheinen an deinen Seiten (Begleiter rücken weiter nach außen), und alle drei feuern gleichzeitig.\n· Galaxie-Flaggschiff · Sternenhagel — eine Geschosswand über die volle Bildschirmbreite.\n· Vernichter · Vernichtungsstrahl — ein riesiger Laser aus dem Bug, der alles durchschlägt.\n· Festungsbomber · Flächenbombardement — 24 Lenkraketen pro Sekunde in 8×3-Formation mit Flächenexplosion beim Einschlag.\n\nAußerdem: Ein P auf maximaler Feuerstufe löst 6 Sekunden Overdrive aus. Hauptgeschütz und Begleiter richten doppelten Schaden an (2x) und feuern schneller (im Overdrive feuert der Laser-Begleiter durchgehend, der Blitz-Begleiter schlägt öfter zu).</string>
+    <string name="help_shop_title">🚢 Versorgungsstation (Träger)</string>
+    <string name="help_shop_body" formatted="false">Bis Welle 80 kommt alle 10 Wellen ein verbündeter Träger, danach alle 5 Wellen. Flieg in seinen Ring, um Nachschub zu holen. Bist du nach 8 Sekunden nicht drin oder tippst du auf „Weiterkämpfen“, fliegt er ab.\n\nHier gibst du die im Spiel verdienten Münzen aus (alles wirkt sofort):\n· Bombenstärke (ab Welle 20, unbegrenzt)\n· Begleiter +2 (Preis steigt mit deinem Vorrat und sinkt nach Verlusten)\n· S kaufen (zeigt bei 5 Stück MAX; der Preis sinkt, wenn du welche einsetzt)\n· Längere S-Dauer (6→20 Sekunden)\n· Waffenschaden (unbegrenzt, +10 % pro Stufe)\n· Reparieren (Preis nach fehlenden LP: je weniger LP, desto teurer; bei vollen LP nicht verfügbar)\n· Hangar / Diamantentausch / Grundausrüstung (Sofort-Upgrades für Diamanten)</string>
+    <string name="help_difficulty_title">📈 Steigende Schwierigkeit</string>
+    <string name="help_difficulty_body">Mit jeder Welle bekommen Gegner und Bosse etwas mehr LP, und ihre Schüsse werden schneller (bis zu einer Grenze). Setz Upgrades, Begleiter und Bomben klug ein, um weiter zu kommen.</string>
+    <string name="help_save_title">💾 Fortschritt &amp; Spielstand</string>
+    <string name="help_save_body">Zu Beginn jeder Welle wird automatisch gespeichert, ebenso bei „Speichern &amp; beenden“ im Pausenmenü und beim Wechsel in eine andere App.\nGibt es einen Spielstand, erscheint im Hauptmenü der Knopf „Fortsetzen“, mit dem du bei der gespeicherten Welle weiterspielst.\nIst das Spiel vorbei, wird der Spielstand gelöscht und dein Ergebnis kommt in die Bestenliste (Top 10).</string>
+</resources>

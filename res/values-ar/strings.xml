@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">تبدأ اللعبة خلال %1$s ث</string>
+    <string name="splash_skip">المس الشاشة للتخطي</string>
+
+    <!-- 通用 -->
+    <string name="back">رجوع</string>
+    <string name="ok">موافق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="need_coins">ينقصك %1$s عملة</string>
+    <string name="need_diamonds">ينقصك %1$s ألماسة</string>
+    <string name="exchange_title">استبدال الألماس</string>
+    <string name="exchange_message">ألماس %1$s ← عملات %2$s</string>
+    <string name="exchange_ok">استبدال</string>
+    <string name="menu_best">أعلى نتيجة: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">متابعة</string>
+    <string name="menu_new">لعبة جديدة</string>
+    <string name="menu_hangar">الحظيرة</string>
+    <string name="menu_scores">أعلى النتائج</string>
+    <string name="menu_settings">الإعدادات</string>
+    <string name="menu_help">المساعدة</string>
+    <string name="newgame_title">بدء لعبة جديدة</string>
+    <string name="newgame_message">لديك جولة لم تكتمل بعد، وبدء لعبة جديدة سيمحوها. هل تريد المتابعة؟</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_language">اللغة</string>
+    <string name="language_system">لغة النظام</string>
+    <string name="settings_feedback">الصوت والاهتزاز</string>
+    <string name="settings_sound">المؤثرات الصوتية</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_vibrate">الاهتزاز</string>
+    <string name="settings_difficulty">الصعوبة (تسري على اللعبة الجديدة)</string>
+    <string name="difficulty_easy">سهل</string>
+    <string name="difficulty_normal">عادي</string>
+    <string name="difficulty_hard">صعب</string>
+    <string name="settings_control">طريقة التحكم (يمكن تغييرها أيضًا أثناء الإيقاف المؤقت)</string>
+    <string name="control_relative">سحب نسبي</string>
+    <string name="control_follow">تتبّع الإصبع</string>
+    <string name="settings_sensitivity">الحساسية (للسحب النسبي فقط)</string>
+    <string name="settings_hint">تلميح: اسحب إصبعك في أي مكان على الشاشة لتحريك الطائرة. كلما زادت الحساسية زادت سرعة حركتها.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">الحظيرة</string>
+    <string name="tab_ships">الطائرات</string>
+    <string name="tab_wings">المرافقات</string>
+    <string name="stat_attack">الهجوم</string>
+    <string name="stat_hp">الصحة</string>
+    <string name="stat_slots">خانات المرافقات</string>
+    <string name="in_use">قيد الاستخدام</string>
+    <string name="owned">مملوكة</string>
+    <string name="owned_count">تملك: %1$s</string>
+    <string name="buy_equip">شراء وتجهيز</string>
+    <string name="change">تغيير</string>
+    <string name="hangar_hint">يسري تغيير الطائرة أو نوع المرافقات في لعبة جديدة أو في محطة الإمداد. صحة المرافقة ثابتة حسب نوعها: الأغلى أكثر تحمّلًا.</string>
+    <string name="hangar_equip">تجهيز</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">الهجوم %1$s · الصحة %2$s · خانات المرافقات %3$s</string>
+    <string name="ship_falcon">الصقر</string>
+    <string name="ship_flame">اللهب الأحمر</string>
+    <string name="ship_thunder">الرعد</string>
+    <string name="ship_phantom">الشبح</string>
+    <string name="ship_flagship">قائدة المجرة</string>
+    <string name="ship_annihilator">الماحقة</string>
+    <string name="ship_fortress">القلعة الطائرة</string>
+    <string name="ship_falcon_desc">طلقات مستقيمة متوازنة + طلقات مائلة في المستويات العليا</string>
+    <string name="ship_flame_desc">رشاشات متعددة متقاربة بسرعة إطلاق فائقة</string>
+    <string name="ship_thunder_desc">مدفع كهرومغناطيسي ثقيل: طلقات قليلة لكنها موجعة (ضرر كل طلقة x2، دون اختراق)</string>
+    <string name="ship_phantom_desc">طلقات مروحية واسعة، مثالية لتنظيف الشاشة من الأعداء الصغار</string>
+    <string name="ship_flagship_desc">جدار عريض من الرصاص + طلقات جانبية مائلة</string>
+    <string name="ship_annihilator_desc">مدفع موجي يخترق جميع الأعداء (الضرر x2)</string>
+    <string name="ship_fortress_desc">صفوف من القذائف الثقيلة (الضرر x2) + عدة صواريخ موجَّهة (4 عند أعلى مستوى نيران)، مع 4 خانات للمرافقات</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">مطاردة الأهداف</string>
+    <string name="skill_flame">نفث الحمم</string>
+    <string name="skill_thunder">عاصفة الصواعق</string>
+    <string name="skill_phantom">النسخ الشبحية</string>
+    <string name="skill_flagship">وابل النجوم</string>
+    <string name="skill_annihilator">شعاع الفناء</string>
+    <string name="skill_fortress">القصف الشامل</string>
+    <string name="skill_falcon_desc">سيل متواصل من الشفرات الموجَّهة يلاحق كل عدو على الشاشة</string>
+    <string name="skill_flame_desc">مخروط من اللهب يغطي نصف الشاشة ويحرق الأعداء باستمرار</string>
+    <string name="skill_thunder_desc">لا رصاص، بل برق متسلسل يقفز مرارًا بين جميع الأعداء</string>
+    <string name="skill_phantom_desc">نسختان مطابقتان تظهران على جانبيك (وتبتعد المرافقات إلى الخارج)، وتطلق الطائرات الثلاث النار معًا</string>
+    <string name="skill_flagship_desc">جدار كامل من الرصاص بعرض الشاشة</string>
+    <string name="skill_annihilator_desc">عمود ليزر عملاق ينطلق من المقدمة ويخترق كل شيء</string>
+    <string name="skill_fortress_desc">24 صاروخًا موجَّهًا في الثانية بتشكيل 8×3، ينفجر كل منها على مساحة واسعة</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">مرافقة رشاشة</string>
+    <string name="wing_spread">مرافقة متشعبة</string>
+    <string name="wing_missile">مرافقة صاروخية</string>
+    <string name="wing_beam">مرافقة ليزرية</string>
+    <string name="wing_arc">مرافقة كهربائية</string>
+    <string name="wing_piercer">مرافقة خارقة للدروع</string>
+    <string name="wing_gun_desc">رشاش يطلق في خط مستقيم بضرر ثابت</string>
+    <string name="wing_spread_desc">إطلاق في 3 اتجاهات بتغطية أوسع</string>
+    <string name="wing_missile_desc">صواريخ موجَّهة تلاحق الأعداء تلقائيًا</string>
+    <string name="wing_beam_desc">تطلق الليزر لمدة 1 ث كل 4 ث تقريبًا، ويصدّ الليزر رصاص العدو</string>
+    <string name="wing_arc_desc">برق متسلسل يقفز بين 3 أعداء كحد أقصى</string>
+    <string name="wing_piercer_desc">مدفع ثقيل يخترق جميع الأعداء (الضرر x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">الدبور الأحمر</string>
+    <string name="boss_small_1">العقرب السام</string>
+    <string name="boss_small_2">حارس العالم السفلي</string>
+    <string name="boss_small_3">الفك الحديدي</string>
+    <string name="boss_small_4">القرش الهائج</string>
+    <string name="boss_small_5">ملتهم النجوم</string>
+    <string name="boss_small_6">الظل القاتل</string>
+    <string name="boss_small_7">صقر الدم</string>
+    <string name="boss_small_8">جنرال الجراد</string>
+    <string name="boss_small_9">ممزق السماء</string>
+    <string name="boss_big_0">عملاق الدمار</string>
+    <string name="boss_big_1">سيد الهاوية</string>
+    <string name="boss_big_2">طاغية السماء</string>
+    <string name="boss_big_3">ملك الجحيم</string>
+    <string name="boss_big_4">سفينة الفراغ الأم</string>
+    <string name="boss_big_5">سلطان الرعد</string>
+    <string name="boss_big_6">نذير الموت</string>
+    <string name="boss_big_7">تيتان النجوم</string>
+    <string name="boss_big_8">نهاية العالم</string>
+    <string name="boss_big_9">ملك الفناء</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">التجهيز للمعركة</string>
+    <string name="prebattle_sub">أنفق الألماس قبل كل جولة. تسري الترقيات على هذه الجولة فقط وتزول عند إعادة البدء.</string>
+    <string name="basic_title">الإمدادات الأساسية</string>
+    <string name="basic_sub">عزّز طائرتك هنا بالألماس (يسري المفعول فورًا)</string>
+    <string name="prebattle_fight">انطلاق</string>
+    <string name="level_label">المستوى</string>
+    <string name="level_max">الحد الأقصى</string>
+    <string name="up_fire">القوة النارية الأولية</string>
+    <string name="up_fire_desc">مستوى النيران عند البدء \u200E+1\u200F</string>
+    <string name="up_armor">تصفيح معزَّز</string>
+    <string name="up_armor_desc">الحد الأقصى للصحة \u200E+25\u200F</string>
+    <string name="up_bomb">حامل القنابل</string>
+    <string name="up_bomb_desc">القنابل عند البدء \u200E+1\u200F</string>
+    <string name="up_magnet">مغناطيس العملات</string>
+    <string name="up_magnet_desc">يجذب العملات والعناصر من مسافة أبعد</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">ضرر الأسلحة</string>
+    <string name="up_damage_desc" formatted="false">ضرر جميع الأسلحة \u200E+10%\u200F، بلا حد للترقية</string>
+    <string name="up_damage_bonus">(الضرر \u200E+%1$s%%\u200F)</string>
+    <string name="upgrade_title">ترقية الطائرة</string>
+    <string name="upgrade_hint">اكسب العملات بإسقاط طائرات العدو، وتُجمع لك تلقائيًا. تسري الترقيات عند بدء «لعبة جديدة».</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">أعلى النتائج</string>
+    <string name="scores_clear">مسح السجل</string>
+    <string name="scores_clear_message">هل تريد حذف جميع النتائج المسجلة؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="scores_clear_ok">مسح</string>
+    <string name="scores_empty">لا توجد نتائج بعد\nالعب جولة وسجّل أول نتيجة لك!</string>
+    <string name="scores_score">النتيجة</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">الموجة %1$s</string>
+    <string name="hud_combo">كومبو</string>
+    <string name="hud_wings">المرافقات ×%1$s</string>
+    <string name="hud_overdrive">⚡ هيجان %1$s ث</string>
+    <string name="hud_ult_charge">⚠ شحن الليزر</string>
+    <string name="hud_warning">تحذير!</string>
+    <string name="hud_mini_boss">BOSS صغير</string>
+    <string name="hud_phase_two">المرحلة 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">ألماس \u200E+%1$s\u200F</string>
+    <string name="pop_shield_break">تحطّم الدرع!</string>
+    <string name="pop_fire_up">نيران أقوى!</string>
+    <string name="pop_overdrive">هيجان!!</string>
+    <string name="pop_wing">مرافقات \u200E+2\u200F</string>
+    <string name="pop_skill">مهارة \u200E+1\u200F</string>
+    <string name="pop_bomb">قنبلة \u200E+1\u200F</string>
+    <string name="pop_shield">الدرع مفعّل!</string>
+    <string name="pop_repair">إصلاح \u200E+%1$s\u200F</string>
+    <string name="pop_revive">تم الإحياء!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_restart">إعادة البدء</string>
+    <string name="help_title">المساعدة</string>
+    <string name="pause_save_exit">حفظ وخروج</string>
+    <string name="pause_hint">يسري تغيير التحكم فورًا · يُحفظ التقدم تلقائيًا عند الخروج</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">حلّق إلى داخل الحلقة المضيئة للتزود</string>
+    <string name="shop_title">محطة الإمداد</string>
+    <string name="shop_bomb">قوة القنبلة</string>
+    <string name="shop_unlock">تُفتح بعد الموجة 20</string>
+    <string name="shop_wing">شراء مرافقات</string>
+    <string name="shop_skill">شراء S</string>
+    <string name="shop_duration">مدة S</string>
+    <string name="shop_continue">متابعة القتال</string>
+    <string name="repair">إصلاح</string>
+    <string name="run_stats">هذه الجولة</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">أُسقطت طائرتك</string>
+    <string name="revive_left">مرات الإحياء المتبقية: %1$s / %2$s</string>
+    <string name="revive_bank">رصيدك من الألماس: %1$s</string>
+    <string name="revive_button">إحياء (ألماس: %1$s)</string>
+    <string name="revive_give_up">استسلام وعرض النتائج</string>
+    <string name="revive_hint">تعود بصحة كاملة مع 3 ثوانٍ من الحصانة</string>
+
+    <!-- 结算 -->
+    <string name="over_title">انتهت اللعبة</string>
+    <string name="over_new_record">★ رقم قياسي جديد! ★</string>
+    <string name="over_best">"أعلى نتيجة  %1$s"</string>
+    <string name="over_wave">صمدت حتى الموجة %1$s</string>
+    <string name="over_again">العب مجددًا</string>
+    <string name="over_menu">القائمة الرئيسية</string>
+    <string name="stat_kills">الإسقاطات</string>
+    <string name="stat_max_combo">أعلى كومبو</string>
+    <string name="stat_time">الوقت</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 التحكم</string>
+    <string name="help_controls_body" formatted="false">اسحب إصبعك في أي مكان على الشاشة لتحريك الطائرة، وهي تطلق النار تلقائيًا.\n\nهناك طريقتان للتحكم (يمكنك التبديل بينهما في أي وقت من الإعدادات أو قائمة الإيقاف المؤقت):\n· سحب نسبي — تتحرك الطائرة مع حركة إصبعك، ويمكن ضبط الحساسية.\n· تتبّع الإصبع — تبقى الطائرة فوق إصبعك مباشرة وتذهب أينما أشرت.\n\nزر القنبلة (أسفل اليسار): يمحو كل رصاص العدو من الشاشة، ويصيب جميع الأعداء بضرر فادح، ويُفقد الزعيم 60%~75% من الحد الأقصى لصحته! بعد الاستخدام تحتاج القنبلة إلى 5 ثوانٍ لتجهز من جديد (يظهر العد التنازلي على الزر). ولا يمكن استخدامها أثناء دخول الزعيم أو تحوّله إلى المرحلة 2 (يصبح الزر رماديًا). تضعف قوة القنبلة قليلًا مع تقدم الموجات، لكن يمكنك رفعها بلا حدود عبر «قوة القنبلة» في محطة الإمداد. ولا حد لعدد القنابل التي يمكنك تخزينها.</string>
+    <string name="help_items_title">🎁 العناصر</string>
+    <string name="help_items_body" formatted="false">"قد يترك العدو عنصرًا عند إسقاطه، ومتى دخل العنصر نطاق الجذب فسيطير إليك حتمًا:\n· P (أزرق) — رفع مستوى النيران، وأعلى مستوى هو 5. المستوى 3 يفتح الصواريخ الموجَّهة، والمستوى 5 يطلقها أزواجًا.\n  إذا التقطت P وأنت في أعلى مستوى تدخل حالة «هيجان» لمدة 6 ثوانٍ بسرعة إطلاق هائلة!\n· B (برتقالي) — قنبلة \u200E+1.\u200F\n· W (سماوي) — مرافقات \u200E+2.\u200F\n· H (أخضر) — إصلاح طارئ يستعيد 40% من الحد الأقصى للصحة (مضمون كل 4~7 موجات).\n· D (أزرق) — درع: يحيط فورًا بالتشكيل كله (الطائرة + المرافقات) لمدة 6 ثوانٍ، ويمتص كل رصاص يلامسه فلا يصل إليك (مضمون كل 2~3 موجات).\n· S (بنفسجي) — مهارة (التفاصيل أدناه).\n· الألماس (جوهرة سماوية) — عملة مميزة (10~20 ألماسة مضمونة كل 3~6 موجات، للتجهيز للمعركة والإحياء).\n\nالعناصر مثل P/W/B/S/D ترتد عن حواف الشاشة ولا تختفي أبدًا، أما العملات فتضيع إذا سقطت خارج الشاشة.\nكل إصابة تتلقاها تُنقص صحتك، وتخفض مستوى النيران بمقدار 1، وتمحو الرصاص القريب (مع حصانة لمدة 2 ث)."</string>
+    <string name="help_wingmen_title">✈️ المرافقات</string>
+    <string name="help_wingmen_body">قد يترك العدو عنصر W عند إسقاطه، وكل واحد يمنحك \u200E+2\u200F من المرافقات (يظهر المخزون أسفل الشاشة).\nتملأ المرافقات خانات طائرتك تلقائيًا (2 للطائرات العادية، و4 للقلعة الطائرة: واحدة على كل جانب، وواحدة أعلى اليسار، وواحدة أعلى اليمين).\n\nلكل مرافقة صحتها الثابتة حسب نوعها، والأنواع الأفضل أكثر تحمّلًا. تُحسب صحة كل منها على حدة (دون شريط صحة)، وعند نفادها تنفجر وتُخصم من المخزون، ثم تحل محلها أخرى من المخزون بعد قليل. وإذا أُسقطت طائرتك تنفجر معها كل المرافقات الموجودة في الميدان وتُخصم!\n\nاشترِ أنواع المرافقات وبدّل بينها في «الحظيرة»: رشاشة (طلقات مستقيمة) / متشعبة (3 اتجاهات) / صاروخية (تلاحق الأعداء تلقائيًا) / ليزرية (تطلق لمدة 1 ث كل 4 ث تقريبًا وتصدّ رصاص العدو) / كهربائية (برق متسلسل يصيب 3 أعداء كحد أقصى) / خارقة للدروع (قذائف ثقيلة تخترق جميع الأعداء).\nيحتفظ رصاص المرافقات دائمًا بلونه الخاص مهما كانت طائرتك.</string>
+    <string name="help_hangar_title">🛩 الحظيرة</string>
+    <string name="help_hangar_body">يمكنك شراء 7 طائرات (أول 4 بالعملات، وآخر 3 بالألماس). كلما زاد السعر زادت القوة (ويختلف الحد الأقصى للصحة)، ولكل طائرة نمط إطلاق خاص بها:\n· الصقر (طائرة البداية) — طلقات مستقيمة متوازنة + طلقات مائلة في المستويات العليا.\n· اللهب الأحمر — رشاشات متعددة متقاربة بسرعة إطلاق فائقة.\n· الرعد — مدفع كهرومغناطيسي ثقيل: طلقات قليلة لكنها موجعة (ضرر كل طلقة x2، دون اختراق).\n· الشبح — طلقات مروحية واسعة، مثالية لتنظيف الشاشة من الأعداء الصغار.\n· قائدة المجرة — جدار عريض من الرصاص + طلقات جانبية مائلة.\n· القلعة الطائرة — صفوف من القذائف الثقيلة (الضرر x2) + عدة صواريخ موجَّهة (4 عند أعلى مستوى نيران)، مع 4 خانات للمرافقات.\n· الماحقة — مدفع موجي يخترق جميع الأعداء (الضرر x2).\nيسري تغيير الطائرة والمرافقات في لعبة جديدة أو في محطة الإمداد. عند تغيير الطائرة تبقى نسبة صحتك كما هي، وعند متابعة جولة محفوظة تعود بالصحة التي خرجت بها.</string>
+    <string name="help_life_title">❤️ الصحة والإحياء</string>
+    <string name="help_life_body" formatted="false">لطائرتك نقاط صحة (تعتمد قيمتها الأساسية على الطائرة، ويرفع «تصفيح معزَّز» حدها الأقصى):\n· رصاص الأعداء العاديين: يُفقدك 10%~25% من الحد الأقصى.\n· رصاص الزعيم: يُفقدك 20%~50% من الحد الأقصى.\n· ليزر الزعيم الخارق (ضربته القاضية): لمسة واحدة تُنهي صحتك كلها!\n· الاصطدام بالأعداء: نحو 20%~30% (50% مع الزعيم، أما الحطام المنفجر فلا يؤذيك).\nهذه النسب محسوبة لطائرة البداية بصحة 100. كلما ارتفع الحد الأقصى لصحتك قلّت النسبة التي تخسرها فعليًا: التصفيح الكامل يزيد تحمّلك بنحو 20%، وأقوى طائرة بنحو 40%.\n\nعند إسقاط طائرتك يظهر انفجار لمدة 1.5 ث تقريبًا حتى ينقشع الدخان، ثم تظهر شاشة الإحياء. يمكنك الإحياء مقابل الألماس حتى 4 مرات في الجولة، بتكلفة متصاعدة: 20 ← 40 ← 80 ← 160 ألماسة. تعود بصحة كاملة مع 3 ثوانٍ من الحصانة، أو يمكنك الاستسلام والانتقال مباشرة إلى النتائج. يُحفظ عدد مرات الإحياء مع تقدمك، وإذا خرجت من شاشة الإحياء فستعود إليها عند المتابعة.</string>
+    <string name="help_money_title">💰 العملات والألماس والترقيات</string>
+    <string name="help_money_body" formatted="false">يترك الأعداء 3 أنواع من العملات عند إسقاطهم: برونزية = 1 (دائمًا) / فضية = 10 (50%) / ذهبية = 100 (30%)، ويترك الزعماء دائمًا الكثير من العملات. كل عملة تدخل نطاق المغناطيس تُضاف إليك حتمًا.\n\n[الألماس] عملة مميزة (10~20 ألماسة مضمونة كل 3~6 موجات)، وتُستخدم في:\n· «التجهيز للمعركة» بعد الضغط على «لعبة جديدة» — اشترِ بالألماس ترقيات تدوم طوال الجولة: القوة النارية الأولية / تصفيح معزَّز / حامل القنابل / مغناطيس العملات (تبدأ من 30 ألماسة وتتصاعد، وتزول مع كل جولة، كما يعيدك زر «إعادة البدء» إلى هنا).\n· إحياء الطائرة.\n\n[العملات] تُنفق أثناء الجولة في محطة الإمداد فقط (التفاصيل أدناه). تؤثر الصعوبة في أرباحك من العملات: سهل \u200E-20%\u200F، صعب \u200E+30%\u200F.</string>
+    <string name="help_combo_title">🔥 الكومبو</string>
+    <string name="help_combo_body">أسقط الأعداء تباعًا لتجميع الكومبو ورفع مضاعف النقاط:\n· كومبو 8 ← x1.5\n· كومبو 20 ← x2\n· كومبو 40 ← x3\nيعود الكومبو إلى الصفر إذا مرت 3 ثوانٍ دون إسقاط عدو أو إذا أُصبت.</string>
+    <string name="help_enemies_title">👾 دليل الأعداء</string>
+    <string name="help_enemies_body">· المقاتلة الحمراء الصغيرة — تنقضّ بسرعة، وتصوّب نحوك في الموجات المتقدمة.\n· مقاتلات السرب السماوية — تباغتك في مجموعات من الجانبين بمسارات منحنية.\n· الكاميكازي الصفراء — تحدد هدفها أولًا (خط تحذير أحمر) ثم تندفع بأقصى سرعة. ابتعد فورًا!\n· الطائرة البرتقالية المتوسطة — تصوّب طلقاتها نحوك.\n· الطائرة البنفسجية الكبيرة — طلقات مروحية في 3 اتجاهات، وصحة عالية.\n· زارعة الألغام الزيتونية (من الموجة 8) — تعبر الشاشة وتنشر ألغامًا عائمة تنفجر إلى شظايا عند انتهاء وقتها.\n· طائرة الدرع الفيروزية (من الموجة 12) — حطّم درع الطاقة أولًا لتتمكن من إصابتها.\n· BOSS صغير (الموجات 5/15/25…) — شريط صحة واحد. لكل زعيم شكله واسمه ونمط رصاصه، ويتغير ترتيب ظهورهم عشوائيًا في كل جولة.\n· BOSS كبير (الموجات 10/20/30…) — شريط صحة أزرق فوق شريط أحمر: أفرغ الأزرق أولًا (المرحلة 1) ليظهر الأحمر ← يعود الزعيم إلى الوسط ويتحول إلى المرحلة 2 (تنبت له أشواك، ويصبح أسرع، ويكرر ضربته القاضية أكثر، ويضيف لولبًا مزدوجًا من الرصاص).\n\nقواعد عامة لكل BOSS: ينطلق إنذاران عند ظهوره، وأثناء دخوله لا يمكن إصابته ولا إصابتك (يمر بك الرصاص المتبقي دون أذى)، ثم يبدأ القتال بعد قليل. يهاجم وهو يتحرك حول الوسط، ويشحن طاقته من حين لآخر (خط تحذير أحمر) ثم يطلق ليزرًا خارقًا — لمسه يعني الموت، فتفادَه بالتحرك جانبًا! بعد هزيمته يقع انفجار، ثم تصل إلى محطة الإمداد بعد لحظات.</string>
+    <string name="help_skill_title">⚡ مهارات S</string>
+    <string name="help_skill_body">لكل طائرة مهارة S خاصة بها (الزر أسفل اليمين). عند تفعيلها يحل هجوم قوي محل طلقاتك (ضرره نحو 5 أضعاف الطلقات العادية، وضِعفها فقط (x2) للنسخ الشبحية، ويزداد أيضًا مع ترقية «ضرر الأسلحة» في محطة الإمداد)، وتكون طائرتك ومرافقاتها محصّنة طوال مدة المهارة.\nتدوم المهارة 6 ثوانٍ في البداية، ويمكن ترقيتها في محطة الإمداد: 6←8←10←12←14←16←20 ثانية (كل ترقية أغلى من سابقتها).\nتظهر المهارة حتمًا كل 3~6 موجات (يبقى منها 2 كحد أقصى على الشاشة)، ويمكن شراؤها أيضًا من محطة الإمداد. الحد الأقصى الذي يمكنك حمله هو 5.\n\n· الصقر · مطاردة الأهداف — سيل متواصل من الشفرات الموجَّهة يلاحق كل عدو على الشاشة.\n· اللهب الأحمر · نفث الحمم — مخروط من اللهب يغطي نصف الشاشة ويحرق الأعداء باستمرار.\n· الرعد · عاصفة الصواعق — لا رصاص، بل برق متسلسل يقفز مرارًا بين جميع الأعداء.\n· الشبح · النسخ الشبحية — نسختان مطابقتان تظهران على جانبيك (وتبتعد المرافقات إلى الخارج)، وتطلق الطائرات الثلاث النار معًا.\n· قائدة المجرة · وابل النجوم — جدار كامل من الرصاص بعرض الشاشة.\n· الماحقة · شعاع الفناء — عمود ليزر عملاق ينطلق من المقدمة ويخترق كل شيء.\n· القلعة الطائرة · القصف الشامل — 24 صاروخًا موجَّهًا في الثانية بتشكيل 8×3، ينفجر كل منها على مساحة واسعة.\n\nوأيضًا: التقاط P عند أعلى مستوى نيران يدخلك حالة «هيجان» لمدة 6 ثوانٍ، فيتضاعف ضرر المدفع الرئيسي والمرافقات (x2) وتزداد سرعة الإطلاق (أثناء الهيجان تطلق المرافقة الليزرية بلا توقف، وتضرب المرافقة الكهربائية بوتيرة أسرع).</string>
+    <string name="help_shop_title">🚢 محطة الإمداد (حاملة الطائرات)</string>
+    <string name="help_shop_body" formatted="false">تصل حاملة طائرات صديقة كل 10 موجات حتى الموجة 80، ثم كل 5 موجات. حلّق إلى داخل حلقتها المضيئة للتزود. إذا لم تدخل خلال 8 ثوانٍ أو ضغطت «متابعة القتال» تغادر الحاملة.\n\nأنفق في المحطة [عملات الجولة] (يسري كل شيء فورًا):\n· قوة القنبلة (تُفتح بعد الموجة 20، بلا حد)\n· شراء مرافقات \u200E+2\u200F (يرتفع السعر مع زيادة عددها وينخفض عند خسارتها)\n· شراء S (تظهر كلمة MAX عند بلوغ 5، وينخفض السعر بعد استخدامها)\n· إطالة مدة S (6←20 ثانية)\n· ضرر الأسلحة (بلا حد، \u200E+10%\u200F لكل مستوى)\n· إصلاح الطائرة (السعر حسب الصحة المفقودة: كلما قلّت صحتك زادت التكلفة، وغير متاح عند اكتمال الصحة)\n· الحظيرة / استبدال الألماس / الإمدادات الأساسية (تعزيز فوري بالألماس)</string>
+    <string name="help_difficulty_title">📈 تصاعد الصعوبة</string>
+    <string name="help_difficulty_body">مع كل موجة تزداد صحة الأعداء والزعماء تدريجيًا، ويصبح رصاصهم أسرع فأسرع (حتى حد معين). أحسن استخدام الترقيات والمرافقات والقنابل لتصل إلى أبعد مدى.</string>
+    <string name="help_save_title">💾 التقدم والحفظ</string>
+    <string name="help_save_body">تُحفظ اللعبة تلقائيًا في بداية كل موجة، وكذلك عند اختيار «حفظ وخروج» من قائمة الإيقاف المؤقت أو عند الانتقال إلى تطبيق آخر.\nعند وجود جولة محفوظة يظهر زر «متابعة» في القائمة الرئيسية لتكمل من الموجة المحفوظة.\nبعد انتهاء اللعبة يُحذف الحفظ وتُسجَّل نتيجتك تلقائيًا في قائمة أعلى النتائج (أفضل 10).</string>
+</resources>

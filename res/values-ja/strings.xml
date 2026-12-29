@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">星河戦機</string>
+    <string name="title_main">星河戦機</string>
+    <string name="title_sub">PLANE SHOOTER</string>
+    <string name="splash_countdown">%1$s秒後にスタート</string>
+    <string name="splash_skip">タップでスキップ</string>
+
+    <!-- 通用 -->
+    <string name="back">戻る</string>
+    <string name="ok">OK</string>
+    <string name="cancel">キャンセル</string>
+    <string name="need_coins">あと%1$sコイン</string>
+    <string name="need_diamonds">あと%1$sダイヤ</string>
+    <string name="exchange_title">ダイヤをコインに交換</string>
+    <string name="exchange_message">%1$sダイヤ → %2$sコイン</string>
+    <string name="exchange_ok">交換する</string>
+    <string name="menu_best">ハイスコア: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">つづきから</string>
+    <string name="menu_new">はじめから</string>
+    <string name="menu_hangar">格納庫</string>
+    <string name="menu_scores">ハイスコア</string>
+    <string name="menu_settings">設定</string>
+    <string name="menu_help">ヘルプ</string>
+    <string name="newgame_title">はじめからプレイ</string>
+    <string name="newgame_message">プレイ途中のデータがあります。はじめからプレイすると、このデータは消去されます。よろしいですか？</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">設定</string>
+    <string name="settings_language">言語</string>
+    <string name="language_system">システム設定に従う</string>
+    <string name="settings_feedback">サウンドと振動</string>
+    <string name="settings_sound">効果音</string>
+    <string name="settings_music">BGM</string>
+    <string name="settings_vibrate">振動</string>
+    <string name="settings_difficulty">難易度（次のゲームから適用）</string>
+    <string name="difficulty_easy">イージー</string>
+    <string name="difficulty_normal">ノーマル</string>
+    <string name="difficulty_hard">ハード</string>
+    <string name="settings_control">操作方法（ポーズメニューでも変更可能）</string>
+    <string name="control_relative">相対ドラッグ</string>
+    <string name="control_follow">指に追従</string>
+    <string name="settings_sensitivity">操作感度（相対ドラッグのみ）</string>
+    <string name="settings_hint">ヒント：画面のどこをドラッグしても自機を操作できます。感度を上げるほど自機が速く動きます。</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">格納庫</string>
+    <string name="tab_ships">機体</string>
+    <string name="tab_wings">僚機</string>
+    <string name="stat_attack">攻撃</string>
+    <string name="stat_hp">HP</string>
+    <string name="stat_slots">僚機スロット</string>
+    <string name="in_use">使用中</string>
+    <string name="owned">所持</string>
+    <string name="owned_count">所持 %1$s</string>
+    <string name="buy_equip">購入して装備</string>
+    <string name="change">変更</string>
+    <string name="hangar_hint">機体・僚機タイプの変更は、新しいゲームの開始時か補給ステーションで反映されます。僚機のHPは種類ごとに固定で、高価なものほど頑丈です。</string>
+    <string name="hangar_equip">装備する</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">攻撃 %1$s · HP %2$s · 僚機スロット %3$s</string>
+    <string name="ship_falcon">蒼隼</string>
+    <string name="ship_flame">赤焔</string>
+    <string name="ship_thunder">雷霆</string>
+    <string name="ship_phantom">幻影</string>
+    <string name="ship_flagship">星河旗艦</string>
+    <string name="ship_annihilator">殲滅者</string>
+    <string name="ship_fortress">要塞爆撃機</string>
+    <string name="ship_falcon_desc">バランスの良い直進弾＋高レベルで斜め撃ち</string>
+    <string name="ship_flame_desc">間隔の狭い多連装機関砲。連射速度が非常に速い</string>
+    <string name="ship_thunder_desc">重レールガン。弾数は少ないが一撃が重い（1発のダメージ x2、貫通なし）</string>
+    <string name="ship_phantom_desc">広角の扇状ショット。ザコ掃除の王者</string>
+    <string name="ship_flagship_desc">幅広い弾幕の壁＋側面からの斜め撃ち</string>
+    <string name="ship_annihilator_desc">すべての敵を貫通する波動砲（ダメージ x2）</string>
+    <string name="ship_fortress_desc">横一列の重弾幕（ダメージ x2）＋複数の追尾ミサイル（最大火力で4発）、僚機スロット4枠</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">ロックオンハント</string>
+    <string name="skill_flame">灼熱噴流</string>
+    <string name="skill_thunder">雷嵐オーバーロード</string>
+    <string name="skill_phantom">幻影分身</string>
+    <string name="skill_flagship">星海弾幕</string>
+    <string name="skill_annihilator">殲滅光線</string>
+    <string name="skill_fortress">飽和爆撃</string>
+    <string name="skill_falcon_desc">自動追尾する羽の刃を大量に撃ち続け、画面上のすべての敵を追い詰めます</string>
+    <string name="skill_flame_desc">機首から画面の半分を覆う火炎を噴射し、敵を焼き続けます</string>
+    <string name="skill_thunder_desc">弾の代わりに、画面上のすべての敵の間を何度も飛び移る連鎖稲妻を放ちます</string>
+    <string name="skill_phantom_desc">2体の分身を左右に呼び出し（僚機はさらに外側へ移動）、3機で一斉射撃します</string>
+    <string name="skill_flagship_desc">画面の横幅いっぱいに広がる弾幕の壁</string>
+    <string name="skill_annihilator_desc">機首からすべてを貫く巨大なレーザーを放ちます</string>
+    <string name="skill_fortress_desc">毎秒24発の追尾ミサイルを8×3の隊列で一斉発射。着弾点で範囲爆発を起こします</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">機銃僚機</string>
+    <string name="wing_spread">拡散僚機</string>
+    <string name="wing_missile">ミサイル僚機</string>
+    <string name="wing_beam">ビーム僚機</string>
+    <string name="wing_arc">電撃僚機</string>
+    <string name="wing_piercer">徹甲僚機</string>
+    <string name="wing_gun_desc">直進する機銃で安定したダメージ</string>
+    <string name="wing_spread_desc">3方向に拡散、広範囲をカバー</string>
+    <string name="wing_missile_desc">敵を自動でロックオンする追尾ミサイル</string>
+    <string name="wing_beam_desc">約4秒ごとに1秒間レーザーを照射、敵弾も防ぐ</string>
+    <string name="wing_arc_desc">最大3体の敵に連鎖する稲妻</string>
+    <string name="wing_piercer_desc">すべての敵を貫通する重徹甲砲（ダメージ x2）</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">赤蜂</string>
+    <string name="boss_small_1">毒蠍</string>
+    <string name="boss_small_2">幽冥</string>
+    <string name="boss_small_3">鉄顎</string>
+    <string name="boss_small_4">狂鮫</string>
+    <string name="boss_small_5">星喰らい</string>
+    <string name="boss_small_6">暗影</string>
+    <string name="boss_small_7">血隼</string>
+    <string name="boss_small_8">蝗将</string>
+    <string name="boss_small_9">裂空</string>
+    <string name="boss_big_0">終末の巨像</string>
+    <string name="boss_big_1">深淵の主</string>
+    <string name="boss_big_2">蒼穹の覇者</string>
+    <string name="boss_big_3">煉獄の魔王</string>
+    <string name="boss_big_4">虚空の母艦</string>
+    <string name="boss_big_5">雷霆の軍神</string>
+    <string name="boss_big_6">死の使者</string>
+    <string name="boss_big_7">星海のタイタン</string>
+    <string name="boss_big_8">最後の審判</string>
+    <string name="boss_big_9">滅びの王</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">出撃準備</string>
+    <string name="prebattle_sub">出撃前にダイヤで強化。効果は今回のプレイのみで、やり直すとリセットされます</string>
+    <string name="basic_title">基本補給</string>
+    <string name="basic_sub">ダイヤでその場で強化（すぐに反映）</string>
+    <string name="prebattle_fight">出撃</string>
+    <string name="level_label">レベル</string>
+    <string name="level_max">最大レベル</string>
+    <string name="up_fire">初期火力</string>
+    <string name="up_fire_desc">開始時の火力レベル +1</string>
+    <string name="up_armor">強化装甲</string>
+    <string name="up_armor_desc">最大HP +25</string>
+    <string name="up_bomb">ボム搭載</string>
+    <string name="up_bomb_desc">開始時のボム +1</string>
+    <string name="up_magnet">コインマグネット</string>
+    <string name="up_magnet_desc">コイン・アイテムを引き寄せる範囲を拡大</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">武器ダメージ</string>
+    <string name="up_damage_desc" formatted="false">全武器のダメージ +10%、強化の上限なし</string>
+    <string name="up_damage_bonus">(ダメージ +%1$s%%)</string>
+    <string name="upgrade_title">機体強化</string>
+    <string name="upgrade_hint">コインは敵を撃墜すると手に入り、自動で貯まります。強化は「はじめから」で始めたゲームに反映されます。</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">ハイスコア</string>
+    <string name="scores_clear">記録を消去</string>
+    <string name="scores_clear_message">ハイスコアの記録をすべて消去しますか？この操作は取り消せません。</string>
+    <string name="scores_clear_ok">消去</string>
+    <string name="scores_empty">まだ記録がありません\nさっそく出撃して、スコアを残そう！</string>
+    <string name="scores_score">スコア</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">ウェーブ %1$s</string>
+    <string name="hud_combo">コンボ</string>
+    <string name="hud_wings">僚機ストック ×%1$s</string>
+    <string name="hud_overdrive">⚡ 暴走 %1$s秒</string>
+    <string name="hud_ult_charge">⚠ 必殺チャージ</string>
+    <string name="hud_warning">警告！</string>
+    <string name="hud_mini_boss">中BOSS</string>
+    <string name="hud_phase_two">第2形態</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">ダイヤ +%1$s</string>
+    <string name="pop_shield_break">シールド破壊！</string>
+    <string name="pop_fire_up">火力アップ！</string>
+    <string name="pop_overdrive">暴走!!</string>
+    <string name="pop_wing">僚機 +2</string>
+    <string name="pop_skill">スキル +1</string>
+    <string name="pop_bomb">ボム +1</string>
+    <string name="pop_shield">シールド展開！</string>
+    <string name="pop_repair">修理 +%1$s</string>
+    <string name="pop_revive">復活！</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">ポーズ中</string>
+    <string name="pause_restart">リスタート</string>
+    <string name="help_title">ヘルプ</string>
+    <string name="pause_save_exit">セーブして終了</string>
+    <string name="pause_hint">操作方法の変更はすぐに反映 · 終了時に自動でセーブされます</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">光の輪に入って補給を受けよう</string>
+    <string name="shop_title">補給ステーション</string>
+    <string name="shop_bomb">ボム威力</string>
+    <string name="shop_unlock">ウェーブ20で解放</string>
+    <string name="shop_wing">僚機を購入</string>
+    <string name="shop_skill">Sを購入</string>
+    <string name="shop_duration">S 持続時間</string>
+    <string name="shop_continue">戦闘を続ける</string>
+    <string name="repair">修理</string>
+    <string name="run_stats">今回の戦績</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">撃墜されました</string>
+    <string name="revive_left">残り復活回数: %1$s / %2$s</string>
+    <string name="revive_bank">所持ダイヤ: %1$s</string>
+    <string name="revive_button">復活 (%1$sダイヤ)</string>
+    <string name="revive_give_up">あきらめて結果を見る</string>
+    <string name="revive_hint">HP全回復で復活し、3秒間無敵になります</string>
+
+    <!-- 结算 -->
+    <string name="over_title">ゲームオーバー</string>
+    <string name="over_new_record">★ 新記録！ ★</string>
+    <string name="over_best">"ハイスコア  %1$s"</string>
+    <string name="over_wave">ウェーブ %1$s まで到達</string>
+    <string name="over_again">もう一度プレイ</string>
+    <string name="over_menu">メインメニューへ</string>
+    <string name="stat_kills">撃墜</string>
+    <string name="stat_max_combo">最大コンボ</string>
+    <string name="stat_time">タイム</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 基本操作</string>
+    <string name="help_controls_body" formatted="false">画面のどこをドラッグしても自機を操作できます。ショットは自動で発射されます。\n\n操作方法は2種類あります（設定またはポーズメニューでいつでも変更できます）。\n· 相対ドラッグ —— 指の動きに合わせて自機が移動します。感度を調整できます。\n· 指に追従 —— 自機が指のすぐ上にぴったりつき、指した場所へ移動します。\n\n左下のボムボタン：画面上の敵弾をすべて消し、すべての敵に大ダメージを与えます。ボスには最大HPの60%~75%もの特大ダメージ！使用後は5秒のクールダウンがあります（ボタンに残り時間を表示）。ボスの登場中と第2形態への変身中は使えません（ボタンがグレーになります）。ボムの威力はウェーブが進むと少しずつ下がりますが、補給ステーションの「ボム威力」で際限なく強化できます。ボムの所持数に上限はありません。</string>
+    <string name="help_items_title">🎁 アイテム</string>
+    <string name="help_items_body" formatted="false">"敵を撃墜すると一定確率でアイテムを落とします。回収範囲に入ったアイテムは、必ず自機まで飛んできます。\n· P（青）—— 火力アップ、最大レベル5。レベル3で追尾ミサイルが解放され、レベル5で2連装になります。\n  火力が最大のときにさらにPを取ると、6秒間「暴走」して連射速度が急上昇！\n· B（オレンジ）—— ボム +1。\n· W（水色）—— 僚機 +2。\n· H（緑）—— 緊急修理。最大HPの40%を回復します（4~7ウェーブごとに必ずドロップ）。\n· D（青）—— シールド。触れるとすぐに6秒間のバリアが編隊全体（自機＋僚機）を包みます。展開中、バリアに触れた敵弾は吸収されて消えます（2~3ウェーブごとに必ずドロップ）。\n· S（紫）—— スキル（詳しくは下記）。\n· ダイヤ（水色の宝石）—— 貴重な通貨です（3~6ウェーブごとに必ず10~20個ドロップ。出撃準備と復活に使います）。\n\nP/W/B/S/Dなどのアイテムは画面端で跳ね返り、消えることはありません。コインは画面外に落ちると消えます。\n被弾するたびにHPが減り、火力が1レベル下がりますが、周囲の敵弾が消えます（2秒間無敵）。"</string>
+    <string name="help_wingmen_title">✈️ 僚機システム</string>
+    <string name="help_wingmen_body">敵を撃墜すると一定確率でWを落とします。1個につき僚機が2機増えます（ストックは画面下に表示）。\n僚機は自機の僚機スロットに自動で配置されます（通常の機体は2枠、要塞爆撃機は4枠：左右に1機ずつ＋左上と右上に1機ずつ）。\n\n僚機のHPは種類ごとに固定で、上位の種類ほど頑丈です。HPは1機ごとに独立しています（HPバーは表示されません）。HPがなくなると爆発してストックから1機減り、少し待つとストックから自動で補充されます。自機が撃墜されると、出撃中の僚機もすべて失われます！\n\n僚機タイプは「格納庫」で購入・変更できます：機銃（直進弾）／拡散（3方向）／ミサイル（自動ロックオン）／ビーム（約4秒ごとに1秒間照射、敵弾を防ぐ）／電撃（連鎖する稲妻、最大3体）／徹甲（すべての敵を貫通する重い弾）。\n僚機の弾の色は常に僚機自身の色で、機体を変えても変わりません。</string>
+    <string name="help_hangar_title">🛩 格納庫</string>
+    <string name="help_hangar_body">7種類の機体を購入できます（最初の4機はコイン、残り3機はダイヤ）。高価な機体ほど強く（最大HPも異なります）、それぞれ専用のショットを持っています。\n· 蒼隼（初期機体）—— バランスの良い直進弾＋高レベルで斜め撃ち。\n· 赤焔 —— 間隔の狭い多連装機関砲。連射速度が非常に速い。\n· 雷霆 —— 重レールガン。弾数は少ないが一撃が重い（1発のダメージ x2、貫通なし）。\n· 幻影 —— 広角の扇状ショット。ザコ掃除の王者。\n· 星河旗艦 —— 幅広い弾幕の壁＋側面からの斜め撃ち。\n· 要塞爆撃機 —— 横一列の重弾幕（ダメージ x2）＋複数の追尾ミサイル（最大火力で4発）、僚機スロット4枠。\n· 殲滅者 —— すべての敵を貫通する波動砲（ダメージ x2）。\n機体と僚機の変更は、新しいゲームの開始時か補給ステーションで反映されます。機体を変更しても、HPの割合はそのまま引き継がれます。つづきから再開すると、前回終了時のHPから始まります。</string>
+    <string name="help_life_title">❤️ HPと復活</string>
+    <string name="help_life_body" formatted="false">自機にはHPがあります（基本値は機体ごとに異なり、「強化装甲」で最大値を上げられます）。\n· 通常の敵弾：最大HPの10%~25%のダメージ。\n· ボスの弾幕：最大HPの20%~50%のダメージ。\n· ボスの貫通レーザー（必殺技）：触れるとHPが一瞬でゼロに！\n· 敵との衝突：約20%~30%（ボス本体は50%。爆発中の残骸は無害）。\nこの割合はHP100の初期機体が基準です。最大HPが高いほど実際に減る割合は小さくなり、装甲を最大まで強化すると約2割、最強の機体なら約4割多く耐えられます。\n\n撃墜されると約1.5秒の爆発のあと、煙が晴れて復活画面が表示されます。ダイヤを使えば1プレイにつき最大4回まで復活でき、費用は 20 → 40 → 80 → 160 ダイヤと上がっていきます。復活するとHPが全回復し、3秒間無敵になります。あきらめて結果画面へ進むこともできます。復活した回数はセーブデータに記録されます。復活画面で終了した場合、つづきから再開すると復活画面に戻ります。</string>
+    <string name="help_money_title">💰 コイン・ダイヤと強化</string>
+    <string name="help_money_body" formatted="false">敵を撃墜すると3種類の硬貨を落とします：銅貨=1（必ず）／銀貨=10（50%）／金貨=100（30%）。ボスは必ず大量のコインを落とします。マグネットの範囲に入った硬貨は必ず回収できます。\n\n【ダイヤ】貴重な通貨です（3~6ウェーブごとに必ず10~20個ドロップ）。使い道：\n· 「はじめから」を選んだあとの「出撃準備」—— ダイヤで強化を購入：初期火力／強化装甲／ボム搭載／コインマグネット（30ダイヤから、段階的に値上がり。プレイごとにリセットされ、「リスタート」でもこの画面に戻ります）。\n· 自機の復活。\n\n【コイン】プレイ中に補給ステーションでのみ使えます（詳しくは下記）。難易度によって獲得量が変わります：イージー -20%、ハード +30%。</string>
+    <string name="help_combo_title">🔥 コンボ</string>
+    <string name="help_combo_body">敵を連続で撃墜するとコンボがたまり、スコア倍率が上がります。\n· 8コンボ → x1.5\n· 20コンボ → x2\n· 40コンボ → x3\n3秒間撃墜がないか、被弾するとコンボはリセットされます。</string>
+    <string name="help_enemies_title">👾 敵機図鑑</string>
+    <string name="help_enemies_body">· 赤い小型機 —— 素早く急降下。ウェーブが進むと狙い撃ちもしてきます。\n· 水色の編隊機 —— 隊列を組み、側面から曲線を描いて奇襲してきます。\n· 黄色の突撃機 —— ロックオン（赤い警告線）してから全速力で突進。すぐに避けましょう！\n· オレンジの中型機 —— 自機を狙って撃ってきます。\n· 紫の大型機 —— 3方向の扇状弾幕。耐久力が高い。\n· オリーブ色の機雷敷設機（ウェーブ8から）—— 画面を横切りながら浮遊機雷をばらまきます。機雷は時間切れで爆発し、破片が飛び散ります。\n· 青緑のシールド機（ウェーブ12から）—— エネルギーシールドを破壊するまで本体にダメージが通りません。\n· 中BOSS（ウェーブ5/15/25…）—— HPバーは1本。姿・名前・弾幕はボスごとに異なり、登場順はプレイごとにシャッフルされます。\n· 大BOSS（ウェーブ10/20/30…）—— 赤いHPバーの上に青いバーが重なっています。青いバーを削り切ると（第1形態）赤いバーが現れ → 中央に戻って第2形態に変身します（トゲが生え、加速し、必殺技の頻度が上がり、二重らせん弾が追加）。\n\nBOSS共通：登場時に警告音が2回鳴ります。登場中はボスも自機も無敵で（残った敵弾は自機をすり抜けます）、少し待つと戦闘が始まります。中央付近を漂いながら攻撃し、定期的にチャージ（赤い警告線）して貫通レーザーを発射 —— 触れると即撃墜されるので、必ず横に避けましょう！撃破すると爆発が続き、少し待つと補給ステーションに入ります。</string>
+    <string name="help_skill_title">⚡ Sスキル</string>
+    <string name="help_skill_body">機体ごとに専用のSスキルがあります（右下のボタン）。発動するとショットが強力なスキルに切り替わり（ダメージは通常ショットの約5倍、幻影の分身は2倍。補給ステーションの「武器ダメージ」を強化するとスキルも強くなります）、発動中は自機も僚機もずっと無敵です。\n持続時間は最初は6秒で、補給ステーションで延長できます：6→8→10→12→14→16→20秒（段階ごとに値上がり）。\nスキルは3~6ウェーブごとに必ずドロップします（画面上に残るのは最大2個）。補給ステーションでも購入でき、所持上限は5個です。\n\n· 蒼隼 · ロックオンハント —— 自動追尾する羽の刃を大量に撃ち続け、画面上のすべての敵を追い詰めます。\n· 赤焔 · 灼熱噴流 —— 機首から画面の半分を覆う火炎を噴射し、敵を焼き続けます。\n· 雷霆 · 雷嵐オーバーロード —— 弾の代わりに、画面上のすべての敵の間を何度も飛び移る連鎖稲妻を放ちます。\n· 幻影 · 幻影分身 —— 2体の分身を左右に呼び出し（僚機はさらに外側へ移動）、3機で一斉射撃します。\n· 星河旗艦 · 星海弾幕 —— 画面の横幅いっぱいに広がる弾幕の壁。\n· 殲滅者 · 殲滅光線 —— 機首からすべてを貫く巨大なレーザーを放ちます。\n· 要塞爆撃機 · 飽和爆撃 —— 毎秒24発の追尾ミサイルを8×3の隊列で一斉発射。着弾点で範囲爆発を起こします。\n\nまた、火力が最大のときにさらにPを取ると6秒間「暴走」し、主砲と僚機のダメージが2倍になり、連射速度も上がります（暴走中、ビーム僚機は照射し続け、電撃僚機は攻撃頻度が上がります）。</string>
+    <string name="help_shop_title">🚢 補給ステーション（空母）</string>
+    <string name="help_shop_body" formatted="false">ウェーブ80までは10ウェーブごと、それ以降は5ウェーブごとに味方の空母が到着します。空母の光の輪に入ると補給できます。8秒以内に入らないか、「戦闘を続ける」をタップすると、空母は離脱します。\n\n補給ステーションでは【プレイ中に獲得したコイン】で購入します（すぐに反映）：\n· ボム威力（ウェーブ20で解放、上限なし）\n· 僚機 +2 を購入（僚機の数に応じて値上がりし、失うと値下がり）\n· S を購入（5個で MAX と表示、使うと値下がり）\n· S 持続時間の延長（6→20秒）\n· 武器ダメージ（上限なし、1レベルごとに +10%）\n· 修理・HP回復（減ったHPに応じた価格。HPが少ないほど高く、満タンのときは利用不可）\n· 格納庫／ダイヤ交換／基本補給（ダイヤでその場で強化）</string>
+    <string name="help_difficulty_title">📈 難易度の上昇</string>
+    <string name="help_difficulty_body">ウェーブが進むたびに敵とボスのHPが少しずつ増え、弾の速度も上がっていきます（上限あり）。強化・僚機・ボムをうまく使って、さらに先を目指しましょう。</string>
+    <string name="help_save_title">💾 進行状況とセーブ</string>
+    <string name="help_save_body">各ウェーブの開始時に自動でセーブされます。ポーズメニューの「セーブして終了」を選んだときや、ほかのアプリに切り替えたときにもセーブされます。\nセーブデータがあると、メインメニューに「つづきから」ボタンが表示され、セーブしたウェーブから再開できます。\nゲームオーバーになるとセーブデータは消去され、スコアは自動でハイスコア（上位10件）に記録されます。</string>
+</resources>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">%1$s sn sonra başlıyor</string>
+    <string name="splash_skip">Geçmek için dokun</string>
+
+    <!-- 通用 -->
+    <string name="back">Geri</string>
+    <string name="ok">Tamam</string>
+    <string name="cancel">İptal</string>
+    <string name="need_coins">%1$s jeton eksik</string>
+    <string name="need_diamonds">%1$s elmas eksik</string>
+    <string name="exchange_title">Elmas takası</string>
+    <string name="exchange_message">%1$s elmas → %2$s jeton</string>
+    <string name="exchange_ok">Takas et</string>
+    <string name="menu_best">En yüksek skor: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">Devam Et</string>
+    <string name="menu_new">Yeni Oyun</string>
+    <string name="menu_hangar">Hangar</string>
+    <string name="menu_scores">En Yüksek Skorlar</string>
+    <string name="menu_settings">Ayarlar</string>
+    <string name="menu_help">Yardım</string>
+    <string name="newgame_title">Yeni oyun başlat</string>
+    <string name="newgame_message">Yarım kalan bir oyunun var. Yeni oyun başlatırsan silinecek. Devam edilsin mi?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_language">Dil</string>
+    <string name="language_system">Sistem dili</string>
+    <string name="settings_feedback">Ses ve titreşim</string>
+    <string name="settings_sound">Ses efektleri</string>
+    <string name="settings_music">Müzik</string>
+    <string name="settings_vibrate">Titreşim</string>
+    <string name="settings_difficulty">Zorluk (yeni oyunlarda geçerli)</string>
+    <string name="difficulty_easy">Kolay</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Zor</string>
+    <string name="settings_control">Kontrol (duraklatma menüsünden de değiştirilebilir)</string>
+    <string name="control_relative">Göreli sürükleme</string>
+    <string name="control_follow">Parmağı takip et</string>
+    <string name="settings_sensitivity">Hassasiyet (yalnızca göreli sürükleme)</string>
+    <string name="settings_hint">İpucu: Uçağı yönlendirmek için parmağını ekranın herhangi bir yerinde sürükle. Hassasiyet arttıkça uçak daha hızlı hareket eder.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">Hangar</string>
+    <string name="tab_ships">Uçaklar</string>
+    <string name="tab_wings">Kanat uçakları</string>
+    <string name="stat_attack">Saldırı</string>
+    <string name="stat_hp">Can</string>
+    <string name="stat_slots">Kanat yuvası</string>
+    <string name="in_use">Kullanımda</string>
+    <string name="owned">Sende var</string>
+    <string name="owned_count">Sende: %1$s</string>
+    <string name="buy_equip">Al ve kullan</string>
+    <string name="change">Değiştir</string>
+    <string name="hangar_hint">Uçak ve kanat uçağı değişikliği yeni oyunda veya ikmal istasyonunda geçerli olur. Kanat uçaklarının canı türüne göre sabittir: pahalı olan daha dayanıklıdır.</string>
+    <string name="hangar_equip">Kullan</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">Saldırı %1$s · Can %2$s · Kanat yuvası %3$s</string>
+    <string name="ship_falcon">Şahin</string>
+    <string name="ship_flame">Kızıl Alev</string>
+    <string name="ship_thunder">Yıldırım</string>
+    <string name="ship_phantom">Hayalet</string>
+    <string name="ship_flagship">Galaktik Amiral</string>
+    <string name="ship_annihilator">Yok Edici</string>
+    <string name="ship_fortress">Uçan Kale</string>
+    <string name="ship_falcon_desc">Dengeli düz ve çapraz atış</string>
+    <string name="ship_flame_desc">Dar aralıklı çoklu makineli top, çok yüksek atış hızı</string>
+    <string name="ship_thunder_desc">Ağır manyetik top: az atar, can yakar (atış başına hasar x2, delmez)</string>
+    <string name="ship_phantom_desc">Geniş yelpaze atış, kalabalıkları temizlemekte birebir</string>
+    <string name="ship_flagship_desc">Geniş mermi duvarı + yanlardan çapraz atış</string>
+    <string name="ship_annihilator_desc">Tüm düşmanları delip geçen dalga topu (hasar x2)</string>
+    <string name="ship_fortress_desc">Sıra sıra ağır mermi (hasar x2) + çok sayıda güdümlü füze (en üst ateş seviyesinde 4), 4 kanat yuvası</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">Kilitli Av</string>
+    <string name="skill_flame">Lav Püskürtüsü</string>
+    <string name="skill_thunder">Şimşek Fırtınası</string>
+    <string name="skill_phantom">Hayalet Klonlar</string>
+    <string name="skill_flagship">Yıldız Yağmuru</string>
+    <string name="skill_annihilator">Yok Edici Işın</string>
+    <string name="skill_fortress">Halı Bombardımanı</string>
+    <string name="skill_falcon_desc">Ekrandaki her düşmanın peşine düşen güdümlü tüy bıçakları aralıksız fırlatır</string>
+    <string name="skill_flame_desc">Burundan çıkan alev konisi ekranın yarısını kaplar ve düşmanları sürekli yakar</string>
+    <string name="skill_thunder_desc">Mermi yerine tüm düşmanlar arasında durmadan sıçrayan zincirleme şimşekler</string>
+    <string name="skill_phantom_desc">İki yanında birer kopyan belirir (kanat uçakları daha dışa açılır), üçünüz aynı anda ateş edersiniz</string>
+    <string name="skill_flagship_desc">Ekranı boydan boya kaplayan mermi duvarı</string>
+    <string name="skill_annihilator_desc">Burundan çıkan, her şeyi delip geçen dev lazer</string>
+    <string name="skill_fortress_desc">8×3 düzeninde saniyede 24 güdümlü füze; düştüğü yerde alan hasarı verir</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">Makineli Kanat Uçağı</string>
+    <string name="wing_spread">Yelpaze Kanat Uçağı</string>
+    <string name="wing_missile">Füzeli Kanat Uçağı</string>
+    <string name="wing_beam">Lazerli Kanat Uçağı</string>
+    <string name="wing_arc">Şimşekli Kanat Uçağı</string>
+    <string name="wing_piercer">Zırh Delici Kanat Uçağı</string>
+    <string name="wing_gun_desc">Düz atış, istikrarlı hasar</string>
+    <string name="wing_spread_desc">Üç yönlü atış, daha geniş alan</string>
+    <string name="wing_missile_desc">Hedefe kendiliğinden kilitlenen güdümlü füzeler</string>
+    <string name="wing_beam_desc">Yaklaşık 4 sn arayla 1 sn lazer püskürtür; lazer düşman mermilerini engeller</string>
+    <string name="wing_arc_desc">En fazla 3 düşmana sıçrayan zincirleme şimşek</string>
+    <string name="wing_piercer_desc">Tüm düşmanları delip geçen ağır top (hasar x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">Kızıl Arı</string>
+    <string name="boss_small_1">Zehirli Akrep</string>
+    <string name="boss_small_2">Ölüler Diyarı</string>
+    <string name="boss_small_3">Demir Çene</string>
+    <string name="boss_small_4">Vahşi Köpek Balığı</string>
+    <string name="boss_small_5">Yıldız Yutan</string>
+    <string name="boss_small_6">Karanlık Gölge</string>
+    <string name="boss_small_7">Kanlı Şahin</string>
+    <string name="boss_small_8">Çekirge Generali</string>
+    <string name="boss_small_9">Gök Yaran</string>
+    <string name="boss_big_0">Kıyamet Devi</string>
+    <string name="boss_big_1">Uçurumun Efendisi</string>
+    <string name="boss_big_2">Göklerin Hükümdarı</string>
+    <string name="boss_big_3">Cehennem Kralı</string>
+    <string name="boss_big_4">Boşluk Ana Gemisi</string>
+    <string name="boss_big_5">Yıldırım Savaş Tanrısı</string>
+    <string name="boss_big_6">Ölüm Habercisi</string>
+    <string name="boss_big_7">Yıldız Titanı</string>
+    <string name="boss_big_8">Mahşer Günü</string>
+    <string name="boss_big_9">Yok Oluşun Kralı</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">Savaş Hazırlığı</string>
+    <string name="prebattle_sub">Her oyundan önce elmasla güçlen. Yalnızca bu oyunda geçerlidir, yeniden başlatınca sıfırlanır.</string>
+    <string name="basic_title">Temel İkmal</string>
+    <string name="basic_sub">Elmasla anında güçlendirme (hemen etkili olur)</string>
+    <string name="prebattle_fight">Savaşa Başla</string>
+    <string name="level_label">Seviye</string>
+    <string name="level_max">Maks. seviye</string>
+    <string name="up_fire">Başlangıç Ateş Gücü</string>
+    <string name="up_fire_desc">Başlangıçta ateş seviyesi +1</string>
+    <string name="up_armor">Güçlendirilmiş Zırh</string>
+    <string name="up_armor_desc">Maks. can +25</string>
+    <string name="up_bomb">Bomba Askısı</string>
+    <string name="up_bomb_desc">Başlangıçta bomba +1</string>
+    <string name="up_magnet">Jeton Mıknatısı</string>
+    <string name="up_magnet_desc">Jeton ve eşyaları daha uzaktan çeker</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">Silah Hasarı</string>
+    <string name="up_damage_desc" formatted="false">Tüm silahların hasarı +%10, sınırsız geliştirilebilir</string>
+    <string name="up_damage_bonus">(hasar +%%%1$s)</string>
+    <string name="upgrade_title">Uçağı Geliştir</string>
+    <string name="upgrade_hint">Düşman düşürerek jeton kazanırsın. Geliştirmeler yeni oyunlarda geçerli olur.</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">En Yüksek Skorlar</string>
+    <string name="scores_clear">Kayıtları sil</string>
+    <string name="scores_clear_message">Tüm yüksek skorlar silinsin mi? Bu işlem geri alınamaz.</string>
+    <string name="scores_clear_ok">Sil</string>
+    <string name="scores_empty">Henüz kayıt yok\nHemen bir oyun oyna, ilk skorunu yap!</string>
+    <string name="scores_score">Skor</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">%1$s. Dalga</string>
+    <string name="hud_combo">Kombo</string>
+    <string name="hud_wings">Kanat uçağı ×%1$s</string>
+    <string name="hud_overdrive">⚡ Aşırı Güç %1$s sn</string>
+    <string name="hud_ult_charge">⚠ Lazer doluyor</string>
+    <string name="hud_warning">UYARI!</string>
+    <string name="hud_mini_boss">MİNİ BOSS</string>
+    <string name="hud_phase_two">2. Aşama</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">Elmas +%1$s</string>
+    <string name="pop_shield_break">Kalkan kırıldı!</string>
+    <string name="pop_fire_up">Ateş gücü arttı!</string>
+    <string name="pop_overdrive">AŞIRI GÜÇ!!</string>
+    <string name="pop_wing">Kanat uçağı +2</string>
+    <string name="pop_skill">Yetenek +1</string>
+    <string name="pop_bomb">Bomba +1</string>
+    <string name="pop_shield">Kalkan açıldı!</string>
+    <string name="pop_repair">Onarım +%1$s</string>
+    <string name="pop_revive">Canlandın!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">Duraklatıldı</string>
+    <string name="pause_restart">Yeniden Başlat</string>
+    <string name="help_title">Yardım</string>
+    <string name="pause_save_exit">Kaydet ve Çık</string>
+    <string name="pause_hint">Kontrol değişikliği hemen geçerli olur · Çıkarken ilerleme otomatik kaydedilir</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">İkmal için ışık halkasına gir</string>
+    <string name="shop_title">İkmal İstasyonu</string>
+    <string name="shop_bomb">Bomba gücü</string>
+    <string name="shop_unlock">20. dalgada açılır</string>
+    <string name="shop_wing">Kanat uçağı al</string>
+    <string name="shop_skill">S al</string>
+    <string name="shop_duration">S süresi</string>
+    <string name="shop_continue">Savaşa Devam</string>
+    <string name="repair">Onar</string>
+    <string name="run_stats">Bu oyun</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">UÇAĞIN DÜŞTÜ</string>
+    <string name="revive_left">Kalan canlanma hakkı: %1$s / %2$s</string>
+    <string name="revive_bank">Elmasın: %1$s</string>
+    <string name="revive_button">Canlan (%1$s elmas)</string>
+    <string name="revive_give_up">Vazgeç, sonuçları gör</string>
+    <string name="revive_hint">Tam canla dönersin ve 3 saniye yenilmez olursun</string>
+
+    <!-- 结算 -->
+    <string name="over_title">OYUN BİTTİ</string>
+    <string name="over_new_record">★ Yeni rekor! ★</string>
+    <string name="over_best">"Rekor  %1$s"</string>
+    <string name="over_wave">%1$s. dalgaya ulaştın</string>
+    <string name="over_again">Tekrar Oyna</string>
+    <string name="over_menu">Ana Menü</string>
+    <string name="stat_kills">Düşürülen</string>
+    <string name="stat_max_combo">En iyi kombo</string>
+    <string name="stat_time">Süre</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 Kontroller</string>
+    <string name="help_controls_body" formatted="false">Uçağı yönlendirmek için parmağını ekranın herhangi bir yerinde sürükle. Uçağın otomatik ateş eder.\n\nİki kontrol türü var (ayarlardan veya duraklatma menüsünden istediğin zaman değiştirebilirsin):\n· Göreli sürükleme — uçak parmağının hareketini taklit eder; hassasiyeti ayarlanabilir.\n· Parmağı takip et — uçak parmağının hemen üstünde durur ve gösterdiğin yere gider.\n\nBomba düğmesi (sol altta): Ekrandaki tüm düşman mermilerini temizler, bütün düşmanlara ağır hasar verir ve bosslardan maks. canlarının %60-75’i kadar can götürür! Kullandıktan sonra 5 saniye beklemen gerekir (geri sayım düğmede görünür). Boss sahneye girerken ve 2. aşamaya dönüşürken düğme gri olur, kullanılamaz. Bomba gücü dalgalar ilerledikçe biraz azalır ama ikmal istasyonundaki “Bomba gücü” ile sınırsız artırabilirsin. İstediğin kadar bomba biriktirebilirsin.</string>
+    <string name="help_items_title">🎁 Eşyalar</string>
+    <string name="help_items_body" formatted="false">"Düşürdüğün düşmanlardan eşya çıkabilir. Çekim alanına giren eşya mutlaka sana gelir:\n· P (mavi) — ateş seviyesi +1; en yüksek seviye 5’tir. 3. seviyede güdümlü füzeler açılır, 5. seviyede çift çift atılır.\n  En üst seviyedeyken bir P daha alırsan 6 saniyelik Aşırı Güç başlar ve atış hızın fırlar!\n· B (turuncu) — bomba +1.\n· W (camgöbeği) — kanat uçağı +2.\n· H (yeşil) — acil onarım, maks. canın %40’ını yeniler (4-7 dalgada bir mutlaka düşer).\n· D (mavi) — kalkan: Dokunduğun anda tüm filoyu (uçağın + kanat uçakları) 6 saniye korur. Kalkana değen düşman mermileri emilip yok olur (2-3 dalgada bir mutlaka düşer).\n· S (mor) — yetenek (aşağıya bak).\n· Elmas (camgöbeği mücevher) — değerli para birimi (3-6 dalgada bir mutlaka 10-20 tane düşer; savaş hazırlığında ve canlanmada kullanılır).\n\nP/W/B/S/D gibi eşyalar ekran kenarından seker ve asla kaybolmaz. Ekrandan çıkan jetonlar ise kaybolur.\nHer isabet canını azaltır, ateş seviyeni 1 düşürür ve yakındaki mermileri temizler (2 saniye yenilmezlik)."</string>
+    <string name="help_wingmen_title">✈️ Kanat uçakları</string>
+    <string name="help_wingmen_body">Düşürdüğün düşmanlardan W çıkabilir. Her biri +2 kanat uçağı verir (stokun ekranın altında görünür).\nKanat uçakları, uçağının kanat yuvalarını otomatik doldurur (normal uçaklarda 2, Uçan Kale’de 4 yuva: sağda ve solda birer, sağ üstte ve sol üstte birer).\n\nHer kanat uçağının türüne göre sabit, kendine ait bir canı vardır; üst türler daha dayanıklıdır. Can çubuğu gösterilmez. Canı bitince patlar ve stoktan düşer, kısa süre sonra yerine stoktan yenisi gelir. Uçağın düşerse sahadaki bütün kanat uçakları da onunla birlikte yok olur!\n\nKanat uçağı türlerini Hangar’dan satın alıp değiştirebilirsin: Makineli (düz atış) / Yelpaze (üç yönlü) / Füzeli (otomatik kilitlenme) / Lazerli (yaklaşık 4 saniyede bir 1 saniye ateş eder, düşman mermilerini engeller) / Şimşekli (zincirleme şimşek, en fazla 3 düşman) / Zırh Delici (tüm düşmanları delip geçen ağır mermi).\nHangi uçağı kullanırsan kullan, kanat uçaklarının mermileri hep kendi renginde kalır.</string>
+    <string name="help_hangar_title">🛩 Hangar</string>
+    <string name="help_hangar_body">Satın alabileceğin 7 uçak var (ilk 4 uçak jetonla, son 3 uçak elmasla). Pahalı olan daha güçlüdür (maks. canları da farklıdır) ve her birinin kendine özgü atışları vardır:\n· Şahin (başlangıç) — dengeli düz ve çapraz atış.\n· Kızıl Alev — dar aralıklı çoklu makineli top, çok yüksek atış hızı.\n· Yıldırım — ağır manyetik top: az atar, can yakar (atış başına hasar x2, delmez).\n· Hayalet — geniş yelpaze atış, kalabalıkları temizlemekte birebir.\n· Galaktik Amiral — geniş mermi duvarı + yanlardan çapraz atış.\n· Uçan Kale — sıra sıra ağır mermi (hasar x2) + çok sayıda güdümlü füze (en üst ateş seviyesinde 4), 4 kanat yuvası.\n· Yok Edici — tüm düşmanları delip geçen dalga topu (hasar x2).\nUçak ve kanat uçağı değişikliği yeni oyunda veya ikmal istasyonunda geçerli olur. Uçak değiştirince can yüzdesi korunur. Kayıtlı oyuna devam edersen çıktığın andaki canınla başlarsın.</string>
+    <string name="help_life_title">❤️ Can ve canlanma</string>
+    <string name="help_life_body" formatted="false">Uçağının belirli bir canı vardır (temel değer uçağa göre değişir, “Güçlendirilmiş Zırh” üst sınırı artırır):\n· Normal düşman mermisi: maks. canın %10-25’i.\n· Boss mermisi: maks. canın %20-50’si.\n· Bossun delici lazeri (nihai saldırı): Değdiği anda bütün canın gider!\n· Düşmana çarpma: yaklaşık %20-30 (bossa çarparsan %50; patlamakta olan enkaz zarar vermez).\nBu oranlar 100 canı olan başlangıç uçağına göredir. Maks. canın arttıkça kaybettiğin oran küçülür: Son seviye zırh seni yaklaşık %20, en güçlü uçak yaklaşık %40 daha dayanıklı yapar.\n\nUçağın düşünce yaklaşık 1,5 saniyelik bir patlama olur, duman dağılınca canlanma ekranı açılır. Elmasla canlanabilirsin; bir oyunda en fazla 4 kez, artan bedelle: 20 → 40 → 80 → 160 elmas. Tam canla dönersin ve 3 saniye yenilmez olursun. İstersen vazgeçip doğrudan sonuçlara geçebilirsin. Kullandığın canlanma sayısı oyunla birlikte kaydedilir. Canlanma ekranındayken çıkarsan oyuna devam ettiğinde yine o ekrana dönersin.</string>
+    <string name="help_money_title">💰 Jeton, elmas ve geliştirme</string>
+    <string name="help_money_body" formatted="false">Düşürdüğün düşmanlardan üç tür jeton çıkar: bronz = 1 (her zaman) / gümüş = 10 (%50) / altın = 100 (%30). Bosslardan her zaman bol jeton düşer. Mıknatıs alanına giren jeton mutlaka senin olur.\n\n[Elmas] Değerli para birimi (3-6 dalgada bir mutlaka 10-20 tane düşer). Kullanıldığı yerler:\n· “Yeni Oyun” düğmesinden sonra açılan “Savaş Hazırlığı” — elmasla geliştirme al: Başlangıç Ateş Gücü / Güçlendirilmiş Zırh / Bomba Askısı / Jeton Mıknatısı (30 elmastan başlar, giderek artar; her oyunda sıfırlanır; “Yeniden Başlat” da seni buraya getirir).\n· Uçağını canlandırmak.\n\n[Jeton] Oyun sırasında, yalnızca ikmal istasyonunda harcanır (aşağıya bak). Zorluk, jeton kazancını etkiler: Kolay -%20, Zor +%30.</string>
+    <string name="help_combo_title">🔥 Kombo</string>
+    <string name="help_combo_body">Düşmanları art arda düşürerek kombo yap, skor çarpanını yükselt:\n· 8 kombo → x1.5\n· 20 kombo → x2\n· 40 kombo → x3\n3 saniye boyunca düşman düşüremezsen veya vurulursan kombo sıfırlanır.</string>
+    <string name="help_enemies_title">👾 Düşman rehberi</string>
+    <string name="help_enemies_body">· Küçük kırmızı uçak — hızla dalışa geçer; ileri dalgalarda nişan alarak ateş eder.\n· Camgöbeği filo uçağı — gruplar hâlinde yanlardan kavis çizerek saldırır.\n· Sarı kamikaze — önce kilitlenir (kırmızı uyarı çizgisi), sonra son hızla üstüne gelir. Hemen kaç!\n· Orta boy turuncu uçak — sana nişan alarak ateş eder.\n· Büyük mor uçak — üç yönlü yelpaze atış, canı bol.\n· Zeytin yeşili mayıncı (8. dalgadan itibaren) — ekranı boydan boya geçip havada asılı mayınlar bırakır; süresi dolan mayın şarapnel saçarak patlar.\n· Turkuaz kalkanlı uçak (12. dalgadan itibaren) — hasar verebilmek için önce enerji kalkanını kırman gerekir.\n· Mini boss (5/15/25… dalgalar) — tek can çubuğu. Her bossun görünüşü, adı ve atışları farklıdır, çıkış sıraları her oyunda karıştırılır.\n· Büyük boss (10/20/30… dalgalar) — kırmızı can çubuğunun üstünde mavi çubuk vardır. Önce maviyi bitir (1. aşama), altından kırmızı çıkar → boss ortaya dönüp 2. aşamaya geçer (dikenler çıkarır, hızlanır, nihai saldırıyı daha sık yapar, çift sarmal atış ekler).\n\nTüm bosslar: Gelişlerini iki uyarı sesi haber verir. Sahneye girerken boss da sen de yenilmezsiniz (kalan mermiler içinden geçip gider), az sonra savaş başlar. Boss orta bölgede dolanarak saldırır, düzenli aralıklarla güç toplayıp (kırmızı uyarı çizgisi) delici lazer atar — değerse ölürsün, mutlaka yana kaç! Boss yenilince patlar, ikmal istasyonu kısa süre sonra gelir.</string>
+    <string name="help_skill_title">⚡ S yetenekleri</string>
+    <string name="help_skill_body">Her uçağın kendine özgü bir S yeteneği vardır (sağ alttaki düğme). Etkinken normal atışlarının yerini güçlü bir saldırı alır (normal hasarın yaklaşık 5 katı, Hayalet’in klonlarında 2 katı; ikmal istasyonundaki “Silah hasarı” geliştirmesi bunu da güçlendirir). Yetenek sürerken uçağın ve kanat uçakların yenilmezdir.\nBaşlangıçta 6 saniye sürer, ikmal istasyonunda uzatılabilir: 6→8→10→12→14→16→20 saniye (her adım daha pahalıdır).\n3-6 dalgada bir mutlaka yetenek düşer (ekranda en fazla 2 tane bekler). İkmal istasyonundan da satın alabilirsin. En fazla 5 tane taşıyabilirsin.\n\n· Şahin · Kilitli Av — ekrandaki her düşmanın peşine düşen güdümlü tüy bıçakları aralıksız fırlatır.\n· Kızıl Alev · Lav Püskürtüsü — burundan çıkan alev konisi ekranın yarısını kaplar ve düşmanları sürekli yakar.\n· Yıldırım · Şimşek Fırtınası — mermi yerine tüm düşmanlar arasında durmadan sıçrayan zincirleme şimşekler.\n· Hayalet · Hayalet Klonlar — iki yanında birer kopyan belirir (kanat uçakları daha dışa açılır), üçünüz aynı anda ateş edersiniz.\n· Galaktik Amiral · Yıldız Yağmuru — ekranı boydan boya kaplayan mermi duvarı.\n· Yok Edici · Yok Edici Işın — burundan çıkan, her şeyi delip geçen dev lazer.\n· Uçan Kale · Halı Bombardımanı — 8×3 düzeninde saniyede 24 güdümlü füze; düştüğü yerde alan hasarı verir.\n\nAyrıca: En üst ateş seviyesinde P alırsan 6 saniyelik Aşırı Güç başlar. Ana top ve kanat uçakları iki kat (2x) hasar verir, daha hızlı ateş eder (bu sırada Lazerli kanat uçakları kesintisiz ateş eder, Şimşekli olanlar daha sık çarpar).</string>
+    <string name="help_shop_title">🚢 İkmal istasyonu (uçak gemisi)</string>
+    <string name="help_shop_body" formatted="false">Dost uçak gemisi 80. dalgaya kadar 10 dalgada bir, sonrasında 5 dalgada bir gelir. İkmal için uçağınla geminin ışık halkasına gir. 8 saniye içinde girmezsen veya “Savaşa Devam” düğmesine dokunursan gemi ayrılır.\n\nBurada oyunda kazandığın jetonları harcarsın (hepsi hemen etkili olur):\n· Bomba gücü (20. dalgada açılır, sınırsız)\n· Kanat uçağı +2 (fiyat, stokun arttıkça yükselir, kayıp verdikçe düşer)\n· S satın alma (5 tane olunca MAX yazar; kullandıkça fiyat düşer)\n· S süresi (6→20 saniye)\n· Silah hasarı (sınırsız, seviye başına +%10)\n· Onarım (fiyat eksik cana göredir: canın azaldıkça pahalanır, can doluyken kullanılamaz)\n· Hangar / elmas takası / temel ikmal (elmasla anında güçlendirme)</string>
+    <string name="help_difficulty_title">📈 Artan zorluk</string>
+    <string name="help_difficulty_body">Her dalgada düşmanların ve bossların canı biraz daha artar, mermileri de hızlanır (bir sınıra kadar). Daha ileri gitmek için geliştirmeleri, kanat uçaklarını ve bombaları akıllıca kullan.</string>
+    <string name="help_save_title">💾 İlerleme ve kayıt</string>
+    <string name="help_save_body">Oyun her dalganın başında otomatik kaydedilir; duraklatma menüsünde “Kaydet ve Çık” seçince veya başka bir uygulamaya geçince de kaydedilir.\nKayıt varsa ana menüde “Devam Et” düğmesi çıkar ve kaydedilen dalgadan sürdürürsün.\nOyun bitince kayıt silinir, skorun otomatik olarak en yüksek skorlar listesine eklenir (ilk 10).</string>
+</resources>

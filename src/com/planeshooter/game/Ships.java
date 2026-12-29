@@ -1,10 +1,12 @@
 package com.planeshooter.game;
 
-/** 战机与僚机类型定义表(机库购买 + 游戏内属性共用)。 */
+/** 战机与僚机类型定义表(机库购买 + 游戏内属性共用)。名称为文字资源编号,用 Lang.text 取当前语言。 */
 public final class Ships {
 
     // ---- 战机(7 架;前 4 金币购买,后 3 钻石购买)----
-    public static final String[] NAMES = {"苍隼", "赤焰", "雷霆", "幽灵", "星河旗舰", "湮灭者", "堡垒轰炸机"};
+    public static final int[] NAMES = {
+            R.string.ship_falcon, R.string.ship_flame, R.string.ship_thunder, R.string.ship_phantom,
+            R.string.ship_flagship, R.string.ship_annihilator, R.string.ship_fortress};
     // 价格:0-3 为金币数;4-6 为钻石数
     public static final long[] PRICES = {0, 3000, 8000, 15000, 100, 200, 300};
     public static final boolean[] DIAMOND = {false, false, false, false, true, true, true};
@@ -16,40 +18,36 @@ public final class Ships {
     public static final int[] TOP = {0xFF80D8FF, 0xFFFF8A80, 0xFFFFE57F, 0xFFB39DDB, 0xFF8C9EFF, 0xFFEA80FC, 0xFFA5D6A7};
     public static final int[] BOT = {0xFF1565C0, 0xFFC62828, 0xFFF9A825, 0xFF4527A0, 0xFF283593, 0xFF4A148C, 0xFF2E7D32};
 
-    public static String shipDesc(int i) {
-        String extra = i == 5 ? " · 贯穿波动炮" : (i == 6 ? " · 重型轰炸机" : "");
-        return "攻 " + ATK[i] + " · 生命 " + HP[i] + " · 僚机位 " + SLOTS[i] + extra;
-    }
+    // 机库里的一句话介绍
+    public static final int[] DESCS = {
+            R.string.ship_falcon_desc, R.string.ship_flame_desc, R.string.ship_thunder_desc, R.string.ship_phantom_desc,
+            R.string.ship_flagship_desc, R.string.ship_annihilator_desc, R.string.ship_fortress_desc};
 
     // ---- 战机专属技能(S 技能,激活 8 秒;v4.2 各机独特机制)----
-    public static final String[] SHIP_SKILL = {
-            "锁定猎杀", "熔火喷流", "雷暴过载", "幻影分身", "星海弹幕", "湮灭射线", "饱和轰炸"};
+    public static final int[] SHIP_SKILL = {
+            R.string.skill_falcon, R.string.skill_flame, R.string.skill_thunder, R.string.skill_phantom,
+            R.string.skill_flagship, R.string.skill_annihilator, R.string.skill_fortress};
+    public static final int[] SKILL_DESCS = {
+            R.string.skill_falcon_desc, R.string.skill_flame_desc, R.string.skill_thunder_desc, R.string.skill_phantom_desc,
+            R.string.skill_flagship_desc, R.string.skill_annihilator_desc, R.string.skill_fortress_desc};
 
     // ---- Boss 名号(每类至少 10 个)----
-    public static final String[] BOSS_SMALL = {
-            "赤蜂", "毒蝎", "幽冥", "铁颚", "狂鲨", "噬星者", "暗影", "血隼", "蝗将", "裂空"};
-    public static final String[] BOSS_BIG = {
-            "灭世巨像", "深渊领主", "苍穹霸主", "炼狱魔王", "虚空母舰",
-            "雷霆战神", "死亡使者", "星海泰坦", "末日审判", "湮灭之王"};
-
-    /** 按波数取 Boss 名号(5/15/25… 小;10/20/30… 大)。 */
-    public static String bossName(int wave) {
-        boolean big = wave % 10 == 0;
-        int idx = big ? (wave / 10 - 1) : ((wave - 5) / 10);
-        idx = ((idx % 10) + 10) % 10;
-        return big ? BOSS_BIG[idx] : BOSS_SMALL[idx];
-    }
+    public static final int[] BOSS_SMALL = {
+            R.string.boss_small_0, R.string.boss_small_1, R.string.boss_small_2, R.string.boss_small_3,
+            R.string.boss_small_4, R.string.boss_small_5, R.string.boss_small_6, R.string.boss_small_7,
+            R.string.boss_small_8, R.string.boss_small_9};
+    public static final int[] BOSS_BIG = {
+            R.string.boss_big_0, R.string.boss_big_1, R.string.boss_big_2, R.string.boss_big_3,
+            R.string.boss_big_4, R.string.boss_big_5, R.string.boss_big_6, R.string.boss_big_7,
+            R.string.boss_big_8, R.string.boss_big_9};
 
     // ---- 僚机类型(6 种)----
-    public static final String[] WING_NAMES = {"机炮僚机", "散射僚机", "导弹僚机", "光束僚机", "电弧僚机", "穿甲僚机"};
-    public static final String[] WING_DESCS = {
-            "直射机炮,稳定输出",
-            "三向散射,覆盖更广",
-            "追踪导弹,自动锁敌",
-            "每隔约 4 秒喷射 1 秒激光,可抵挡敌方子弹",
-            "链式闪电,自动跳劈最多 3 个敌人",
-            "重型穿甲炮,完全贯穿所有敌机(伤害 x2)",
-    };
+    public static final int[] WING_NAMES = {
+            R.string.wing_gun, R.string.wing_spread, R.string.wing_missile,
+            R.string.wing_beam, R.string.wing_arc, R.string.wing_piercer};
+    public static final int[] WING_DESCS = {
+            R.string.wing_gun_desc, R.string.wing_spread_desc, R.string.wing_missile_desc,
+            R.string.wing_beam_desc, R.string.wing_arc_desc, R.string.wing_piercer_desc};
     // 价格:0-2 为金币数;3-5 为钻石数
     public static final long[] WING_PRICES = {0, 2000, 6000, 80, 120, 200};
     public static final boolean[] WING_DIAMOND = {false, false, false, true, true, true};

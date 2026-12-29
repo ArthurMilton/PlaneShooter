@@ -1,222 +1,343 @@
 package com.planeshooter.game;
 
-import android.app.Activity;
-import android.graphics.Color;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
-import java.util.Locale;
+/** 机库:先看后买。上方大图和数值对比,下方缩略图切换,底部一个购买/装备按钮。 */
+public class HangarActivity extends LocalizedActivity {
 
-/** 机库:购买/切换战机与僚机类型。 */
-public class HangarActivity extends Activity {
+    private static final int SHIP_COLS = 4, WING_COLS = 3;
 
-    private TextView coinText;
-    private LinearLayout shipCol, wingCol;
+    private boolean ships = true;       // 当前标签:战机 / 僚机
+    private int shipView, wingView;     // 正在查看的型号(不一定拥有)
+
+    private Preview preview;
+    private TextView name, desc, skillName, skillDesc;
+    private View skillPanel, attackRow, slotRow;
+    private final TextView[] values = new TextView[2], deltas = new TextView[2];
+    private final UiUtil.CompareBar[] bars = new UiUtil.CompareBar[2];
+    private LinearLayout slots, grid;
+    private FrameLayout action;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        UiUtil.applyImmersive(this);
+        shipView = Prefs.getSelectedShip(this);
+        wingView = Prefs.getSelectedWing(this);
 
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(UiUtil.C_BG);
-        scroll.setFillViewport(true);
+        action = new FrameLayout(this);
+        LinearLayout col = page(t(R.string.hangar_title), true, action);
 
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        int pad = UiUtil.dp(this, 24);
-        col.setPadding(pad, UiUtil.dp(this, 48), pad, pad);
-        scroll.addView(col);
+        col.addView(UiUtil.segmented(this, new String[]{t(R.string.tab_ships), t(R.string.tab_wings)}, 0, i -> {
+            ships = i == 0;
+            refresh();
+        }), UiUtil.rowLp(this, 0));
 
-        TextView title = UiUtil.makeText(this, "机 库", 30, 0xFF8C9EFF, true);
-        col.addView(title, vlp(0));
+        preview = new Preview(this);
+        preview.setMinimumHeight(UiUtil.dp(this, 170));
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1);
+        plp.topMargin = UiUtil.dp(this, 8);
+        col.addView(preview, plp);
 
-        coinText = UiUtil.makeText(this, "", 18, UiUtil.C_GOLD, true);
-        col.addView(coinText, vlp(10));
+        name = new UiUtil.FitText(this, "", 28, TypedValue.COMPLEX_UNIT_SP, Art.INK, Art.HEAD);
+        name.setGravity(Gravity.START);
+        col.addView(name, UiUtil.rowLp(this, 8));
+        desc = UiUtil.startText(this, "", 14, Art.SUB, false);
+        col.addView(desc, UiUtil.rowLp(this, 0));
 
-        col.addView(sectionLabel("战机(前 4 架金币购买,后 3 架钻石购买)"), vlp(20));
-        shipCol = new LinearLayout(this);
-        shipCol.setOrientation(LinearLayout.VERTICAL);
-        col.addView(shipCol, vlp(8));
+        String[] labels = {t(R.string.stat_attack), t(R.string.stat_hp), t(R.string.stat_slots)};
+        int labelW = labelWidth(labels);
+        attackRow = statRow(0, labels[0], labelW);
+        col.addView(attackRow, UiUtil.rowLp(this, 8));
+        col.addView(statRow(1, labels[1], labelW), UiUtil.rowLp(this, 4));
+        LinearLayout slotLine = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        slotLine.addView(UiUtil.startText(this, labels[2], 14, Art.SUB, true), fixed(labelW));
+        slots = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        slotLine.addView(slots);
+        slotRow = slotLine;
+        col.addView(slotRow, UiUtil.rowLp(this, 4));
 
-        col.addView(sectionLabel("僚机类型(前 3 种金币,后 3 种钻石;击坠掉 W 部署)"), vlp(24));
-        wingCol = new LinearLayout(this);
-        wingCol.setOrientation(LinearLayout.VERTICAL);
-        col.addView(wingCol, vlp(8));
+        LinearLayout skill = UiUtil.panel(this, LinearLayout.VERTICAL);
+        skillName = UiUtil.startText(this, "", 16, Art.INK, true);
+        UiUtil.startIcon(skillName, Art.I_SKILL, Art.SKILL, 9, 8);
+        skillDesc = UiUtil.startText(this, "", 13, Art.SUB, false);
+        skill.addView(skillName);
+        skill.addView(skillDesc, UiUtil.rowLp(this, 3));
+        skillPanel = skill;
+        col.addView(skillPanel, UiUtil.rowLp(this, 10));
 
-        TextView hint = UiUtil.makeText(this,
-                "切换战机/僚机类型对「新游戏」生效;僚机血量为主机上限的 80%。",
-                13, 0x9990A4AE, false);
-        col.addView(hint, vlp(14));
-
-        Button exch = UiUtil.makeButton(this, "兑换:20 钻 → 10000 金", 0xFF26A69A);
-        LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(
-                UiUtil.dp(this, 280), LinearLayout.LayoutParams.WRAP_CONTENT);
-        elp.topMargin = UiUtil.dp(this, 18);
-        elp.gravity = Gravity.CENTER_HORIZONTAL;
-        exch.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (Prefs.getDiamonds(HangarActivity.this) >= 20) {
-                    Prefs.addDiamonds(HangarActivity.this, -20);
-                    Prefs.addCoins(HangarActivity.this, 10000);
-                    SoundManager.get(HangarActivity.this).play(SoundManager.POWERUP);
-                    refresh();
-                } else {
-                    SoundManager.get(HangarActivity.this).play(SoundManager.CLICK);
-                }
-            }
-        });
-        col.addView(exch, elp);
-
-        Button back = UiUtil.makeButton(this, "返 回", UiUtil.C_PRIMARY);
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
-                UiUtil.dp(this, 220), LinearLayout.LayoutParams.WRAP_CONTENT);
-        blp.topMargin = UiUtil.dp(this, 14);
-        blp.gravity = Gravity.CENTER_HORIZONTAL;
-        back.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                SoundManager.get(HangarActivity.this).play(SoundManager.CLICK);
-                finish();
-            }
-        });
-        col.addView(back, blp);
-
-        setContentView(scroll);
+        grid = UiUtil.box(this, LinearLayout.VERTICAL);
+        col.addView(grid, UiUtil.rowLp(this, 4));
+        col.addView(UiUtil.startText(this, t(R.string.hangar_hint), 12, Art.MUTED, false), UiUtil.rowLp(this, 10));
         refresh();
     }
 
-    private LinearLayout.LayoutParams vlp(int topDp) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        p.topMargin = UiUtil.dp(this, topDp);
-        return p;
+    // ================= 搭建 =================
+
+    private int labelWidth(String[] labels) {
+        Paint p = new Paint();
+        p.setTypeface(Typeface.DEFAULT_BOLD);
+        p.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14, getResources().getDisplayMetrics()));
+        float w = 0;
+        for (String s : labels) w = Math.max(w, p.measureText(s));
+        return (int) Math.min(w + UiUtil.dp(this, 14), getResources().getDisplayMetrics().widthPixels * .36f);
     }
 
-    private TextView sectionLabel(String text) {
-        TextView t = UiUtil.makeText(this, text, 14, 0xFF607D8B, true);
-        t.setGravity(Gravity.START);
-        return t;
+    private LinearLayout.LayoutParams fixed(int width) {
+        return new LinearLayout.LayoutParams(width, LinearLayout.LayoutParams.WRAP_CONTENT);
     }
 
-    private void refresh() {
-        coinText.setText(String.format(Locale.getDefault(), "金币:%,d    钻石:%,d",
-                Prefs.getCoins(this), Prefs.getDiamonds(this)));
-        shipCol.removeAllViews();
-        for (int i = 0; i < Ships.NAMES.length; i++) {
-            shipCol.addView(makeRow(true, i), vlp(10));
-        }
-        wingCol.removeAllViews();
-        for (int i = 0; i < Ships.WING_NAMES.length; i++) {
-            wingCol.addView(makeRow(false, i), vlp(10));
-        }
-    }
-
-    private View makeRow(final boolean isShip, final int idx) {
-        LinearLayout row = new LinearLayout(this);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        int p = UiUtil.dp(this, 13);
-        row.setPadding(p, p, p, p);
-
-        boolean owned = isShip ? Prefs.isShipOwned(this, idx) : Prefs.isWingOwned(this, idx);
-        boolean selected = idx == (isShip ? Prefs.getSelectedShip(this) : Prefs.getSelectedWing(this));
-        final long price = isShip ? Ships.PRICES[idx] : Ships.WING_PRICES[idx];
-        final boolean diamond = isShip ? Ships.DIAMOND[idx] : Ships.WING_DIAMOND[idx];
-        long bank = diamond ? Prefs.getDiamonds(this) : Prefs.getCoins(this);
-        int accent = isShip ? Ships.TOP[idx] : Ships.WING_COLORS[idx];
-
-        GradientDrawable bg = new GradientDrawable();
-        bg.setColor(selected ? 0x2200E676 : 0x14FFFFFF);
-        bg.setCornerRadius(UiUtil.dp(this, 12));
-        bg.setStroke(UiUtil.dp(this, selected ? 2 : 1), selected ? UiUtil.C_ACCENT : 0x33FFFFFF);
-        row.setBackground(bg);
-
-        LinearLayout info = new LinearLayout(this);
-        info.setOrientation(LinearLayout.VERTICAL);
-        info.setLayoutParams(new LinearLayout.LayoutParams(0,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-
-        TextView name = new TextView(this);
-        name.setText((isShip ? Ships.NAMES[idx] : Ships.WING_NAMES[idx]) + (selected ? "(使用中)" : ""));
-        name.setTextSize(16);
-        name.setTextColor(accent);
-        name.setTypeface(Typeface.DEFAULT_BOLD);
-        info.addView(name);
-
-        TextView desc = new TextView(this);
-        desc.setText(isShip ? Ships.shipDesc(idx) : Ships.WING_DESCS[idx]);
-        desc.setTextSize(13);
-        desc.setTextColor(0xFF90A4AE);
-        info.addView(desc);
-        row.addView(info);
-
-        Button btn = new Button(this);
-        btn.setAllCaps(false);
-        btn.setTextSize(14);
-        btn.setTypeface(Typeface.DEFAULT_BOLD);
-        GradientDrawable bbg = new GradientDrawable();
-        bbg.setCornerRadius(UiUtil.dp(this, 10));
-        if (selected) {
-            btn.setText("已装备");
-            btn.setTextColor(0xFF80CBC4);
-            bbg.setColor(0x2200E676);
-            btn.setEnabled(false);
-        } else if (owned) {
-            btn.setText("装 备");
-            btn.setTextColor(Color.WHITE);
-            bbg.setColor(0xCC1565C0);
-            btn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    if (isShip) Prefs.setSelectedShip(HangarActivity.this, idx);
-                    else Prefs.setSelectedWing(HangarActivity.this, idx);
-                    SoundManager.get(HangarActivity.this).play(SoundManager.CLICK);
-                    refresh();
-                }
-            });
-        } else {
-            boolean afford = bank >= price;
-            btn.setText(String.format(Locale.getDefault(), "%,d %s", price, diamond ? "钻石" : "金币"));
-            btn.setTextColor(afford ? Color.WHITE : 0xFF78909C);
-            bbg.setColor(afford ? (diamond ? 0xCC1565C0 : 0xCC2E7D32) : 0x22FFFFFF);
-            btn.setEnabled(afford);
-            btn.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    long have = diamond ? Prefs.getDiamonds(HangarActivity.this) : Prefs.getCoins(HangarActivity.this);
-                    if (have < price) return;
-                    if (diamond) Prefs.addDiamonds(HangarActivity.this, -price);
-                    else Prefs.addCoins(HangarActivity.this, -price);
-                    if (isShip) {
-                        Prefs.ownShip(HangarActivity.this, idx);
-                        Prefs.setSelectedShip(HangarActivity.this, idx);
-                    } else {
-                        Prefs.ownWing(HangarActivity.this, idx);
-                        Prefs.setSelectedWing(HangarActivity.this, idx);
-                    }
-                    SoundManager.get(HangarActivity.this).play(SoundManager.POWERUP);
-                    refresh();
-                }
-            });
-        }
-        btn.setBackground(bbg);
-        btn.setPadding(UiUtil.dp(this, 14), UiUtil.dp(this, 8), UiUtil.dp(this, 14), UiUtil.dp(this, 8));
-        row.addView(btn);
+    private View statRow(int i, String label, int labelW) {
+        LinearLayout row = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        row.addView(UiUtil.startText(this, label, 14, Art.SUB, true), fixed(labelW));
+        bars[i] = new UiUtil.CompareBar(this);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(0, UiUtil.dp(this, 12), 1);
+        row.addView(bars[i], blp);
+        values[i] = number(Art.INK);
+        deltas[i] = number(Art.GREEN);
+        row.addView(values[i], fixed(UiUtil.dp(this, 44)));
+        row.addView(deltas[i], fixed(UiUtil.dp(this, 44)));
         return row;
     }
 
+    private TextView number(int color) {
+        TextView t = UiUtil.makeText(this, "", 16, color, true);
+        t.setTypeface(Art.NUM);
+        t.setTextDirection(View.TEXT_DIRECTION_LTR);      // 从右往左的语言里正负号也在数字前面
+        t.setGravity(getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                ? Gravity.LEFT : Gravity.RIGHT);
+        t.setSingleLine(true);
+        return t;
+    }
+
+    // ================= 刷新 =================
+
     @Override
-    protected void onResume() {
-        super.onResume();
-        UiUtil.applyImmersive(this);
+    void refresh() {
+        super.refresh();
+        int idx = ships ? shipView : wingView;
+        int using = ships ? Prefs.getSelectedShip(this) : Prefs.getSelectedWing(this);
+        preview.show(ships, shipView, wingView);
+        name.setText(t(ships ? Ships.NAMES[idx] : Ships.WING_NAMES[idx]));
+        name.setTextColor(ships ? Ships.TOP[idx] : Ships.WING_COLORS[idx]);
+        desc.setText(t(ships ? Ships.DESCS[idx] : Ships.WING_DESCS[idx]));
+
+        if (ships) stat(0, Ships.ATK, idx, using);
+        stat(1, ships ? Ships.HP : Ships.WING_HP, idx, using);
+        attackRow.setVisibility(ships ? View.VISIBLE : View.GONE);
+        slotRow.setVisibility(ships ? View.VISIBLE : View.GONE);
+        skillPanel.setVisibility(ships ? View.VISIBLE : View.GONE);
+        if (ships) {
+            slots.removeAllViews();
+            for (int i = 0; i < 4; i++) {
+                View v = new View(this);
+                v.setBackground(new SlotDrawable(this, i < Ships.SLOTS[idx] ? Art.INK : 0xFF33424E));
+                slots.addView(v, new LinearLayout.LayoutParams(UiUtil.dp(this, 26), UiUtil.dp(this, 22)));
+            }
+            slotRow.setContentDescription(t(R.string.stat_slots) + " " + Ships.SLOTS[idx]);
+            skillName.setText(t(Ships.SHIP_SKILL[idx]));
+            skillDesc.setText(t(Ships.SKILL_DESCS[idx]));
+        }
+        buildGrid(idx, using);
+        buildAction(idx, using);
+    }
+
+    private void stat(int i, int[] table, int idx, int using) {
+        float max = 0;
+        for (int v : table) max = Math.max(max, v);
+        bars[i].set(table[idx] / max, table[using] / max);
+        values[i].setText(String.valueOf(table[idx]));
+        int d = table[idx] - table[using];
+        deltas[i].setText(d == 0 ? "" : (d > 0 ? "+" : "-") + Math.abs(d));
+        deltas[i].setTextColor(d > 0 ? Art.GREEN : Art.RED);
+    }
+
+    private void buildGrid(int idx, int using) {
+        grid.removeAllViews();
+        int count = ships ? Ships.NAMES.length : Ships.WING_NAMES.length;
+        int cols = ships ? SHIP_COLS : WING_COLS, owned = 0;
+        LinearLayout row = null;
+        for (int i = 0; i < count; i++) {
+            if (i % cols == 0) grid.addView(row = UiUtil.box(this, LinearLayout.HORIZONTAL), UiUtil.rowLp(this, 7));
+            if (owned(i)) owned++;
+            row.addView(thumb(i, i == idx, i == using), UiUtil.fillLp(this, i % cols == 0 ? 0 : 7));
+        }
+        if (ships) {
+            TextView total = UiUtil.makeText(this, t(R.string.owned_count, owned + "/" + count), 13, Art.SUB, true);
+            row.addView(total, UiUtil.fillLp(this, 7));
+        }
+    }
+
+    private View thumb(final int i, boolean viewing, boolean using) {
+        LinearLayout cell = UiUtil.box(this, LinearLayout.VERTICAL);
+        cell.setGravity(Gravity.CENTER_HORIZONTAL);
+        cell.setPadding(UiUtil.dp(this, 3), UiUtil.dp(this, 6), UiUtil.dp(this, 3), UiUtil.dp(this, 6));
+        cell.setBackground(UiUtil.pressable(this, viewing ? Art.RAISED : Art.PANEL, Art.RAISED,
+                viewing ? Art.YELLOW : Art.LINE, 8));
+        View pic = new View(this);
+        pic.setBackground(new ModelDrawable(ships, i));
+        cell.addView(pic, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiUtil.dp(this, 48)));
+
+        TextView label;
+        if (using || owned(i)) {
+            label = new UiUtil.FitText(this, t(using ? R.string.in_use : R.string.owned), 13,
+                    TypedValue.COMPLEX_UNIT_SP, using ? Art.GREEN : Art.SUB, Art.BOLD);
+        } else {
+            label = priceText(i, 14, Art.INK);
+        }
+        LinearLayout.LayoutParams llp = fixed(LinearLayout.LayoutParams.WRAP_CONTENT);
+        llp.topMargin = UiUtil.dp(this, 3);
+        cell.addView(label, llp);
+        cell.setContentDescription(t(ships ? Ships.NAMES[i] : Ships.WING_NAMES[i]) + ", " + label.getText());
+        UiUtil.onClick(cell, () -> {
+            if (ships) shipView = i;
+            else wingView = i;
+            refresh();
+        });
+        return cell;
+    }
+
+    private TextView priceText(int i, float sp, int color) {
+        TextView t = new UiUtil.FitText(this, Lang.number(price(i)), sp, TypedValue.COMPLEX_UNIT_SP, color, Art.NUM);
+        UiUtil.startIcon(t, diamond(i) ? Art.I_DIAMOND : Art.I_COIN, diamond(i) ? Art.DIAMOND : Art.COIN, sp * .43f, 4);
+        return t;
+    }
+
+    /** 底部按钮:使用中 / 装备 / 购买并装备 / 还差多少。 */
+    private void buildAction(final int idx, int using) {
+        action.removeAllViews();
+        TextView b;
+        long missing = price(idx) - bank(idx);
+        if (idx == using) {
+            b = UiUtil.makeButton(this, t(R.string.in_use), UiUtil.NORMAL);
+            b.setBackground(new UiUtil.CutDrawable(this, Art.DIM, Art.LINE, 14));
+            b.setTextColor(Art.GREEN);
+        } else if (owned(idx)) {
+            b = UiUtil.makeButton(this, t(R.string.hangar_equip), UiUtil.PRIMARY);
+            UiUtil.onClick(b, () -> equip(idx));
+        } else if (missing > 0) {
+            b = UiUtil.makeButton(this, t(diamond(idx) ? R.string.need_diamonds : R.string.need_coins,
+                    Lang.number(missing)), UiUtil.NORMAL);
+            b.setBackground(new UiUtil.CutDrawable(this, Art.DIM, Art.LINE, 14));
+            b.setTextColor(Art.RED);
+        } else {
+            b = UiUtil.makeButton(this, "", UiUtil.PRIMARY);
+            b.setText(android.text.TextUtils.concat(t(R.string.buy_equip) + "  ", UiUtil.iconText(
+                    diamond(idx) ? Art.I_DIAMOND : Art.I_COIN, Art.ON_YELLOW, Lang.number(price(idx)))));
+            b.setContentDescription(t(R.string.buy_equip) + ", " + Lang.number(price(idx)));
+            UiUtil.onClick(b, () -> buy(idx));
+        }
+        b.setMinHeight(UiUtil.dp(this, 60));
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.WRAP_CONTENT);
+        action.addView(b, p);
+    }
+
+    // ================= 数据 =================
+
+    private boolean owned(int i) {
+        return ships ? Prefs.isShipOwned(this, i) : Prefs.isWingOwned(this, i);
+    }
+
+    private long price(int i) {
+        return ships ? Ships.PRICES[i] : Ships.WING_PRICES[i];
+    }
+
+    private boolean diamond(int i) {
+        return ships ? Ships.DIAMOND[i] : Ships.WING_DIAMOND[i];
+    }
+
+    private long bank(int i) {
+        return diamond(i) ? Prefs.getDiamonds(this) : Prefs.getCoins(this);
+    }
+
+    private void buy(int i) {
+        if (owned(i) || bank(i) < price(i)) return;
+        if (diamond(i)) Prefs.addDiamonds(this, -price(i));
+        else Prefs.addCoins(this, -price(i));
+        if (ships) Prefs.ownShip(this, i);
+        else Prefs.ownWing(this, i);
+        SoundManager.get(this).play(SoundManager.POWERUP);
+        equip(i);
+    }
+
+    private void equip(int i) {
+        if (ships) Prefs.setSelectedShip(this, i);
+        else Prefs.setSelectedWing(this, i);
+        refresh();
+    }
+
+    // ================= 图形 =================
+
+    /** 缩略图里的战机或僚机。 */
+    private static final class ModelDrawable extends UiUtil.Plain {
+        private final boolean ship;
+        private final int index;
+
+        ModelDrawable(boolean ship, int index) {
+            this.ship = ship;
+            this.index = index;
+        }
+
+        @Override
+        public void draw(Canvas c) {
+            float x = getBounds().exactCenterX(), y = getBounds().exactCenterY(), r = getBounds().height() * .48f;
+            if (ship) UiUtil.art().ship(c, index, x, y, Math.min(r, getBounds().width() * .43f), false);
+            else UiUtil.art().wing(c, x, y + r * .1f, r * .85f, Ships.WING_COLORS[index]);
+        }
+    }
+
+    private static final class SlotDrawable extends UiUtil.Plain {
+        private final int color;
+        private final float r;
+
+        SlotDrawable(Context c, int color) {
+            this.color = color;
+            r = UiUtil.dp(c, 9);
+        }
+
+        @Override
+        public void draw(Canvas c) {
+            UiUtil.art().wing(c, getBounds().exactCenterX(), getBounds().exactCenterY(), r, color);
+        }
+    }
+
+    /** 跑道上的大图。 */
+    private static final class Preview extends View {
+        private boolean ships;
+        private int ship, wing;
+
+        Preview(Context c) {
+            super(c);
+        }
+
+        void show(boolean ships, int ship, int wing) {
+            this.ships = ships;
+            this.ship = ship;
+            this.wing = wing;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas c) {
+            float w = getWidth(), h = getHeight(), cx = w / 2f;
+            if (w == 0 || h == 0) return;
+            float u = Math.min(w / 640f, h / 420f), t = android.os.SystemClock.uptimeMillis() / 1000f;
+            Art art = UiUtil.art();
+            float bottom = Math.min(w * .48f, 320 * u);
+            art.deck(c, cx, 4 * u, h, bottom * .53f, bottom, u, t * 90 * u);
+            if (ships) UiUtil.formation(c, art, ship, wing, cx, h * .5f, 150 * u, t);
+            else art.wing(c, cx, h * .5f, 100 * u, Ships.WING_COLORS[wing]);
+            postInvalidateOnAnimation();
+        }
     }
 }

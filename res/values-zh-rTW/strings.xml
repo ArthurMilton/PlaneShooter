@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">星河戰機</string>
+    <string name="title_main">星河戰機</string>
+    <string name="title_sub">PLANE SHOOTER</string>
+    <string name="splash_countdown">%1$s 秒後進入遊戲</string>
+    <string name="splash_skip">點擊螢幕跳過</string>
+
+    <!-- 通用 -->
+    <string name="back">返回</string>
+    <string name="ok">確定</string>
+    <string name="cancel">取消</string>
+    <string name="need_coins">還差 %1$s 金幣</string>
+    <string name="need_diamonds">還差 %1$s 鑽石</string>
+    <string name="exchange_title">兌換金幣</string>
+    <string name="exchange_message">%1$s 鑽石 → %2$s 金幣</string>
+    <string name="exchange_ok">兌換</string>
+    <string name="menu_best">歷史最高分:%1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">繼續遊戲</string>
+    <string name="menu_new">新遊戲</string>
+    <string name="menu_hangar">機庫</string>
+    <string name="menu_scores">最高分</string>
+    <string name="menu_settings">設定</string>
+    <string name="menu_help">說明</string>
+    <string name="newgame_title">開始新遊戲</string>
+    <string name="newgame_message">目前有尚未完成的遊戲進度，開始新遊戲將會清除該進度。確定要繼續嗎？</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">設定</string>
+    <string name="settings_language">語言</string>
+    <string name="language_system">跟隨系統</string>
+    <string name="settings_feedback">聲音與回饋</string>
+    <string name="settings_sound">遊戲音效</string>
+    <string name="settings_music">背景音樂</string>
+    <string name="settings_vibrate">震動回饋</string>
+    <string name="settings_difficulty">難度（新遊戲生效）</string>
+    <string name="difficulty_easy">簡單</string>
+    <string name="difficulty_normal">普通</string>
+    <string name="difficulty_hard">困難</string>
+    <string name="settings_control">操作方式（暫停選單中也可切換）</string>
+    <string name="control_relative">相對拖曳</string>
+    <string name="control_follow">跟隨手指</string>
+    <string name="settings_sensitivity">操作靈敏度（僅限相對拖曳模式）</string>
+    <string name="settings_hint">提示：手指在螢幕任意位置拖曳即可操控戰機，靈敏度越高，戰機移動越快。</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">機庫</string>
+    <string name="tab_ships">戰機</string>
+    <string name="tab_wings">僚機</string>
+    <string name="stat_attack">攻擊</string>
+    <string name="stat_hp">生命</string>
+    <string name="stat_slots">僚機位</string>
+    <string name="in_use">使用中</string>
+    <string name="owned">已有</string>
+    <string name="owned_count">已有 %1$s</string>
+    <string name="buy_equip">購買並裝備</string>
+    <string name="change">更換</string>
+    <string name="hangar_hint">切換戰機／僚機類型會在新遊戲或補給站中生效；僚機血量依種類固定，越貴越耐打。</string>
+    <string name="hangar_equip">裝備</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">攻 %1$s · 生命 %2$s · 僚機位 %3$s</string>
+    <string name="ship_falcon">蒼隼</string>
+    <string name="ship_flame">赤焰</string>
+    <string name="ship_thunder">雷霆</string>
+    <string name="ship_phantom">幽靈</string>
+    <string name="ship_flagship">星河旗艦</string>
+    <string name="ship_annihilator">湮滅者</string>
+    <string name="ship_fortress">堡壘轟炸機</string>
+    <string name="ship_falcon_desc">均衡直射＋高級斜射；</string>
+    <string name="ship_flame_desc">窄距多聯裝機砲，射速極快；</string>
+    <string name="ship_thunder_desc">重型磁軌砲，彈少而威力強（單發傷害 x2，不貫穿）；</string>
+    <string name="ship_phantom_desc">廣角扇形散射，清雜兵之王；</string>
+    <string name="ship_flagship_desc">寬幅彈幕牆＋側翼斜射；</string>
+    <string name="ship_annihilator_desc">貫穿波動砲，完全貫穿所有敵機（傷害 x2）</string>
+    <string name="ship_fortress_desc">重型彈幕橫排（傷害 x2）＋多發追蹤飛彈（滿火力 4 枚），4 個僚機位；</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">鎖定獵殺</string>
+    <string name="skill_flame">熔火噴流</string>
+    <string name="skill_thunder">雷暴過載</string>
+    <string name="skill_phantom">幻影分身</string>
+    <string name="skill_flagship">星海彈幕</string>
+    <string name="skill_annihilator">湮滅射線</string>
+    <string name="skill_fortress">飽和轟炸</string>
+    <string name="skill_falcon_desc">持續射出大量自動追蹤的羽刃，螢幕上每個敵人都會被追著打；</string>
+    <string name="skill_flame_desc">機首噴出半個螢幕的火焰錐，持續灼燒；</string>
+    <string name="skill_thunder_desc">不發射子彈，以連鎖閃電在全場敵人之間反覆跳躍攻擊；</string>
+    <string name="skill_phantom_desc">召喚兩個鏡像分身貼在兩側（僚機讓位到更外側），三機同步齊射；</string>
+    <string name="skill_flagship_desc">一整面全寬彈幕牆；</string>
+    <string name="skill_annihilator_desc">機首發射貫穿一切的巨型雷射光柱；</string>
+    <string name="skill_fortress_desc">每秒以 8×3 陣列齊射 24 枚追蹤飛彈，命中處範圍爆炸</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">機砲僚機</string>
+    <string name="wing_spread">散射僚機</string>
+    <string name="wing_missile">飛彈僚機</string>
+    <string name="wing_beam">光束僚機</string>
+    <string name="wing_arc">電弧僚機</string>
+    <string name="wing_piercer">穿甲僚機</string>
+    <string name="wing_gun_desc">直射機砲，穩定輸出</string>
+    <string name="wing_spread_desc">三向散射，覆蓋更廣</string>
+    <string name="wing_missile_desc">追蹤飛彈，自動鎖定敵機</string>
+    <string name="wing_beam_desc">每隔約 4 秒發射 1 秒雷射，可抵擋敵方子彈</string>
+    <string name="wing_arc_desc">連鎖閃電，自動跳躍攻擊最多 3 個敵人</string>
+    <string name="wing_piercer_desc">重型穿甲砲，完全貫穿所有敵機（傷害 x2）</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">赤蜂</string>
+    <string name="boss_small_1">毒蠍</string>
+    <string name="boss_small_2">幽冥</string>
+    <string name="boss_small_3">鐵顎</string>
+    <string name="boss_small_4">狂鯊</string>
+    <string name="boss_small_5">噬星者</string>
+    <string name="boss_small_6">暗影</string>
+    <string name="boss_small_7">血隼</string>
+    <string name="boss_small_8">蝗將</string>
+    <string name="boss_small_9">裂空</string>
+    <string name="boss_big_0">滅世巨像</string>
+    <string name="boss_big_1">深淵領主</string>
+    <string name="boss_big_2">蒼穹霸主</string>
+    <string name="boss_big_3">煉獄魔王</string>
+    <string name="boss_big_4">虛空母艦</string>
+    <string name="boss_big_5">雷霆戰神</string>
+    <string name="boss_big_6">死亡使者</string>
+    <string name="boss_big_7">星海泰坦</string>
+    <string name="boss_big_8">末日審判</string>
+    <string name="boss_big_9">湮滅之王</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">戰前準備</string>
+    <string name="prebattle_sub">每局開戰前用鑽石配置，僅本局有效，重新開始即歸零</string>
+    <string name="basic_title">基礎補給</string>
+    <string name="basic_sub">用鑽石現場強化（立即生效）</string>
+    <string name="prebattle_fight">出擊</string>
+    <string name="level_label">等級</string>
+    <string name="level_max">已滿級</string>
+    <string name="up_fire">初始火力</string>
+    <string name="up_fire_desc">開局火力等級 +1</string>
+    <string name="up_armor">強化裝甲</string>
+    <string name="up_armor_desc">生命值上限 +25</string>
+    <string name="up_bomb">炸彈掛載</string>
+    <string name="up_bomb_desc">開局炸彈 +1</string>
+    <string name="up_magnet">金幣磁鐵</string>
+    <string name="up_magnet_desc">擴大金幣／道具吸附範圍</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">武器傷害</string>
+    <string name="up_damage_desc" formatted="false">全部武器傷害 +10%，可無限強化</string>
+    <string name="up_damage_bonus">（傷害 +%1$s%%）</string>
+    <string name="upgrade_title">強化戰機</string>
+    <string name="upgrade_hint">在遊戲中擊墜敵機可獲得金幣，自動累計。強化對「新遊戲」生效。</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">最高分</string>
+    <string name="scores_clear">清除紀錄</string>
+    <string name="scores_clear_message">確定要清除所有最高分紀錄嗎？此操作無法復原。</string>
+    <string name="scores_clear_ok">清除</string>
+    <string name="scores_empty">尚無紀錄\n快去玩一局，創下你的紀錄！</string>
+    <string name="scores_score">分數</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">第 %1$s 波</string>
+    <string name="hud_combo">連擊</string>
+    <string name="hud_wings">僚機庫存 ×%1$s</string>
+    <string name="hud_overdrive">⚡ 暴走 %1$s秒</string>
+    <string name="hud_ult_charge">⚠ 必殺蓄力</string>
+    <string name="hud_warning">警告!</string>
+    <string name="hud_mini_boss">小BOSS</string>
+    <string name="hud_phase_two">二階段</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">鑽石 +%1$s</string>
+    <string name="pop_shield_break">破盾！</string>
+    <string name="pop_fire_up">火力提升！</string>
+    <string name="pop_overdrive">暴走!!</string>
+    <string name="pop_wing">僚機 +2</string>
+    <string name="pop_skill">技能 +1</string>
+    <string name="pop_bomb">炸彈 +1</string>
+    <string name="pop_shield">護盾啟動！</string>
+    <string name="pop_repair">維修 +%1$s</string>
+    <string name="pop_revive">復活！</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">已暫停</string>
+    <string name="pause_restart">重新開始</string>
+    <string name="help_title">說明</string>
+    <string name="pause_save_exit">儲存並離開</string>
+    <string name="pause_hint">操作方式切換後立即生效 · 離開時會自動儲存進度</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">駕駛戰機進入光圈接受補給</string>
+    <string name="shop_title">補給站</string>
+    <string name="shop_bomb">炸彈威力</string>
+    <string name="shop_unlock">20 波後解鎖</string>
+    <string name="shop_wing">購買僚機</string>
+    <string name="shop_skill">購買 S</string>
+    <string name="shop_duration">S 持續時間</string>
+    <string name="shop_continue">繼續戰鬥</string>
+    <string name="repair">維修</string>
+    <string name="run_stats">本局戰況</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">戰機被擊墜</string>
+    <string name="revive_left">剩餘復活機會:%1$s / %2$s</string>
+    <string name="revive_bank">目前鑽石:%1$s</string>
+    <string name="revive_button">復活 (%1$s 鑽石)</string>
+    <string name="revive_give_up">放棄，查看結算</string>
+    <string name="revive_hint">復活後滿血重返戰場，並獲得 3 秒無敵</string>
+
+    <!-- 结算 -->
+    <string name="over_title">遊戲結束</string>
+    <string name="over_new_record">★ 新紀錄！ ★</string>
+    <string name="over_best">"歷史最高  %1$s"</string>
+    <string name="over_wave">撐到了第 %1$s 波</string>
+    <string name="over_again">再來一局</string>
+    <string name="over_menu">返回主選單</string>
+    <string name="stat_kills">擊墜</string>
+    <string name="stat_max_combo">最高連擊</string>
+    <string name="stat_time">用時</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 基本操作</string>
+    <string name="help_controls_body" formatted="false">手指在螢幕任意位置拖曳即可操控戰機，戰機會自動開火。\n\n兩種操作方式（可隨時在設定或暫停選單中切換）：\n· 相對拖曳 —— 戰機跟隨手指的移動方向，靈敏度可調整；\n· 跟隨手指 —— 戰機直接吸附在手指上方，指哪打哪。\n\n左下角炸彈按鈕：清除全螢幕彈幕、重創全場敵機，並對 Boss 造成其最大生命 60%~75% 的巨額傷害！使用後冷卻 5 秒（按鈕上會顯示倒數）；Boss 登場與二階段變身期間無法使用（按鈕變灰）。炸彈威力會隨波數略微衰減，可在補給站透過「炸彈威力」無限提升；炸彈可無限囤積。</string>
+    <string name="help_items_title">🎁 道具</string>
+    <string name="help_items_body" formatted="false">"擊墜敵機有機率掉落，進入吸附範圍後必定會追上你：\n· P（藍）—— 火力升級，最高 5 級；3 級解鎖追蹤飛彈，5 級變為雙發；\n  火力滿級後再撿 P：進入 6 秒「暴走」，射速暴增！\n· B（橘）—— 炸彈 +1；\n· W（青）—— 僚機 +2；\n· H（綠）—— 緊急維修，恢復 40% 生命上限（每 4~7 波保底掉落）；\n· D（藍）—— 護盾，碰到立即展開 6 秒能量罩，護住整個編隊（主機＋僚機）；護盾期間敵方彈幕碰到護罩就會被吸收消失，不會打穿（每 2~3 波保底掉落）；\n· S（紫）—— 技能（詳見下方）；\n· 鑽石（青色寶石）—— 高級貨幣（每 3~6 波保底掉落 10~20 顆，用於戰前準備和復活）。\n\nP/W/B/S/D 等道具碰到螢幕邊緣會反彈，永不消失；金幣掉出螢幕則會消失。\n每次受到傷害：扣生命值、火力降 1 級，並清除附近彈幕（2 秒無敵）。"</string>
+    <string name="help_wingmen_title">✈️ 僚機系統</string>
+    <string name="help_wingmen_body">擊墜敵機有機率掉落 W 道具，每個 +2 架僚機（庫存顯示在畫面底部）。\n僚機會自動填滿戰機的僚機位（一般戰機 2 個，堡壘轟炸機 4 個：左右各一＋左上右上各一）。\n\n僚機各有固定血量（依種類不同，越高級越耐打），各自獨立計算（不顯示血條），歸零即爆炸並扣除庫存，稍後由庫存自動補位。主機被擊墜時，場上僚機會全部一同爆炸並扣除！\n\n僚機類型可在「機庫」購買與切換：機砲（直射）／散射（三向）／飛彈（自動鎖定）／光束（每隔約 4 秒發射 1 秒，可抵擋敵方子彈）／電弧（連鎖閃電，最多跳躍攻擊 3 個敵人）／穿甲（重彈完全貫穿所有敵機）。\n僚機子彈始終是僚機自身的顏色，不隨主戰機改變。</string>
+    <string name="help_hangar_title">🛩 機庫</string>
+    <string name="help_hangar_body">可購買 7 種戰機（前 4 架用金幣，後 3 架用鑽石），越貴越強（生命上限不同），且每架都有專屬彈幕：\n· 蒼隼（初始）—— 均衡直射＋高級斜射；\n· 赤焰 —— 窄距多聯裝機砲，射速極快；\n· 雷霆 —— 重型磁軌砲，彈少而威力強（單發傷害 x2，不貫穿）；\n· 幽靈 —— 廣角扇形散射，清雜兵之王；\n· 星河旗艦 —— 寬幅彈幕牆＋側翼斜射；\n· 堡壘轟炸機 —— 重型彈幕橫排（傷害 x2）＋多發追蹤飛彈（滿火力 4 枚），4 個僚機位；\n· 湮滅者 —— 貫穿波動砲，完全貫穿所有敵機（傷害 x2）。\n戰機與僚機的切換會在新遊戲或補給站中生效，更換戰機時依原本的血量比例換算；繼續遊戲會沿用上次離開時的血量。</string>
+    <string name="help_life_title">❤️ 生命與復活</string>
+    <string name="help_life_body" formatted="false">戰機擁有生命值（基礎值依戰機而定，可用「強化裝甲」提升上限）：\n· 一般敵機彈幕：造成上限 10%~25% 傷害；\n· Boss 彈幕：造成上限 20%~50% 傷害；\n· Boss 貫穿雷射（必殺技）：碰到直接清空生命！\n· 敵機撞擊：約 20%~30%（Boss 機體 50%，爆炸中的殘骸不會造成傷害）。\n以上比例以 100 生命的初始戰機計算，生命上限越高，實際扣血比例越小：滿級裝甲約可多撐兩成，最強戰機約可多撐四成。\n\n戰機被擊落時會先播放約 1.5 秒的爆炸（隨後煙霧升騰散去），再彈出復活畫面：可花費鑽石復活，每局最多 4 次，費用依序遞增 20 → 40 → 80 → 160 鑽石。復活後滿血並獲得 3 秒無敵；也可放棄，直接進入結算畫面。復活次數會隨存檔保存；若在復活畫面離開，繼續遊戲時仍會回到復活畫面。</string>
+    <string name="help_money_title">💰 金幣／鑽石與強化</string>
+    <string name="help_money_body" formatted="false">敵機擊墜後會掉落三種錢幣：銅幣=1（必掉）／銀幣=10（50%）／金幣=100（30%）；Boss 必掉大量金幣。錢幣進入磁吸範圍後必定入帳。\n\n【鑽石】高級貨幣（每 3~6 波保底掉落 10~20 顆），用於：\n· 點「新遊戲」後的「戰前準備」—— 用鑽石購買強化：初始火力／強化裝甲／炸彈掛載／金幣磁鐵（30 鑽石起，逐級遞增，每局重置，「重新開始」也會回到這裡）；\n· 戰機復活。\n\n【金幣】局內消耗，只在補給站使用（詳見下方）；難度會影響金幣收益：簡單 -20%，困難 +30%。</string>
+    <string name="help_combo_title">🔥 連擊</string>
+    <string name="help_combo_body">連續擊墜敵機可累積連擊數，提升得分倍率：\n· 8 連擊 → x1.5\n· 20 連擊 → x2\n· 40 連擊 → x3\n3 秒內未擊墜敵機或被擊中，連擊歸零。</string>
+    <string name="help_enemies_title">👾 敵機圖鑑</string>
+    <string name="help_enemies_body">· 紅色小型機 —— 快速俯衝，後期波次會瞄準射擊；\n· 青色編隊機 —— 成隊從側翼以弧線突襲；\n· 黃色神風機 —— 先鎖定（紅線警示）再全速衝撞，趕快閃開！\n· 橘色中型機 —— 朝你瞄準射擊；\n· 紫色大型機 —— 三向扇形彈幕，血量厚；\n· 橄欖色布雷機（第 8 波起）—— 橫越螢幕布設漂浮地雷，地雷時間到會炸成破片；\n· 青綠護盾機（第 12 波起）—— 先打破能量護盾才能傷及本體；\n· 小 BOSS（第 5/15/25… 波）—— 一條血；每個 Boss 的外形、名號、彈幕都不同，登場順序每局隨機打亂；\n· 大 BOSS（第 10/20/30… 波）—— 藍色血條覆蓋在紅色血條上：先打藍條（一階段），藍條打空後露出紅條 → 回到中央變身二階段（長出尖刺、加速、必殺更頻繁、追加雙螺旋彈幕）。\n\nBOSS 共通：登場時會響起兩聲警告，登場期間 Boss 無敵、我方也無敵（殘留彈幕會直接穿過），稍後才正式開打；在中央附近游移攻擊，定期蓄力（紅色警示線）後發射貫穿雷射 —— 碰到必死，務必橫向閃避！擊敗後會有一段爆炸，稍候才會進入補給站。</string>
+    <string name="help_skill_title">⚡ S 技能</string>
+    <string name="help_skill_body">每架戰機都有專屬 S 技能（右下角按鈕），啟動後彈幕會替換為強力技能（傷害約為一般彈幕的 5 倍，幽靈的分身為 2 倍；並隨補給站「武器傷害」升級一同增強），施放期間戰機與僚機全程無敵。\n持續時間初始為 6 秒，可在補給站升級：6→8→10→12→14→16→20 秒（逐級越來越貴）。\n技能每 3~6 波保底掉落（場上最多同時存在 2 個），也可在補給站購買，上限 5 個。\n\n· 蒼隼·鎖定獵殺 —— 持續射出大量自動追蹤的羽刃，螢幕上每個敵人都會被追著打；\n· 赤焰·熔火噴流 —— 機首噴出半個螢幕的火焰錐，持續灼燒；\n· 雷霆·雷暴過載 —— 不發射子彈，以連鎖閃電在全場敵人之間反覆跳躍攻擊；\n· 幽靈·幻影分身 —— 召喚兩個鏡像分身貼在兩側（僚機讓位到更外側），三機同步齊射；\n· 星河旗艦·星海彈幕 —— 一整面全寬彈幕牆；\n· 湮滅者·湮滅射線 —— 機首發射貫穿一切的巨型雷射光柱；\n· 堡壘轟炸機·飽和轟炸 —— 每秒以 8×3 陣列齊射 24 枚追蹤飛彈，命中處範圍爆炸。\n\n另外：火力滿級後再撿 P 會進入 6 秒「暴走」，主砲與僚機傷害加倍（2 倍）、射速加快（暴走期間光束僚機持續照射、電弧僚機攻擊頻率提高）。</string>
+    <string name="help_shop_title">🚢 補給站（航母）</string>
+    <string name="help_shop_body" formatted="false">第 80 波前每 10 波、之後每 5 波，友方航母會抵達。駕駛戰機飛入航母光圈即可補給；8 秒內未進入或點「繼續戰鬥」，航母便會離場。\n\n補給站使用【局內金幣】購買（立即生效）：\n· 炸彈威力（第 20 波後解鎖，無上限）\n· 購買僚機 +2（價格隨僚機數上漲，僚機損失後回落）\n· 購買 S（數量滿 5 顯示 MAX，用掉後回落）\n· 升級 S 持續時間（6→20 秒）\n· 武器傷害（無上限，每級 +10%）\n· 維修回血（依損失血量計價，血越少越貴，滿血時無法使用）\n· 機庫／鑽石兌換／基礎補給（用鑽石現場強化）</string>
+    <string name="help_difficulty_title">📈 難度遞增</string>
+    <string name="help_difficulty_body">每過一波，敵機與 Boss 的血量都會逐漸提高，彈幕速度也會越來越快（有上限）。善用強化、僚機和炸彈，才能走得更遠。</string>
+    <string name="help_save_title">💾 進度與存檔</string>
+    <string name="help_save_body">每波開始時會自動存檔；在暫停選單點「儲存並離開」或切換到其他應用程式時也會儲存。\n有存檔時，主選單會出現「繼續遊戲」按鈕，從存檔的波次繼續。\n遊戲結束後存檔會清除，成績自動記入最高分排行榜（前十名）。</string>
+</resources>

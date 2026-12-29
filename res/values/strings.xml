@@ -1,4 +1,250 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">星河战机</string>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">Starting in %1$s s</string>
+    <string name="splash_skip">Tap to skip</string>
+
+    <!-- 通用 -->
+    <string name="back">Back</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="need_coins">%1$s coins short</string>
+    <string name="need_diamonds">%1$s diamonds short</string>
+    <string name="exchange_title">Exchange diamonds</string>
+    <string name="exchange_message">%1$s diamonds → %2$s coins</string>
+    <string name="exchange_ok">Exchange</string>
+    <string name="menu_best">Best score: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">Continue</string>
+    <string name="menu_new">New Game</string>
+    <string name="menu_hangar">Hangar</string>
+    <string name="menu_scores">High Scores</string>
+    <string name="menu_settings">Settings</string>
+    <string name="menu_help">Help</string>
+    <string name="newgame_title">Start a new game</string>
+    <string name="newgame_message">You have an unfinished run. Starting a new game will erase it. Continue?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="language_system">System default</string>
+    <string name="settings_feedback">Sound &amp; feedback</string>
+    <string name="settings_sound">Sound effects</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_vibrate">Vibration</string>
+    <string name="settings_difficulty">Difficulty (applies to new games)</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Hard</string>
+    <string name="settings_control">Controls (can also be changed while paused)</string>
+    <string name="control_relative">Relative drag</string>
+    <string name="control_follow">Follow finger</string>
+    <string name="settings_sensitivity">Sensitivity (relative drag only)</string>
+    <string name="settings_hint">Tip: drag anywhere on the screen to fly. Higher sensitivity makes the ship move faster.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">Hangar</string>
+    <string name="tab_ships">Ships</string>
+    <string name="tab_wings">Wingmen</string>
+    <string name="stat_attack">ATK</string>
+    <string name="stat_hp">HP</string>
+    <string name="stat_slots">Wingman slots</string>
+    <string name="in_use">In use</string>
+    <string name="owned">Owned</string>
+    <string name="owned_count">Owned %1$s</string>
+    <string name="buy_equip">Buy &amp; equip</string>
+    <string name="change">Change</string>
+    <string name="hangar_hint">Ship and wingman changes apply in a new game or at a supply station. Wingman HP is fixed by type: pricier ones are tougher.</string>
+    <string name="hangar_equip">Equip</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">ATK %1$s · HP %2$s · Wingman slots %3$s</string>
+    <string name="ship_falcon">Falcon</string>
+    <string name="ship_flame">Red Flame</string>
+    <string name="ship_thunder">Thunder</string>
+    <string name="ship_phantom">Phantom</string>
+    <string name="ship_flagship">Galaxy Flagship</string>
+    <string name="ship_annihilator">Annihilator</string>
+    <string name="ship_fortress">Fortress Bomber</string>
+    <string name="ship_falcon_desc">Balanced straight and angled shots</string>
+    <string name="ship_flame_desc">Tight multi-barrel guns with a very high fire rate</string>
+    <string name="ship_thunder_desc">Heavy railgun: few shots, hard hits (x2 damage per shot, no piercing)</string>
+    <string name="ship_phantom_desc">Wide fan spread, perfect for clearing crowds</string>
+    <string name="ship_flagship_desc">Broad wall of bullets plus angled side shots</string>
+    <string name="ship_annihilator_desc">Wave cannon that pierces every enemy (x2 damage)</string>
+    <string name="ship_fortress_desc">Heavy rows of bullets (x2 damage) + multiple homing missiles (4 at max fire level), 4 wingman slots</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">Lock-On Hunt</string>
+    <string name="skill_flame">Molten Jet</string>
+    <string name="skill_thunder">Storm Overload</string>
+    <string name="skill_phantom">Phantom Clones</string>
+    <string name="skill_flagship">Starsea Barrage</string>
+    <string name="skill_annihilator">Annihilation Ray</string>
+    <string name="skill_fortress">Carpet Bombing</string>
+    <string name="skill_falcon_desc">A constant stream of homing feather blades that chase every enemy on screen</string>
+    <string name="skill_flame_desc">A cone of fire covering half the screen that keeps burning enemies</string>
+    <string name="skill_thunder_desc">No bullets, just chain lightning jumping between all enemies again and again</string>
+    <string name="skill_phantom_desc">Two mirror images appear at your sides (wingmen move further out) and all three fire together</string>
+    <string name="skill_flagship_desc">A solid wall of bullets across the full width of the screen</string>
+    <string name="skill_annihilator_desc">A giant laser beam from the nose that pierces everything</string>
+    <string name="skill_fortress_desc">24 homing missiles per second in an 8×3 grid, exploding over an area on impact</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">Gun Wingman</string>
+    <string name="wing_spread">Spread Wingman</string>
+    <string name="wing_missile">Missile Wingman</string>
+    <string name="wing_beam">Beam Wingman</string>
+    <string name="wing_arc">Arc Wingman</string>
+    <string name="wing_piercer">Piercer Wingman</string>
+    <string name="wing_gun_desc">Straight-firing gun, steady damage</string>
+    <string name="wing_spread_desc">Three-way spread, wider coverage</string>
+    <string name="wing_missile_desc">Homing missiles that lock on automatically</string>
+    <string name="wing_beam_desc">Fires a 1 s laser about every 4 s; the laser blocks enemy bullets</string>
+    <string name="wing_arc_desc">Chain lightning that jumps to up to 3 enemies</string>
+    <string name="wing_piercer_desc">Heavy cannon that pierces every enemy (x2 damage)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">Red Hornet</string>
+    <string name="boss_small_1">Scorpion</string>
+    <string name="boss_small_2">Nether</string>
+    <string name="boss_small_3">Iron Jaw</string>
+    <string name="boss_small_4">Mad Shark</string>
+    <string name="boss_small_5">Star Eater</string>
+    <string name="boss_small_6">Shadow</string>
+    <string name="boss_small_7">Blood Falcon</string>
+    <string name="boss_small_8">Locust General</string>
+    <string name="boss_small_9">Skyrender</string>
+    <string name="boss_big_0">Doom Colossus</string>
+    <string name="boss_big_1">Abyss Lord</string>
+    <string name="boss_big_2">Sky Tyrant</string>
+    <string name="boss_big_3">Inferno King</string>
+    <string name="boss_big_4">Void Mothership</string>
+    <string name="boss_big_5">Thunder Warlord</string>
+    <string name="boss_big_6">Death Herald</string>
+    <string name="boss_big_7">Starsea Titan</string>
+    <string name="boss_big_8">Judgment Day</string>
+    <string name="boss_big_9">King of Oblivion</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">Pre-Battle Setup</string>
+    <string name="prebattle_sub">Spend diamonds before each run. Upgrades last for this run only and reset on restart.</string>
+    <string name="basic_title">Basic Supplies</string>
+    <string name="basic_sub">Spend diamonds on upgrades here (takes effect at once)</string>
+    <string name="prebattle_fight">Launch</string>
+    <string name="level_label">Level</string>
+    <string name="level_max">Maxed</string>
+    <string name="up_fire">Starting Firepower</string>
+    <string name="up_fire_desc">Start with +1 fire level</string>
+    <string name="up_armor">Reinforced Armor</string>
+    <string name="up_armor_desc">Max HP +25</string>
+    <string name="up_bomb">Bomb Rack</string>
+    <string name="up_bomb_desc">Start with +1 bomb</string>
+    <string name="up_magnet">Coin Magnet</string>
+    <string name="up_magnet_desc">Pulls in coins and items from farther away</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">Weapon Damage</string>
+    <string name="up_damage_desc" formatted="false">All weapon damage +10%, no upgrade limit</string>
+    <string name="up_damage_bonus">(damage +%1$s%%)</string>
+    <string name="upgrade_title">Upgrade Ship</string>
+    <string name="upgrade_hint">Earn coins by shooting down enemies. Upgrades apply to new games.</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">High Scores</string>
+    <string name="scores_clear">Clear records</string>
+    <string name="scores_clear_message">Delete all high scores? This cannot be undone.</string>
+    <string name="scores_clear_ok">Clear</string>
+    <string name="scores_empty">No records yet\nPlay a run and set your first score!</string>
+    <string name="scores_score">Score</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">Wave %1$s</string>
+    <string name="hud_combo">Combo</string>
+    <string name="hud_wings">Wingmen ×%1$s</string>
+    <string name="hud_overdrive">⚡ Overdrive %1$ss</string>
+    <string name="hud_ult_charge">⚠ Charging laser</string>
+    <string name="hud_warning">WARNING!</string>
+    <string name="hud_mini_boss">MINI-BOSS</string>
+    <string name="hud_phase_two">Phase 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">Diamonds +%1$s</string>
+    <string name="pop_shield_break">Shield broken!</string>
+    <string name="pop_fire_up">Firepower up!</string>
+    <string name="pop_overdrive">OVERDRIVE!!</string>
+    <string name="pop_wing">Wingmen +2</string>
+    <string name="pop_skill">Skill +1</string>
+    <string name="pop_bomb">Bomb +1</string>
+    <string name="pop_shield">Shield up!</string>
+    <string name="pop_repair">Repair +%1$s</string>
+    <string name="pop_revive">Revived!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">Paused</string>
+    <string name="pause_restart">Restart</string>
+    <string name="help_title">Help</string>
+    <string name="pause_save_exit">Save &amp; Exit</string>
+    <string name="pause_hint">Control changes apply immediately · Progress is saved automatically when you exit</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">Fly into the ring to resupply</string>
+    <string name="shop_title">Supply Station</string>
+    <string name="shop_bomb">Bomb power</string>
+    <string name="shop_unlock">Unlocks after wave 20</string>
+    <string name="shop_wing">Buy wingmen</string>
+    <string name="shop_skill">Buy S</string>
+    <string name="shop_duration">S duration</string>
+    <string name="shop_continue">Continue Battle</string>
+    <string name="repair">Repair</string>
+    <string name="run_stats">This run</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">SHIP DOWN</string>
+    <string name="revive_left">Revives left: %1$s / %2$s</string>
+    <string name="revive_bank">Your diamonds: %1$s</string>
+    <string name="revive_button">Revive (%1$s diamonds)</string>
+    <string name="revive_give_up">Give up, see results</string>
+    <string name="revive_hint">You return with full HP and 3 seconds of invincibility</string>
+
+    <!-- 结算 -->
+    <string name="over_title">GAME OVER</string>
+    <string name="over_new_record">★ New record! ★</string>
+    <string name="over_best">"Best  %1$s"</string>
+    <string name="over_wave">You reached wave %1$s</string>
+    <string name="over_again">Play Again</string>
+    <string name="over_menu">Main Menu</string>
+    <string name="stat_kills">Kills</string>
+    <string name="stat_max_combo">Best combo</string>
+    <string name="stat_time">Time</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 Controls</string>
+    <string name="help_controls_body" formatted="false">Drag anywhere on the screen to fly. Your ship fires automatically.\n\nTwo control modes (switch any time in Settings or the pause menu):\n· Relative drag — the ship copies your finger\'s movement; sensitivity is adjustable.\n· Follow finger — the ship stays just above your finger and goes wherever you point.\n\nBomb button (bottom left): clears all enemy bullets, heavily damages every enemy on screen and deals 60%~75% of a boss\'s max HP! Then it has a 5 second cooldown (counted down on the button). It is greyed out while a boss is entering or transforming. Bomb power drops slightly as waves go by, but you can raise it without limit with \"Bomb power\" at the supply station. There is no limit to how many bombs you can carry.</string>
+    <string name="help_items_title">🎁 Items</string>
+    <string name="help_items_body" formatted="false">"Enemies you shoot down may drop items. Once an item is within pickup range it always flies to you:\n· P (blue) — fire level up, max level 5. Level 3 unlocks homing missiles, level 5 fires them in pairs.\n  Pick up another P at max level to go into Overdrive for 6 seconds with a huge fire rate boost!\n· B (orange) — bomb +1.\n· W (cyan) — wingmen +2.\n· H (green) — emergency repair, restores 40% of max HP (guaranteed drop every 4~7 waves).\n· D (blue) — shield: instantly covers the whole formation (ship + wingmen) for 6 seconds. Enemy bullets that touch it are absorbed (guaranteed drop every 2~3 waves).\n· S (purple) — skill (see below).\n· Diamond (cyan gem) — premium currency (10~20 guaranteed every 3~6 waves, used for pre-battle setup and revives).\n\nItems such as P/W/B/S/D bounce off the screen edges and never disappear. Coins are lost if they fall off the screen.\nEvery hit you take costs HP, lowers your fire level by 1 and clears nearby bullets (2 seconds of invincibility)."</string>
+    <string name="help_wingmen_title">✈️ Wingmen</string>
+    <string name="help_wingmen_body">Enemies may drop W items. Each one gives you +2 wingmen (your stock is shown at the bottom of the screen).\nWingmen fill your ship\'s wingman slots automatically (2 on normal ships, 4 on the Fortress Bomber: one on each side plus upper left and upper right).\n\nEach wingman has its own fixed HP that depends on its type; better types are tougher. There is no HP bar. At zero it explodes and is removed from your stock, and a replacement arrives shortly from the remaining stock. If your ship goes down, every wingman on the field is lost with it!\n\nBuy and switch wingman types in the Hangar: Gun (straight shots) / Spread (three-way) / Missile (auto lock-on) / Beam (fires for 1 second about every 4 seconds and blocks enemy bullets) / Arc (chain lightning, up to 3 enemies) / Piercer (heavy shots that pierce every enemy).\nWingman bullets always keep the wingman\'s own color, whatever ship you fly.</string>
+    <string name="help_hangar_title">🛩 Hangar</string>
+    <string name="help_hangar_body">There are 7 ships to buy (the first 4 cost coins, the last 3 cost diamonds). The pricier the ship, the stronger it is (max HP differs too), and each has its own shot pattern:\n· Falcon (starter) — balanced straight and angled shots.\n· Red Flame — tight multi-barrel guns with a very high fire rate.\n· Thunder — heavy railgun: few shots, hard hits (x2 damage per shot, no piercing).\n· Phantom — wide fan spread, perfect for clearing crowds.\n· Galaxy Flagship — broad wall of bullets plus angled side shots.\n· Fortress Bomber — heavy rows of bullets (x2 damage) + multiple homing missiles (4 at max fire level), 4 wingman slots.\n· Annihilator — wave cannon that pierces every enemy (x2 damage).\nShip and wingman changes take effect in a new game or at a supply station. When you change ships, your HP keeps the same percentage. Continuing a saved run restores the HP you had when you left.</string>
+    <string name="help_life_title">❤️ HP &amp; Revives</string>
+    <string name="help_life_body" formatted="false">Your ship has HP (the base value depends on the ship; Reinforced Armor raises the maximum):\n· Normal enemy bullets: 10%~25% of max HP.\n· Boss bullets: 20%~50% of max HP.\n· Boss piercing laser (ultimate attack): one touch takes all your HP!\n· Ramming an enemy: about 20%~30% (50% for a boss; exploding wreckage is harmless).\nThese figures are for the starting ship with 100 HP. The higher your max HP, the smaller the share you actually lose: full armor makes you about 20% tougher, the strongest ship about 40% tougher.\n\nWhen your ship is shot down, an explosion plays for about 1.5 seconds and then the revive screen appears. You can pay diamonds to revive, up to 4 times per run, at a rising cost of 20 → 40 → 80 → 160 diamonds. You come back with full HP and 3 seconds of invincibility. Or give up and go straight to the results. The number of revives used is saved with your run. If you quit on the revive screen, continuing brings you back to it.</string>
+    <string name="help_money_title">💰 Coins, Diamonds &amp; Upgrades</string>
+    <string name="help_money_body" formatted="false">Enemies drop three kinds of coins: bronze = 1 (always) / silver = 10 (50%) / gold = 100 (30%). Bosses always drop a lot of coins. Coins that come within magnet range are always collected.\n\n[Diamonds] Premium currency (10~20 guaranteed every 3~6 waves), used for:\n· Pre-Battle Setup after tapping \"New Game\" — buy upgrades: Starting Firepower / Reinforced Armor / Bomb Rack / Coin Magnet (from 30 diamonds, rising; reset every run; \"Restart\" also brings you back here).\n· Reviving your ship.\n\n[Coins] Spent during a run at supply stations (see below). Difficulty changes how many coins you earn: Easy -20%, Hard +30%.</string>
+    <string name="help_combo_title">🔥 Combo</string>
+    <string name="help_combo_body">Shoot down enemies in a row to build a combo and raise your score multiplier:\n· 8 combo → x1.5\n· 20 combo → x2\n· 40 combo → x3\nThe combo resets if you go 3 seconds without a kill or get hit.</string>
+    <string name="help_enemies_title">👾 Enemy Guide</string>
+    <string name="help_enemies_body">· Small red fighter — dives fast; aims its shots in later waves.\n· Cyan squadron fighter — groups that sweep in from the sides in curves.\n· Yellow kamikaze — locks on first (red warning line), then charges at full speed. Get out of the way!\n· Orange medium fighter — aims its shots at you.\n· Large purple gunship — three-way fan of bullets, lots of HP.\n· Olive minelayer (from wave 8) — crosses the screen dropping floating mines that burst into shrapnel when their time runs out.\n· Teal shield ship (from wave 12) — break its energy shield before you can damage it.\n· Mini-boss (waves 5/15/25…) — a single HP bar. Every boss has its own shape, name and bullet patterns, and the order is shuffled each run.\n· Big boss (waves 10/20/30…) — a blue HP bar on top of a red one. Empty the blue bar (phase 1) to reveal the red one → the boss returns to the center and transforms into phase 2 (grows spikes, moves faster, uses its ultimate more often and adds double spirals).\n\nAll bosses: two warnings sound when one appears. During its entrance both the boss and you are invincible (leftover bullets pass straight through you), then the fight begins. It drifts around the center while attacking, and regularly charges up (red warning line) before firing a piercing laser — touching it is fatal, so dodge sideways! After you beat a boss there is an explosion, and the supply station follows shortly.</string>
+    <string name="help_skill_title">⚡ S Skills</string>
+    <string name="help_skill_body">Every ship has its own S skill (button at the bottom right). While active it replaces your normal shots with a powerful attack (about 5x normal damage, 2x for Phantom\'s clones; it also grows with the \"Weapon damage\" upgrade from supply stations), and your ship and wingmen are invincible the whole time.\nIt lasts 6 seconds at first and can be upgraded at supply stations: 6→8→10→12→14→16→20 seconds (each step costs more).\nA skill drop is guaranteed every 3~6 waves (at most 2 can wait on screen). You can also buy them at supply stations. You can hold up to 5.\n\n· Falcon · Lock-On Hunt — a constant stream of homing feather blades that chase every enemy on screen.\n· Red Flame · Molten Jet — a cone of fire covering half the screen that keeps burning enemies.\n· Thunder · Storm Overload — no bullets, just chain lightning jumping between all enemies again and again.\n· Phantom · Phantom Clones — two mirror images appear at your sides (wingmen move further out) and all three fire together.\n· Galaxy Flagship · Starsea Barrage — a solid wall of bullets across the full width of the screen.\n· Annihilator · Annihilation Ray — a giant laser beam from the nose that pierces everything.\n· Fortress Bomber · Carpet Bombing — 24 homing missiles per second in an 8×3 grid, exploding over an area on impact.\n\nAlso: picking up P at max fire level triggers a 6 second Overdrive. Your main gun and wingmen deal double damage (2x) and fire faster (Beam wingmen fire continuously and Arc wingmen strike more often during Overdrive).</string>
+    <string name="help_shop_title">🚢 Supply Station (Carrier)</string>
+    <string name="help_shop_body" formatted="false">A friendly carrier arrives every 10 waves until wave 80, then every 5 waves. Fly into its ring to resupply. If you don\'t enter within 8 seconds, or when you tap \"Continue Battle\", the carrier leaves.\n\nSpend the coins you earn in battle here (everything takes effect at once):\n· Bomb power (unlocks after wave 20, no limit)\n· Buy wingmen +2 (the price rises with your stock and drops when you lose some)\n· Buy S (shows MAX at 5; the price drops as you use them)\n· Longer S duration (6→20 seconds)\n· Weapon damage (no limit, +10% per level)\n· Repair HP (priced by missing HP: the lower your HP, the higher the cost; unavailable at full HP)\n· Hangar / diamond exchange / basic supplies (diamond upgrades on the spot)</string>
+    <string name="help_difficulty_title">📈 Rising Difficulty</string>
+    <string name="help_difficulty_body">With every wave, enemies and bosses gain a little more HP and their bullets get faster (up to a limit). Use upgrades, wingmen and bombs wisely to go further.</string>
+    <string name="help_save_title">💾 Progress &amp; Saves</string>
+    <string name="help_save_body">The game saves automatically at the start of every wave, and also when you choose \"Save &amp; Exit\" in the pause menu or switch to another app.\nWhen there is a saved run, the main menu shows a \"Continue\" button that picks up from the saved wave.\nWhen a run is over its save is deleted and your score goes onto the high score list (top 10).</string>
 </resources>

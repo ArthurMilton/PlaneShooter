@@ -22,6 +22,8 @@ public final class Prefs {
     private static final String K_SENSITIVITY = "sensitivity";   // 触摸灵敏度 50~200(百分比)
     private static final String K_CONTROL = "controlMode";       // 0 相对拖动 1 跟随手指
 
+    private static final String K_LANGUAGE = "language";         // 语言标签,空 = 跟随系统
+
     // 金币 / 钻石与强化
     private static final String K_COINS = "coinBank";
     private static final String K_DIAMONDS = "diamondBank";
@@ -111,6 +113,15 @@ public final class Prefs {
 
     public static void setControlMode(Context c, int mode) {
         sp(c).edit().putInt(K_CONTROL, mode).apply();
+    }
+
+    /** 玩家手动选择的语言标签;空字符串表示跟随系统。 */
+    public static String getLanguage(Context c) {
+        return sp(c).getString(K_LANGUAGE, "");
+    }
+
+    public static void setLanguage(Context c, String tag) {
+        sp(c).edit().putString(K_LANGUAGE, tag).apply();
     }
 
     // ---------------- 金币与强化 ----------------
@@ -244,6 +255,17 @@ public final class Prefs {
         // 保底掉落波次计数(钻石/H/护盾/技能/炸弹),继续游戏恢复,不刷新
         public int cDia, cH, cShield, cSkill, cBomb;
         public int savedMax;   // 存档时的生命上限(防换机白嫖回血)
+        public int revives;            // 本局已用复活次数
+        public boolean downed;         // 存档时已被击坠,继续游戏回到复活界面
+        public boolean waveBegun;      // 所存波次是否已开始(补给站内存档为 false)
+        public int due;                // 已触发但还没掉落的保底(标志位)
+    }
+
+    /** 保存复活次数、击坠状态与待发保底(随存档持久化)。 */
+    public static void saveRunFlags(Context c, int revives, boolean downed, boolean waveBegun, int due) {
+        sp(c).edit()
+                .putInt("sv_revives", revives).putBoolean("sv_downed", downed)
+                .putBoolean("sv_begun", waveBegun).putInt("sv_due", due).apply();
     }
 
     /** 保存保底掉落波次计数(随存档持久化)。 */
@@ -299,6 +321,11 @@ public final class Prefs {
         d.cShield = p.getInt("sv_cshield", 0);
         d.cSkill = p.getInt("sv_cskill", 0);
         d.cBomb = p.getInt("sv_cbomb", 0);
+        // 旧版存档没有以下字段,取默认值即可正常继续
+        d.revives = p.getInt("sv_revives", 0);
+        d.downed = p.getBoolean("sv_downed", false);
+        d.waveBegun = p.getBoolean("sv_begun", true);
+        d.due = p.getInt("sv_due", 0);
         return d;
     }
 
@@ -314,7 +341,7 @@ public final class Prefs {
         public long time;
 
         public String formatTime() {
-            return new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(new Date(time));
+            return new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.US).format(new Date(time));
         }
     }
 

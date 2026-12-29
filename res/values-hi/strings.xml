@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">गेम %1$s सेकंड में शुरू होगा</string>
+    <string name="splash_skip">स्किप करने के लिए टैप करें</string>
+
+    <!-- 通用 -->
+    <string name="back">वापस</string>
+    <string name="ok">ठीक है</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="need_coins">%1$s कॉइन कम हैं</string>
+    <string name="need_diamonds">%1$s डायमंड कम हैं</string>
+    <string name="exchange_title">डायमंड एक्सचेंज</string>
+    <string name="exchange_message">%1$s डायमंड → %2$s कॉइन</string>
+    <string name="exchange_ok">एक्सचेंज करें</string>
+    <string name="menu_best">बेस्ट स्कोर: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">गेम जारी रखें</string>
+    <string name="menu_new">नया गेम</string>
+    <string name="menu_hangar">हैंगर</string>
+    <string name="menu_scores">हाई स्कोर</string>
+    <string name="menu_settings">सेटिंग</string>
+    <string name="menu_help">मदद</string>
+    <string name="newgame_title">नया गेम शुरू करें</string>
+    <string name="newgame_message">आपका पिछला गेम अभी अधूरा है। नया गेम शुरू करने पर उसकी प्रोग्रेस मिट जाएगी। क्या आप जारी रखना चाहते हैं?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">सेटिंग</string>
+    <string name="settings_language">भाषा</string>
+    <string name="language_system">सिस्टम के अनुसार</string>
+    <string name="settings_feedback">साउंड और वाइब्रेशन</string>
+    <string name="settings_sound">साउंड इफ़ेक्ट</string>
+    <string name="settings_music">बैकग्राउंड म्यूज़िक</string>
+    <string name="settings_vibrate">वाइब्रेशन</string>
+    <string name="settings_difficulty">कठिनाई (नए गेम में लागू होगी)</string>
+    <string name="difficulty_easy">आसान</string>
+    <string name="difficulty_normal">सामान्य</string>
+    <string name="difficulty_hard">कठिन</string>
+    <string name="settings_control">कंट्रोल (पॉज़ मेनू में भी बदल सकते हैं)</string>
+    <string name="control_relative">रिलेटिव ड्रैग</string>
+    <string name="control_follow">उंगली के साथ</string>
+    <string name="settings_sensitivity">सेंसिटिविटी (सिर्फ़ रिलेटिव ड्रैग के लिए)</string>
+    <string name="settings_hint">टिप: प्लेन उड़ाने के लिए स्क्रीन पर कहीं भी उंगली ड्रैग करें। सेंसिटिविटी जितनी ज़्यादा, प्लेन उतना ही तेज़ चलेगा।</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">हैंगर</string>
+    <string name="tab_ships">प्लेन</string>
+    <string name="tab_wings">विंगमैन</string>
+    <string name="stat_attack">अटैक</string>
+    <string name="stat_hp">HP</string>
+    <string name="stat_slots">विंगमैन स्लॉट</string>
+    <string name="in_use">इस्तेमाल में</string>
+    <string name="owned">उपलब्ध</string>
+    <string name="owned_count">आपके पास: %1$s</string>
+    <string name="buy_equip">खरीदें और इक्विप करें</string>
+    <string name="change">बदलें</string>
+    <string name="hangar_hint">प्लेन/विंगमैन का बदलाव नए गेम में या सप्लाई स्टेशन पर लागू होता है। विंगमैन का HP उसके प्रकार से तय होता है: जितना महंगा, उतना मज़बूत।</string>
+    <string name="hangar_equip">इक्विप करें</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">अटैक %1$s · HP %2$s · विंगमैन स्लॉट %3$s</string>
+    <string name="ship_falcon">फ़ाल्कन</string>
+    <string name="ship_flame">रेड फ़्लेम</string>
+    <string name="ship_thunder">थंडर</string>
+    <string name="ship_phantom">फ़ैंटम</string>
+    <string name="ship_flagship">गैलेक्सी फ़्लैगशिप</string>
+    <string name="ship_annihilator">विनाशक</string>
+    <string name="ship_fortress">फ़ोर्ट्रेस बॉम्बर</string>
+    <string name="ship_falcon_desc">सीधी और तिरछी फ़ायरिंग का अच्छा संतुलन</string>
+    <string name="ship_flame_desc">पास-पास लगी कई नलियों वाली गन, बेहद तेज़ फ़ायर रेट</string>
+    <string name="ship_thunder_desc">भारी रेलगन: कम गोले, पर ज़ोरदार चोट (हर गोले का डैमेज x2, आर-पार नहीं जाता)</string>
+    <string name="ship_phantom_desc">चौड़े पंखे जैसी फ़ायरिंग, भीड़ साफ़ करने में सबसे आगे</string>
+    <string name="ship_flagship_desc">गोलियों की चौड़ी दीवार + दोनों किनारों से तिरछी फ़ायरिंग</string>
+    <string name="ship_annihilator_desc">वेव कैनन, जो हर दुश्मन के आर-पार जाती है (डैमेज x2)</string>
+    <string name="ship_fortress_desc">भारी गोलों की कतारें (डैमेज x2) + कई होमिंग मिसाइलें (मैक्स फ़ायर लेवल पर 4), 4 विंगमैन स्लॉट</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">लॉक-ऑन शिकार</string>
+    <string name="skill_flame">लावा जेट</string>
+    <string name="skill_thunder">तूफ़ानी ओवरलोड</string>
+    <string name="skill_phantom">फ़ैंटम क्लोन</string>
+    <string name="skill_flagship">सितारों की बौछार</string>
+    <string name="skill_annihilator">विनाश किरण</string>
+    <string name="skill_fortress">कार्पेट बॉम्बिंग</string>
+    <string name="skill_falcon_desc">पंख जैसी होमिंग ब्लेड की लगातार बौछार, जो स्क्रीन के हर दुश्मन का पीछा करती है</string>
+    <string name="skill_flame_desc">प्लेन की नोक से आधी स्क्रीन तक फैली आग, जो दुश्मनों को लगातार जलाती है</string>
+    <string name="skill_thunder_desc">गोलियाँ नहीं, बल्कि चेन लाइटनिंग, जो सभी दुश्मनों पर बार-बार गिरती है</string>
+    <string name="skill_phantom_desc">दोनों तरफ़ आपके दो हमशक्ल आ जाते हैं (विंगमैन और बाहर खिसक जाते हैं) और तीनों एक साथ फ़ायर करते हैं</string>
+    <string name="skill_flagship_desc">पूरी स्क्रीन जितनी चौड़ी गोलियों की दीवार</string>
+    <string name="skill_annihilator_desc">प्लेन की नोक से निकलता विशाल लेज़र, जो हर चीज़ के आर-पार जाता है</string>
+    <string name="skill_fortress_desc">हर सेकंड 8×3 की कतारों में 24 होमिंग मिसाइलें, जो गिरते ही आसपास के इलाके में धमाका करती हैं</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">गन विंगमैन</string>
+    <string name="wing_spread">स्प्रेड विंगमैन</string>
+    <string name="wing_missile">मिसाइल विंगमैन</string>
+    <string name="wing_beam">बीम विंगमैन</string>
+    <string name="wing_arc">बिजली विंगमैन</string>
+    <string name="wing_piercer">पियर्सिंग विंगमैन</string>
+    <string name="wing_gun_desc">सीधी फ़ायरिंग, लगातार डैमेज</string>
+    <string name="wing_spread_desc">तीन दिशाओं में फ़ायर, ज़्यादा कवरेज</string>
+    <string name="wing_missile_desc">होमिंग मिसाइल, दुश्मन पर अपने आप लॉक</string>
+    <string name="wing_beam_desc">करीब हर 4 सेकंड में 1 सेकंड का लेज़र; लेज़र दुश्मन की गोलियाँ रोकता है</string>
+    <string name="wing_arc_desc">चेन लाइटनिंग, एक साथ 3 दुश्मनों तक वार</string>
+    <string name="wing_piercer_desc">भारी तोप, हर दुश्मन के आर-पार (डैमेज x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">लाल ततैया</string>
+    <string name="boss_small_1">ज़हरीला बिच्छू</string>
+    <string name="boss_small_2">पाताल</string>
+    <string name="boss_small_3">फ़ौलादी जबड़ा</string>
+    <string name="boss_small_4">वहशी शार्क</string>
+    <string name="boss_small_5">सितारा भक्षक</string>
+    <string name="boss_small_6">काला साया</string>
+    <string name="boss_small_7">खूनी बाज़</string>
+    <string name="boss_small_8">टिड्डी सेनापति</string>
+    <string name="boss_small_9">गगनभेदी</string>
+    <string name="boss_big_0">महाप्रलय दैत्य</string>
+    <string name="boss_big_1">रसातल का स्वामी</string>
+    <string name="boss_big_2">आसमान का शहंशाह</string>
+    <string name="boss_big_3">नरक का दैत्यराज</string>
+    <string name="boss_big_4">शून्यलोक मदरशिप</string>
+    <string name="boss_big_5">वज्र महायोद्धा</string>
+    <string name="boss_big_6">मौत का दूत</string>
+    <string name="boss_big_7">नक्षत्र टाइटन</string>
+    <string name="boss_big_8">कयामत का दिन</string>
+    <string name="boss_big_9">विनाश का सम्राट</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">युद्ध की तैयारी</string>
+    <string name="prebattle_sub">हर गेम से पहले डायमंड से अपग्रेड करें। असर सिर्फ़ इसी गेम में रहेगा, फिर से शुरू करने पर रीसेट हो जाएगा।</string>
+    <string name="basic_title">बेसिक सप्लाई</string>
+    <string name="basic_sub">यहीं डायमंड से अपग्रेड करें (तुरंत लागू)</string>
+    <string name="prebattle_fight">उड़ान भरें</string>
+    <string name="level_label">लेवल</string>
+    <string name="level_max">मैक्स</string>
+    <string name="up_fire">शुरुआती फ़ायरपावर</string>
+    <string name="up_fire_desc">शुरुआत में फ़ायर लेवल +1</string>
+    <string name="up_armor">मज़बूत आर्मर</string>
+    <string name="up_armor_desc">मैक्स HP +25</string>
+    <string name="up_bomb">बम रैक</string>
+    <string name="up_bomb_desc">शुरुआत में बम +1</string>
+    <string name="up_magnet">कॉइन मैग्नेट</string>
+    <string name="up_magnet_desc">कॉइन और आइटम ज़्यादा दूर से खींचता है</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">वेपन डैमेज</string>
+    <string name="up_damage_desc" formatted="false">सभी हथियारों का डैमेज +10%, अपग्रेड की कोई सीमा नहीं</string>
+    <string name="up_damage_bonus">(डैमेज +%1$s%%)</string>
+    <string name="upgrade_title">प्लेन अपग्रेड</string>
+    <string name="upgrade_hint">दुश्मनों को मार गिराकर कॉइन कमाएं। अपग्रेड नए गेम में लागू होते हैं।</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">हाई स्कोर</string>
+    <string name="scores_clear">रिकॉर्ड मिटाएं</string>
+    <string name="scores_clear_message">सभी हाई स्कोर मिटाएं? इन्हें वापस नहीं लाया जा सकेगा।</string>
+    <string name="scores_clear_ok">मिटाएं</string>
+    <string name="scores_empty">अभी कोई रिकॉर्ड नहीं\nएक गेम खेलें और अपना पहला स्कोर बनाएं!</string>
+    <string name="scores_score">स्कोर</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">वेव %1$s</string>
+    <string name="hud_combo">कॉम्बो</string>
+    <string name="hud_wings">विंगमैन ×%1$s</string>
+    <string name="hud_overdrive">⚡ ओवरड्राइव %1$s से.</string>
+    <string name="hud_ult_charge">⚠ लेज़र चार्जिंग</string>
+    <string name="hud_warning">चेतावनी!</string>
+    <string name="hud_mini_boss">मिनी-बॉस</string>
+    <string name="hud_phase_two">फ़ेज़ 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">डायमंड +%1$s</string>
+    <string name="pop_shield_break">शील्ड टूटी!</string>
+    <string name="pop_fire_up">फ़ायरपावर बढ़ी!</string>
+    <string name="pop_overdrive">ओवरड्राइव!!</string>
+    <string name="pop_wing">विंगमैन +2</string>
+    <string name="pop_skill">स्किल +1</string>
+    <string name="pop_bomb">बम +1</string>
+    <string name="pop_shield">शील्ड चालू!</string>
+    <string name="pop_repair">रिपेयर +%1$s</string>
+    <string name="pop_revive">रिवाइव!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">गेम रुका है</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="help_title">मदद</string>
+    <string name="pause_save_exit">सेव करके निकलें</string>
+    <string name="pause_hint">कंट्रोल का बदलाव तुरंत लागू होता है · बाहर निकलने पर प्रोग्रेस अपने आप सेव हो जाती है</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">सप्लाई लेने के लिए चमकते घेरे में जाएं</string>
+    <string name="shop_title">सप्लाई स्टेशन</string>
+    <string name="shop_bomb">बम पावर</string>
+    <string name="shop_unlock">वेव 20 के बाद अनलॉक</string>
+    <string name="shop_wing">विंगमैन खरीदें</string>
+    <string name="shop_skill">S खरीदें</string>
+    <string name="shop_duration">S का समय</string>
+    <string name="shop_continue">बैटल जारी रखें</string>
+    <string name="repair">रिपेयर</string>
+    <string name="run_stats">यह गेम</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">प्लेन तबाह</string>
+    <string name="revive_left">बचे हुए रिवाइव: %1$s / %2$s</string>
+    <string name="revive_bank">आपके डायमंड: %1$s</string>
+    <string name="revive_button">रिवाइव (%1$s डायमंड)</string>
+    <string name="revive_give_up">हार मानें, नतीजे देखें</string>
+    <string name="revive_hint">फ़ुल HP के साथ वापसी और 3 सेकंड तक कोई नुकसान नहीं</string>
+
+    <!-- 结算 -->
+    <string name="over_title">गेम ओवर</string>
+    <string name="over_new_record">★ नया रिकॉर्ड! ★</string>
+    <string name="over_best">"बेस्ट  %1$s"</string>
+    <string name="over_wave">आप वेव %1$s तक टिके</string>
+    <string name="over_again">फिर से खेलें</string>
+    <string name="over_menu">मेन मेनू</string>
+    <string name="stat_kills">किल</string>
+    <string name="stat_max_combo">बेस्ट कॉम्बो</string>
+    <string name="stat_time">समय</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 कंट्रोल</string>
+    <string name="help_controls_body" formatted="false">प्लेन उड़ाने के लिए स्क्रीन पर कहीं भी उंगली ड्रैग करें। प्लेन अपने आप फ़ायर करता है।\n\nकंट्रोल के दो तरीके हैं (सेटिंग या पॉज़ मेनू में कभी भी बदलें):\n· रिलेटिव ड्रैग — उंगली जिस तरफ़ और जितना चले, प्लेन भी वैसे ही चलता है; सेंसिटिविटी बदली जा सकती है।\n· उंगली के साथ — प्लेन हमेशा उंगली के ठीक ऊपर रहता है; उंगली जहाँ जाए, प्लेन भी वहीं जाता है।\n\nबम बटन (नीचे बाईं ओर): दुश्मन की सारी गोलियाँ मिटा देता है, स्क्रीन के हर दुश्मन को भारी डैमेज देता है और बॉस को उसके मैक्स HP का 60%–75% डैमेज देता है! इस्तेमाल के बाद 5 सेकंड का कूलडाउन होता है (बटन पर काउंटडाउन दिखता है)। बॉस के आते समय और उसके फ़ेज़ 2 में बदलते समय बम नहीं चलता (बटन ग्रे हो जाता है)। वेव बढ़ने के साथ बम की ताकत थोड़ी घटती है, लेकिन सप्लाई स्टेशन पर “बम पावर” से इसे जितना चाहें बढ़ा सकते हैं। बम जमा करने की कोई सीमा नहीं है।</string>
+    <string name="help_items_title">🎁 आइटम</string>
+    <string name="help_items_body" formatted="false">"मार गिराए गए दुश्मन कभी-कभी आइटम गिराते हैं। पिकअप रेंज में आते ही आइटम खुद उड़कर आपके पास आ जाता है:\n· P (नीला) — फ़ायर लेवल बढ़ता है, मैक्स लेवल 5 है। लेवल 3 पर होमिंग मिसाइल अनलॉक होती है, लेवल 5 पर एक साथ दो मिसाइलें चलती हैं।\n  मैक्स लेवल पर एक और P उठाते ही 6 सेकंड का ओवरड्राइव शुरू होता है और फ़ायर रेट बहुत तेज़ हो जाता है!\n· B (नारंगी) — बम +1\n· W (आसमानी) — विंगमैन +2\n· H (हरा) — इमरजेंसी रिपेयर, मैक्स HP का 40% वापस मिलता है (हर 4–7 वेव में ज़रूर मिलता है)।\n· D (नीला) — शील्ड: तुरंत 6 सेकंड के लिए पूरी टीम (प्लेन + विंगमैन) को ढक लेती है। दुश्मन की जो गोलियाँ इससे टकराती हैं, वे गायब हो जाती हैं (हर 2–3 वेव में ज़रूर मिलता है)।\n· S (बैंगनी) — स्किल (नीचे देखें)।\n· डायमंड (आसमानी रत्न) — प्रीमियम करेंसी (हर 3–6 वेव में 10–20 ज़रूर मिलते हैं; युद्ध की तैयारी और रिवाइव के काम आते हैं)।\n\nP/W/B/S/D जैसे आइटम स्क्रीन के किनारों से टकराकर लौट आते हैं और कभी गायब नहीं होते। स्क्रीन से बाहर गिरे कॉइन खो जाते हैं।\nहर बार चोट लगने पर HP घटता है, फ़ायर लेवल 1 कम होता है और आसपास की गोलियाँ मिट जाती हैं (2 सेकंड तक कोई नुकसान नहीं)।"</string>
+    <string name="help_wingmen_title">✈️ विंगमैन</string>
+    <string name="help_wingmen_body">दुश्मन कभी-कभी W आइटम गिराते हैं। हर W से +2 विंगमैन मिलते हैं (आपका स्टॉक स्क्रीन के नीचे दिखता है)।\nविंगमैन अपने आप प्लेन के विंगमैन स्लॉट भर देते हैं (आम प्लेन में 2, फ़ोर्ट्रेस बॉम्बर में 4: दोनों तरफ़ एक-एक, साथ ही ऊपर बाएं और ऊपर दाएं एक-एक)।\n\nहर विंगमैन का अपना अलग HP होता है, जो उसके प्रकार से तय होता है; जितना बेहतर प्रकार, उतना मज़बूत। इसका HP बार नहीं दिखता। HP खत्म होने पर विंगमैन फट जाता है और स्टॉक से घट जाता है, फिर थोड़ी देर में बचे हुए स्टॉक से नया विंगमैन आ जाता है। अगर आपका प्लेन गिरा, तो मैदान के सभी विंगमैन भी नष्ट होकर स्टॉक से घट जाते हैं!\n\nविंगमैन के प्रकार हैंगर में खरीदें और बदलें: गन (सीधी फ़ायरिंग) / स्प्रेड (तीन दिशाएं) / मिसाइल (अपने आप लॉक) / बीम (करीब हर 4 सेकंड में 1 सेकंड का लेज़र, दुश्मन की गोलियाँ रोकता है) / बिजली (चेन लाइटनिंग, 3 दुश्मनों तक) / पियर्सिंग (भारी गोले, हर दुश्मन के आर-पार)।\nविंगमैन की गोलियों का रंग हमेशा विंगमैन का अपना ही रहता है, चाहे आप कोई भी प्लेन उड़ाएं।</string>
+    <string name="help_hangar_title">🛩 हैंगर</string>
+    <string name="help_hangar_body">खरीदने के लिए 7 प्लेन हैं (पहले 4 कॉइन से, आखिरी 3 डायमंड से)। जितना महंगा प्लेन, उतना ताकतवर (मैक्स HP भी अलग-अलग है), और हर प्लेन का फ़ायरिंग पैटर्न अपना है:\n· फ़ाल्कन (शुरुआती) — सीधी और तिरछी फ़ायरिंग का अच्छा संतुलन।\n· रेड फ़्लेम — पास-पास लगी कई नलियों वाली गन, बेहद तेज़ फ़ायर रेट।\n· थंडर — भारी रेलगन: कम गोले, पर ज़ोरदार चोट (हर गोले का डैमेज x2, आर-पार नहीं जाता)।\n· फ़ैंटम — चौड़े पंखे जैसी फ़ायरिंग, भीड़ साफ़ करने में सबसे आगे।\n· गैलेक्सी फ़्लैगशिप — गोलियों की चौड़ी दीवार + दोनों किनारों से तिरछी फ़ायरिंग।\n· फ़ोर्ट्रेस बॉम्बर — भारी गोलों की कतारें (डैमेज x2) + कई होमिंग मिसाइलें (मैक्स फ़ायर लेवल पर 4), 4 विंगमैन स्लॉट।\n· विनाशक — वेव कैनन, जो हर दुश्मन के आर-पार जाती है (डैमेज x2)।\nप्लेन और विंगमैन का बदलाव नए गेम में या सप्लाई स्टेशन पर लागू होता है। प्लेन बदलने पर HP का प्रतिशत वही रहता है। गेम जारी रखने पर HP उतना ही रहता है, जितना पिछली बार निकलते समय था।</string>
+    <string name="help_life_title">❤️ HP और रिवाइव</string>
+    <string name="help_life_body" formatted="false">आपके प्लेन का HP होता है (शुरुआती HP प्लेन पर निर्भर है; “मज़बूत आर्मर” से मैक्स HP बढ़ता है):\n· आम दुश्मनों की गोलियाँ: मैक्स HP का 10%–25% डैमेज।\n· बॉस की गोलियाँ: मैक्स HP का 20%–50% डैमेज।\n· बॉस का पियर्सिंग लेज़र (अल्टिमेट अटैक): छूते ही पूरा HP खत्म!\n· दुश्मन से टक्कर: करीब 20%–30% (बॉस से 50%; फटते हुए मलबे से नुकसान नहीं होता)।\nये आँकड़े 100 HP वाले शुरुआती प्लेन के हिसाब से हैं। मैक्स HP जितना ज़्यादा होगा, HP का उतना ही छोटा हिस्सा घटेगा: फ़ुल आर्मर पर आप करीब 20% ज़्यादा टिकते हैं, सबसे ताकतवर प्लेन में करीब 40% ज़्यादा।\n\nप्लेन गिरने पर पहले करीब 1.5 सेकंड का धमाका होता है (धुआँ उठकर छँट जाता है), फिर रिवाइव स्क्रीन आती है। आप डायमंड देकर रिवाइव कर सकते हैं, हर गेम में ज़्यादा से ज़्यादा 4 बार, और कीमत हर बार बढ़ती है: 20 → 40 → 80 → 160 डायमंड। रिवाइव होने पर फ़ुल HP मिलता है और 3 सेकंड तक कोई नुकसान नहीं होता। चाहें तो हार मानकर सीधे नतीजे देख सकते हैं। इस्तेमाल किए गए रिवाइव की गिनती गेम के साथ सेव होती है; रिवाइव स्क्रीन पर गेम छोड़ने के बाद जारी रखने पर आप उसी स्क्रीन पर लौटेंगे।</string>
+    <string name="help_money_title">💰 कॉइन, डायमंड और अपग्रेड</string>
+    <string name="help_money_body" formatted="false">दुश्मन तीन तरह के कॉइन गिराते हैं: ब्रॉन्ज़ = 1 (हमेशा) / सिल्वर = 10 (50%) / गोल्ड = 100 (30%)। बॉस हमेशा ढेर सारे कॉइन गिराता है। मैग्नेट की रेंज में आए कॉइन आपको ज़रूर मिलते हैं।\n\n[डायमंड] प्रीमियम करेंसी (हर 3–6 वेव में 10–20 ज़रूर मिलते हैं), इनके लिए:\n· “नया गेम” पर टैप करने के बाद “युद्ध की तैयारी” — डायमंड से अपग्रेड खरीदें: शुरुआती फ़ायरपावर / मज़बूत आर्मर / बम रैक / कॉइन मैग्नेट (30 डायमंड से शुरू, कीमत बढ़ती जाती है; हर गेम में रीसेट; “फिर से शुरू करें” से भी आप यहीं लौटते हैं)।\n· प्लेन को रिवाइव करना।\n\n[कॉइन] गेम के दौरान सिर्फ़ सप्लाई स्टेशन पर खर्च होते हैं (नीचे देखें)। कठिनाई से कॉइन की कमाई बदलती है: आसान -20%, कठिन +30%।</string>
+    <string name="help_combo_title">🔥 कॉम्बो</string>
+    <string name="help_combo_body">लगातार दुश्मन मार गिराकर कॉम्बो बनाएं और स्कोर मल्टीप्लायर बढ़ाएं:\n· 8 कॉम्बो → x1.5\n· 20 कॉम्बो → x2\n· 40 कॉम्बो → x3\n3 सेकंड तक कोई दुश्मन न गिराने पर या चोट लगने पर कॉम्बो ज़ीरो हो जाता है।</string>
+    <string name="help_enemies_title">👾 दुश्मन गाइड</string>
+    <string name="help_enemies_body">· छोटा लाल प्लेन — तेज़ी से गोता लगाता है; आगे की वेव में निशाना लगाकर फ़ायर करता है।\n· आसमानी स्क्वाड्रन प्लेन — झुंड में, किनारों से घुमावदार रास्ते पर हमला करते हैं।\n· पीला कामिकाज़े — पहले लॉक करता है (लाल चेतावनी लाइन), फिर पूरी रफ़्तार से टक्कर मारता है। फ़ौरन हटें!\n· मझोला नारंगी प्लेन — आप पर निशाना लगाकर फ़ायर करता है।\n· बड़ा बैंगनी प्लेन — तीन दिशाओं में पंखे जैसी फ़ायरिंग, HP बहुत ज़्यादा।\n· ऑलिव रंग का माइनलेयर (वेव 8 से) — स्क्रीन पार करते हुए तैरती माइन बिछाता है, जो समय पूरा होने पर फटकर छर्रे बिखेरती हैं।\n· फ़िरोज़ी शील्ड प्लेन (वेव 12 से) — पहले इसकी एनर्जी शील्ड तोड़ें, तभी इसे डैमेज होगा।\n· मिनी-बॉस (वेव 5/15/25…) — एक HP बार। हर बॉस का रूप, नाम और गोलियों का पैटर्न अलग है, और उनके आने का क्रम हर गेम में बदलता है।\n· बड़ा बॉस (वेव 10/20/30…) — लाल HP बार के ऊपर नीला बार। नीला बार खत्म करें (फ़ेज़ 1), तो लाल बार दिखेगा → बॉस बीच में लौटकर फ़ेज़ 2 में बदलता है (काँटे निकलते हैं, रफ़्तार बढ़ती है, अल्टिमेट ज़्यादा बार आता है और डबल स्पाइरल भी जुड़ जाता है)।\n\nसभी बॉस: बॉस के आने पर दो बार चेतावनी बजती है। उसके आते समय न बॉस को नुकसान होता है, न आपको (बची हुई गोलियाँ आपके आर-पार निकल जाती हैं), फिर थोड़ी देर में असली लड़ाई शुरू होती है। बॉस बीच में मंडराते हुए हमला करता है और थोड़ी-थोड़ी देर में चार्ज होकर (लाल चेतावनी लाइन) पियर्सिंग लेज़र छोड़ता है — इसे छूना मतलब मौत, इसलिए दाएं या बाएं हटकर बचें! बॉस के हारने पर धमाका होता है और कुछ देर बाद सप्लाई स्टेशन आता है।</string>
+    <string name="help_skill_title">⚡ S स्किल</string>
+    <string name="help_skill_body">हर प्लेन की अपनी खास S स्किल है (नीचे दाईं ओर का बटन)। चालू होने पर आम फ़ायरिंग की जगह ज़बरदस्त हमला होता है (डैमेज आम फ़ायरिंग से करीब 5 गुना, फ़ैंटम के क्लोन का 2 गुना; सप्लाई स्टेशन के “वेपन डैमेज” अपग्रेड से यह भी बढ़ता है), और इस दौरान प्लेन और विंगमैन को कोई नुकसान नहीं होता।\nशुरुआत में स्किल 6 सेकंड चलती है और सप्लाई स्टेशन पर इसका समय बढ़ाया जा सकता है: 6→8→10→12→14→16→20 सेकंड (हर बार कीमत बढ़ती है)।\nहर 3–6 वेव में स्किल आइटम ज़रूर गिरता है (स्क्रीन पर एक समय में ज़्यादा से ज़्यादा 2)। इसे सप्लाई स्टेशन पर भी खरीद सकते हैं। आप ज़्यादा से ज़्यादा 5 स्किल रख सकते हैं।\n\n· फ़ाल्कन · लॉक-ऑन शिकार — पंख जैसी होमिंग ब्लेड की लगातार बौछार, जो स्क्रीन के हर दुश्मन का पीछा करती है।\n· रेड फ़्लेम · लावा जेट — प्लेन की नोक से आधी स्क्रीन तक फैली आग, जो दुश्मनों को लगातार जलाती है।\n· थंडर · तूफ़ानी ओवरलोड — गोलियाँ नहीं, बल्कि चेन लाइटनिंग, जो सभी दुश्मनों पर बार-बार गिरती है।\n· फ़ैंटम · फ़ैंटम क्लोन — दोनों तरफ़ आपके दो हमशक्ल आ जाते हैं (विंगमैन और बाहर खिसक जाते हैं) और तीनों एक साथ फ़ायर करते हैं।\n· गैलेक्सी फ़्लैगशिप · सितारों की बौछार — पूरी स्क्रीन जितनी चौड़ी गोलियों की दीवार।\n· विनाशक · विनाश किरण — प्लेन की नोक से निकलता विशाल लेज़र, जो हर चीज़ के आर-पार जाता है।\n· फ़ोर्ट्रेस बॉम्बर · कार्पेट बॉम्बिंग — हर सेकंड 8×3 की कतारों में 24 होमिंग मिसाइलें, जो गिरते ही आसपास के इलाके में धमाका करती हैं।\n\nसाथ ही: मैक्स फ़ायर लेवल पर P उठाने से 6 सेकंड का ओवरड्राइव शुरू होता है। मेन गन और विंगमैन का डैमेज दोगुना (2x) और फ़ायर रेट तेज़ हो जाता है (ओवरड्राइव में बीम विंगमैन लगातार फ़ायर करते हैं और बिजली विंगमैन ज़्यादा तेज़ी से वार करते हैं)।</string>
+    <string name="help_shop_title">🚢 सप्लाई स्टेशन (कैरियर जहाज़)</string>
+    <string name="help_shop_body" formatted="false">वेव 80 तक हर 10 वेव पर और उसके बाद हर 5 वेव पर मित्र सेना का कैरियर जहाज़ आता है। सप्लाई लेने के लिए उसके चमकते घेरे में जाएं। अगर आप 8 सेकंड में अंदर नहीं गए, या “बैटल जारी रखें” पर टैप किया, तो जहाज़ चला जाता है।\n\nयहाँ गेम में कमाए [कॉइन] से खरीदारी होती है (सब कुछ तुरंत लागू):\n· बम पावर (वेव 20 के बाद अनलॉक, कोई सीमा नहीं)\n· विंगमैन +2 खरीदें (विंगमैन बढ़ने पर कीमत बढ़ती है, उनके नष्ट होने पर घटती है)\n· S खरीदें (5 होने पर MAX दिखता है; इस्तेमाल करने पर कीमत घट जाती है)\n· S का समय बढ़ाएं (6→20 सेकंड)\n· वेपन डैमेज (कोई सीमा नहीं, हर लेवल पर +10%)\n· HP रिपेयर (कीमत घटे हुए HP के हिसाब से: HP जितना कम, कीमत उतनी ज़्यादा; HP फ़ुल होने पर उपलब्ध नहीं)\n· हैंगर / डायमंड एक्सचेंज / बेसिक सप्लाई (वहीं डायमंड से अपग्रेड)</string>
+    <string name="help_difficulty_title">📈 बढ़ती कठिनाई</string>
+    <string name="help_difficulty_body">हर वेव के साथ दुश्मनों और बॉस का HP थोड़ा-थोड़ा बढ़ता है और उनकी गोलियाँ तेज़ होती जाती हैं (एक सीमा तक)। अपग्रेड, विंगमैन और बम का समझदारी से इस्तेमाल करें और आगे तक जाएं।</string>
+    <string name="help_save_title">💾 प्रोग्रेस और सेव</string>
+    <string name="help_save_body">हर वेव की शुरुआत में गेम अपने आप सेव होता है; पॉज़ मेनू में “सेव करके निकलें” चुनने पर या किसी दूसरे ऐप पर जाने पर भी सेव होता है।\nसेव किया हुआ गेम होने पर मेन मेनू में “गेम जारी रखें” बटन दिखता है, जिससे आप सेव की गई वेव से आगे खेल सकते हैं।\nगेम खत्म होने पर सेव मिट जाता है और आपका स्कोर अपने आप हाई स्कोर लिस्ट (टॉप 10) में जुड़ जाता है।</string>
+</resources>

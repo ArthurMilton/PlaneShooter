@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">Comienza en %1$s s</string>
+    <string name="splash_skip">Toca para saltar</string>
+
+    <!-- 通用 -->
+    <string name="back">Volver</string>
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="need_coins">Faltan %1$s monedas</string>
+    <string name="need_diamonds">Faltan %1$s diamantes</string>
+    <string name="exchange_title">Cambiar diamantes</string>
+    <string name="exchange_message">%1$s diamantes → %2$s monedas</string>
+    <string name="exchange_ok">Cambiar</string>
+    <string name="menu_best">Mejor puntuación: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">Continuar</string>
+    <string name="menu_new">Nueva partida</string>
+    <string name="menu_hangar">Hangar</string>
+    <string name="menu_scores">Récords</string>
+    <string name="menu_settings">Ajustes</string>
+    <string name="menu_help">Ayuda</string>
+    <string name="newgame_title">Empezar una nueva partida</string>
+    <string name="newgame_message">Tienes una partida sin terminar. Si empiezas una nueva, perderás ese progreso. ¿Quieres continuar?</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_system">Idioma del sistema</string>
+    <string name="settings_feedback">Sonido y vibración</string>
+    <string name="settings_sound">Efectos de sonido</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_vibrate">Vibración</string>
+    <string name="settings_difficulty">Dificultad (para nuevas partidas)</string>
+    <string name="difficulty_easy">Fácil</string>
+    <string name="difficulty_normal">Normal</string>
+    <string name="difficulty_hard">Difícil</string>
+    <string name="settings_control">Controles (también puedes cambiarlos en pausa)</string>
+    <string name="control_relative">Arrastre relativo</string>
+    <string name="control_follow">Seguir el dedo</string>
+    <string name="settings_sensitivity">Sensibilidad (solo con arrastre relativo)</string>
+    <string name="settings_hint">Consejo: arrastra el dedo por cualquier parte de la pantalla para pilotar. A mayor sensibilidad, más rápido se mueve la nave.</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">Hangar</string>
+    <string name="tab_ships">Naves</string>
+    <string name="tab_wings">Escoltas</string>
+    <string name="stat_attack">Ataque</string>
+    <string name="stat_hp">Vida</string>
+    <string name="stat_slots">Espacios de escolta</string>
+    <string name="in_use">En uso</string>
+    <string name="owned">Obtenida</string>
+    <string name="owned_count">Tienes: %1$s</string>
+    <string name="buy_equip">Comprar y equipar</string>
+    <string name="change">Cambiar</string>
+    <string name="hangar_hint">Los cambios de nave y escolta se aplican en una nueva partida o en la estación de suministros. La vida de cada escolta depende de su tipo: las más caras aguantan más.</string>
+    <string name="hangar_equip">Equipar</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">Ataque %1$s · Vida %2$s · Espacios de escolta %3$s</string>
+    <string name="ship_falcon">Halcón</string>
+    <string name="ship_flame">Llama Roja</string>
+    <string name="ship_thunder">Trueno</string>
+    <string name="ship_phantom">Fantasma</string>
+    <string name="ship_flagship">Nave Insignia Estelar</string>
+    <string name="ship_annihilator">Aniquilador</string>
+    <string name="ship_fortress">Bombardero Fortaleza</string>
+    <string name="ship_falcon_desc">Disparos rectos equilibrados y, a niveles altos, también en diagonal</string>
+    <string name="ship_flame_desc">Varios cañones muy juntos con una cadencia altísima</string>
+    <string name="ship_thunder_desc">Cañón de riel pesado: pocos disparos, pero demoledores (daño x2 por disparo, no perfora)</string>
+    <string name="ship_phantom_desc">Disparo en abanico muy amplio, ideal para limpiar grupos</string>
+    <string name="ship_flagship_desc">Ancho muro de balas más disparos diagonales por los flancos</string>
+    <string name="ship_annihilator_desc">Cañón de ondas que atraviesa a todos los enemigos (daño x2)</string>
+    <string name="ship_fortress_desc">Hileras de proyectiles pesados (daño x2) + varios misiles teledirigidos (4 con la potencia al máximo) y 4 espacios de escolta</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">Cacería Teledirigida</string>
+    <string name="skill_flame">Chorro de Magma</string>
+    <string name="skill_thunder">Sobrecarga de Tormenta</string>
+    <string name="skill_phantom">Clones Fantasma</string>
+    <string name="skill_flagship">Andanada Estelar</string>
+    <string name="skill_annihilator">Rayo Aniquilador</string>
+    <string name="skill_fortress">Bombardeo Masivo</string>
+    <string name="skill_falcon_desc">Un torrente constante de plumas cortantes que persiguen a todos los enemigos en pantalla</string>
+    <string name="skill_flame_desc">Un cono de fuego que cubre media pantalla y quema sin parar</string>
+    <string name="skill_thunder_desc">En lugar de balas, relámpagos en cadena que saltan una y otra vez entre todos los enemigos</string>
+    <string name="skill_phantom_desc">Invoca dos copias a tus costados (las escoltas se apartan hacia afuera) y las tres naves disparan a la vez</string>
+    <string name="skill_flagship_desc">Un muro de balas que ocupa todo el ancho de la pantalla</string>
+    <string name="skill_annihilator_desc">Un láser gigantesco que sale de la punta de la nave y lo atraviesa todo</string>
+    <string name="skill_fortress_desc">24 misiles teledirigidos por segundo en formación de 8×3, con explosión en área al impactar</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">Escolta ametralladora</string>
+    <string name="wing_spread">Escolta dispersora</string>
+    <string name="wing_missile">Escolta lanzamisiles</string>
+    <string name="wing_beam">Escolta láser</string>
+    <string name="wing_arc">Escolta eléctrica</string>
+    <string name="wing_piercer">Escolta perforante</string>
+    <string name="wing_gun_desc">Disparo recto, daño constante</string>
+    <string name="wing_spread_desc">Disparo en tres direcciones, mayor cobertura</string>
+    <string name="wing_missile_desc">Misiles teledirigidos que fijan el blanco solos</string>
+    <string name="wing_beam_desc">Dispara un láser de 1 s cada 4 s aprox.; el láser bloquea las balas enemigas</string>
+    <string name="wing_arc_desc">Relámpago en cadena que alcanza hasta a 3 enemigos</string>
+    <string name="wing_piercer_desc">Cañón pesado que atraviesa a todos los enemigos (daño x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">Avispón Rojo</string>
+    <string name="boss_small_1">Escorpión Venenoso</string>
+    <string name="boss_small_2">Érebo</string>
+    <string name="boss_small_3">Fauces de Hierro</string>
+    <string name="boss_small_4">Tiburón Rabioso</string>
+    <string name="boss_small_5">Devorador de Estrellas</string>
+    <string name="boss_small_6">Sombra Siniestra</string>
+    <string name="boss_small_7">Halcón Sanguinario</string>
+    <string name="boss_small_8">General de la Plaga</string>
+    <string name="boss_small_9">Rasgacielos</string>
+    <string name="boss_big_0">Coloso del Apocalipsis</string>
+    <string name="boss_big_1">Señor del Abismo</string>
+    <string name="boss_big_2">Tirano de los Cielos</string>
+    <string name="boss_big_3">Rey del Infierno</string>
+    <string name="boss_big_4">Nave Nodriza del Vacío</string>
+    <string name="boss_big_5">Dios del Trueno</string>
+    <string name="boss_big_6">Heraldo de la Muerte</string>
+    <string name="boss_big_7">Titán Estelar</string>
+    <string name="boss_big_8">Juicio Final</string>
+    <string name="boss_big_9">Rey de la Aniquilación</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">Preparación de combate</string>
+    <string name="prebattle_sub">Gasta diamantes antes de cada partida. Las mejoras solo duran esa partida y se pierden al reiniciar.</string>
+    <string name="basic_title">Suministros básicos</string>
+    <string name="basic_sub">Refuerza tu nave aquí con diamantes</string>
+    <string name="prebattle_fight">¡Al combate!</string>
+    <string name="level_label">Nivel</string>
+    <string name="level_max">Nivel máx.</string>
+    <string name="up_fire">Potencia de fuego inicial</string>
+    <string name="up_fire_desc">Empiezas con +1 nivel de potencia de fuego</string>
+    <string name="up_armor">Blindaje reforzado</string>
+    <string name="up_armor_desc">Vida máxima +25</string>
+    <string name="up_bomb">Portabombas</string>
+    <string name="up_bomb_desc">Empiezas con +1 bomba</string>
+    <string name="up_magnet">Imán de monedas</string>
+    <string name="up_magnet_desc">Atrae monedas y objetos desde más lejos</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">Daño de armas</string>
+    <string name="up_damage_desc" formatted="false">Daño de todas las armas +10%, sin límite de mejoras</string>
+    <string name="up_damage_bonus">(daño +%1$s%%)</string>
+    <string name="upgrade_title">Mejorar nave</string>
+    <string name="upgrade_hint">Gana monedas derribando enemigos; se acumulan automáticamente. Las mejoras se aplican en “Nueva partida”.</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">Récords</string>
+    <string name="scores_clear">Borrar récords</string>
+    <string name="scores_clear_message">¿Quieres borrar todos los récords? Esta acción no se puede deshacer.</string>
+    <string name="scores_clear_ok">Borrar</string>
+    <string name="scores_empty">Aún no hay récords\n¡Juega una partida y consigue el primero!</string>
+    <string name="scores_score">Puntos</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">Oleada %1$s</string>
+    <string name="hud_combo">Combo</string>
+    <string name="hud_wings">Escoltas ×%1$s</string>
+    <string name="hud_overdrive">⚡ Furia %1$ss</string>
+    <string name="hud_ult_charge">⚠ Láser inminente</string>
+    <string name="hud_warning">¡ALERTA!</string>
+    <string name="hud_mini_boss">MINI-BOSS</string>
+    <string name="hud_phase_two">Fase 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">Diamantes +%1$s</string>
+    <string name="pop_shield_break">¡Escudo roto!</string>
+    <string name="pop_fire_up">¡Más potencia!</string>
+    <string name="pop_overdrive">¡¡FURIA!!</string>
+    <string name="pop_wing">Escoltas +2</string>
+    <string name="pop_skill">Habilidad +1</string>
+    <string name="pop_bomb">Bomba +1</string>
+    <string name="pop_shield">¡Escudo activado!</string>
+    <string name="pop_repair">Reparación +%1$s</string>
+    <string name="pop_revive">¡Reviviste!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_restart">Reiniciar</string>
+    <string name="help_title">Ayuda</string>
+    <string name="pause_save_exit">Guardar y salir</string>
+    <string name="pause_hint">El cambio de control se aplica al instante · El progreso se guarda automáticamente al salir</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">Entra en el anillo para reabastecerte</string>
+    <string name="shop_title">Estación de suministros</string>
+    <string name="shop_bomb">Potencia de bombas</string>
+    <string name="shop_unlock">Desde la oleada 20</string>
+    <string name="shop_wing">Comprar escoltas</string>
+    <string name="shop_skill">Comprar S</string>
+    <string name="shop_duration">Duración de S</string>
+    <string name="shop_continue">Seguir combatiendo</string>
+    <string name="repair">Reparar</string>
+    <string name="run_stats">Esta partida</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">NAVE DERRIBADA</string>
+    <string name="revive_left">Resurrecciones restantes: %1$s / %2$s</string>
+    <string name="revive_bank">Tus diamantes: %1$s</string>
+    <string name="revive_button">Revivir (%1$s diamantes)</string>
+    <string name="revive_give_up">Rendirse y ver resultados</string>
+    <string name="revive_hint">Vuelves con la vida al máximo y 3 segundos de invencibilidad</string>
+
+    <!-- 结算 -->
+    <string name="over_title">FIN DE LA PARTIDA</string>
+    <string name="over_new_record">★ ¡Nuevo récord! ★</string>
+    <string name="over_best">"Récord  %1$s"</string>
+    <string name="over_wave">Llegaste a la oleada %1$s</string>
+    <string name="over_again">Jugar otra vez</string>
+    <string name="over_menu">Menú principal</string>
+    <string name="stat_kills">Derribos</string>
+    <string name="stat_max_combo">Combo máximo</string>
+    <string name="stat_time">Tiempo</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 Controles</string>
+    <string name="help_controls_body" formatted="false">Arrastra el dedo por cualquier parte de la pantalla para pilotar. La nave dispara sola.\n\nHay dos modos de control (puedes cambiarlos cuando quieras en los ajustes o en el menú de pausa):\n· Arrastre relativo — la nave copia el movimiento de tu dedo; la sensibilidad es ajustable.\n· Seguir el dedo — la nave se coloca justo encima de tu dedo y va adonde apuntes.\n\nBotón de bomba (abajo a la izquierda): ¡elimina todas las balas enemigas, causa graves daños a todos los enemigos en pantalla y le quita a un Boss entre el 60% y el 75% de su vida máxima! Después tarda 5 segundos en recargarse (el botón muestra la cuenta regresiva). No se puede usar mientras un Boss entra en escena o se transforma (el botón se pone gris). La potencia de las bombas baja un poco con el paso de las oleadas, pero puedes aumentarla sin límite con “Potencia de bombas” en la estación de suministros. Puedes acumular todas las bombas que quieras.</string>
+    <string name="help_items_title">🎁 Objetos</string>
+    <string name="help_items_body" formatted="false">"Los enemigos derribados pueden soltar objetos. Cuando un objeto entra en tu radio de atracción, siempre llega hasta ti:\n· P (azul) — sube la potencia de fuego, hasta el nivel 5. El nivel 3 desbloquea misiles teledirigidos y el nivel 5 los dispara de dos en dos.\n  Si recoges otra P con la potencia al máximo, ¡entras en Furia durante 6 segundos y disparas muchísimo más rápido!\n· B (naranja) — bomba +1.\n· W (cian) — escoltas +2.\n· H (verde) — reparación de emergencia: recupera el 40% de la vida máxima (garantizada cada 4-7 oleadas).\n· D (azul) — escudo: al tocarlo, un campo de energía protege a toda la formación (nave + escoltas) durante 6 segundos y absorbe las balas enemigas que lo tocan (garantizado cada 2-3 oleadas).\n· S (morado) — habilidad (ver más abajo).\n· Diamante (gema cian) — moneda premium (10-20 garantizados cada 3-6 oleadas; se usan en la preparación de combate y para revivir).\n\nLos objetos como P/W/B/S/D rebotan en los bordes de la pantalla y nunca desaparecen. Las monedas se pierden si salen de la pantalla.\nCada golpe que recibes te quita vida, baja 1 nivel tu potencia de fuego y elimina las balas cercanas (2 segundos de invencibilidad)."</string>
+    <string name="help_wingmen_title">✈️ Escoltas</string>
+    <string name="help_wingmen_body">Los enemigos derribados pueden soltar objetos W. Cada uno te da +2 escoltas (tu reserva aparece en la parte inferior).\nLas escoltas ocupan automáticamente los espacios de escolta de tu nave (2 en las naves normales y 4 en el Bombardero Fortaleza: una a cada lado, más otra arriba a la izquierda y otra arriba a la derecha).\n\nCada escolta tiene su propia vida fija, que depende de su tipo: las mejores aguantan más. No se muestra ninguna barra de vida. Al llegar a cero, la escolta explota y se descuenta de tu reserva; poco después, otra de la reserva ocupa su lugar. ¡Si derriban tu nave, pierdes todas las escoltas que estén en combate!\n\nCompra y cambia el tipo de escolta en el “Hangar”: Ametralladora (disparo recto) / Dispersora (tres direcciones) / Lanzamisiles (fija el blanco sola) / Láser (dispara 1 segundo cada 4 segundos aprox. y bloquea las balas enemigas) / Eléctrica (relámpago en cadena, hasta 3 enemigos) / Perforante (proyectiles pesados que atraviesan a todos los enemigos).\nLas balas de las escoltas siempre conservan su propio color, sin importar qué nave uses.</string>
+    <string name="help_hangar_title">🛩 Hangar</string>
+    <string name="help_hangar_body">Hay 7 naves a la venta (las 4 primeras cuestan monedas; las 3 últimas, diamantes). Cuanto más cara es una nave, más poderosa es (también cambia la vida máxima), y cada una tiene su propio patrón de disparo:\n· Halcón (inicial) — disparos rectos equilibrados y, a niveles altos, también en diagonal.\n· Llama Roja — varios cañones muy juntos con una cadencia altísima.\n· Trueno — cañón de riel pesado: pocos disparos, pero demoledores (daño x2 por disparo, no perfora).\n· Fantasma — disparo en abanico muy amplio, ideal para limpiar grupos.\n· Nave Insignia Estelar — ancho muro de balas más disparos diagonales por los flancos.\n· Bombardero Fortaleza — hileras de proyectiles pesados (daño x2) + varios misiles teledirigidos (4 con la potencia al máximo) y 4 espacios de escolta.\n· Aniquilador — cañón de ondas que atraviesa a todos los enemigos (daño x2).\nLos cambios de nave y escolta se aplican en una nueva partida o en la estación de suministros. Al cambiar de nave conservas el mismo porcentaje de vida. Si continúas una partida guardada, vuelves con la vida que tenías al salir.</string>
+    <string name="help_life_title">❤️ Vida y resurrección</string>
+    <string name="help_life_body" formatted="false">Tu nave tiene puntos de vida (la base depende de la nave y “Blindaje reforzado” aumenta el máximo):\n· Balas de enemigos normales: quitan entre el 10% y el 25% de la vida máxima.\n· Balas de un Boss: quitan entre el 20% y el 50% de la vida máxima.\n· Láser perforante de un Boss (ataque definitivo): ¡un solo roce te deja sin vida!\n· Choque con un enemigo: entre el 20% y el 30% aprox. (50% si es un Boss; los restos en plena explosión no hacen daño).\nEstas cifras corresponden a la nave inicial, con 100 de vida. Cuanto mayor es tu vida máxima, menor es la proporción que pierdes: con el blindaje al máximo aguantas un 20% más, y con la nave más fuerte, un 40% más, aproximadamente.\n\nCuando derriban tu nave, se ve una explosión de unos 1.5 segundos y luego aparece la pantalla para revivir. Puedes revivir con diamantes hasta 4 veces por partida, con un costo creciente de 20 → 40 → 80 → 160 diamantes. Vuelves con la vida al máximo y 3 segundos de invencibilidad. También puedes rendirte e ir directo a los resultados. Las veces que has revivido se guardan con la partida. Si sales en la pantalla para revivir, al continuar volverás a ella.</string>
+    <string name="help_money_title">💰 Monedas, diamantes y mejoras</string>
+    <string name="help_money_body" formatted="false">Los enemigos derribados sueltan tres tipos de monedas: bronce = 1 (siempre) / plata = 10 (50%) / oro = 100 (30%). Un Boss siempre suelta un montón de monedas. Las monedas que entran en el radio del imán siempre llegan a ti.\n\nDIAMANTES — Moneda premium (10-20 garantizados cada 3-6 oleadas). Sirven para:\n· La “Preparación de combate”, que aparece al tocar “Nueva partida”: compra mejoras de Potencia de fuego inicial / Blindaje reforzado / Portabombas / Imán de monedas (desde 30 diamantes, con precio creciente; se reinician en cada partida y “Reiniciar” también te trae de vuelta aquí).\n· Revivir tu nave.\n\nMONEDAS — Se gastan durante la partida, solo en la estación de suministros (ver más abajo). La dificultad cambia cuántas monedas ganas: Fácil -20%, Difícil +30%.</string>
+    <string name="help_combo_title">🔥 Combo</string>
+    <string name="help_combo_body">Derriba enemigos seguidos para acumular combo y aumentar tu multiplicador de puntos:\n· Combo 8 → x1.5\n· Combo 20 → x2\n· Combo 40 → x3\nEl combo vuelve a cero si pasas 3 segundos sin derribar a nadie o si te golpean.</string>
+    <string name="help_enemies_title">👾 Guía de enemigos</string>
+    <string name="help_enemies_body">· Caza rojo pequeño — se lanza en picada a gran velocidad; en oleadas avanzadas dispara apuntándote.\n· Escuadrón cian — grupos que atacan por los flancos en trayectorias curvas.\n· Kamikaze amarillo — primero te fija como blanco (línea roja de aviso) y luego embiste a toda velocidad. ¡Esquívalo!\n· Caza naranja mediano — dispara apuntándote.\n· Nave morada grande — abanico de balas en tres direcciones y mucha vida.\n· Minador verde oliva (desde la oleada 8) — cruza la pantalla soltando minas flotantes que, pasado un tiempo, estallan en metralla.\n· Nave escudo turquesa (desde la oleada 12) — tienes que romper su escudo de energía para poder dañarla.\n· Mini-BOSS (oleadas 5/15/25…) — una sola barra de vida. Cada Boss tiene su propia forma, nombre y patrones de balas, y el orden de aparición cambia en cada partida.\n· Gran BOSS (oleadas 10/20/30…) — una barra de vida azul sobre otra roja: vacía la azul (fase 1) y quedará la roja al descubierto → vuelve al centro y se transforma para la fase 2 (le salen púas, se mueve más rápido, usa más a menudo su ataque definitivo y añade dobles espirales).\n\nTodos los BOSS: suenan dos alarmas cuando aparece uno. Durante su entrada, tanto el Boss como tú son invencibles (las balas que queden te atraviesan sin dañarte) y poco después empieza el combate. Ataca moviéndose por el centro y, cada cierto tiempo, carga energía (línea roja de aviso) y dispara un láser perforante: si te toca, estás perdido, ¡así que esquívalo hacia los lados! Al derrotarlo hay una explosión y, poco después, llega la estación de suministros.</string>
+    <string name="help_skill_title">⚡ Habilidades S</string>
+    <string name="help_skill_body">Cada nave tiene su propia habilidad S (botón de abajo a la derecha). Mientras está activa, tus disparos se convierten en un ataque muy poderoso (unas 5 veces el daño normal, o 2 veces en el caso de los clones del Fantasma; también mejora con “Daño de armas” de la estación de suministros), y tanto tu nave como tus escoltas son invencibles todo ese tiempo.\nAl principio dura 6 segundos y puedes mejorarla en la estación de suministros: 6→8→10→12→14→16→20 segundos (cada nivel cuesta más).\nCada 3-6 oleadas cae una habilidad garantizada (como máximo pueden esperar 2 en pantalla). También puedes comprarlas en la estación de suministros. Puedes llevar hasta 5.\n\n· Halcón · Cacería Teledirigida — un torrente constante de plumas cortantes que persiguen a todos los enemigos en pantalla.\n· Llama Roja · Chorro de Magma — un cono de fuego que cubre media pantalla y quema sin parar.\n· Trueno · Sobrecarga de Tormenta — en lugar de balas, relámpagos en cadena que saltan una y otra vez entre todos los enemigos.\n· Fantasma · Clones Fantasma — invoca dos copias a tus costados (las escoltas se apartan hacia afuera) y las tres naves disparan a la vez.\n· Nave Insignia Estelar · Andanada Estelar — un muro de balas que ocupa todo el ancho de la pantalla.\n· Aniquilador · Rayo Aniquilador — un láser gigantesco que sale de la punta de la nave y lo atraviesa todo.\n· Bombardero Fortaleza · Bombardeo Masivo — 24 misiles teledirigidos por segundo en formación de 8×3, con explosión en área al impactar.\n\nAdemás: si recoges P con la potencia al máximo, entras en Furia durante 6 segundos. Tu cañón principal y tus escoltas hacen el doble de daño (x2) y disparan más rápido (durante la Furia, las escoltas láser disparan sin parar y las eléctricas atacan más seguido).</string>
+    <string name="help_shop_title">🚢 Estación de suministros (portaaviones)</string>
+    <string name="help_shop_body" formatted="false">Un portaaviones aliado llega cada 10 oleadas hasta la oleada 80 y, a partir de ahí, cada 5. Entra en su anillo luminoso para reabastecerte. Si no entras en 8 segundos, o cuando tocas “Seguir combatiendo”, el portaaviones se va.\n\nAquí gastas las monedas que ganas en la partida (todo tiene efecto inmediato):\n· Potencia de bombas (se desbloquea en la oleada 20, sin límite)\n· Comprar escoltas +2 (el precio sube con las que tienes y baja cuando pierdes alguna)\n· Comprar S (al llegar a 5 aparece MAX; el precio baja cuando las usas)\n· Duración de S (6→20 segundos)\n· Daño de armas (sin límite, +10% por nivel)\n· Reparar nave (el precio depende de la vida que te falta: cuanta menos te quede, más cuesta; no disponible con la vida completa)\n· Hangar / cambio de diamantes / suministros básicos (refuerzos inmediatos con diamantes)</string>
+    <string name="help_difficulty_title">📈 Dificultad creciente</string>
+    <string name="help_difficulty_body">Con cada oleada, los enemigos y los Boss tienen un poco más de vida y sus balas van cada vez más rápido (hasta cierto límite). Aprovecha bien las mejoras, las escoltas y las bombas para llegar más lejos.</string>
+    <string name="help_save_title">💾 Progreso y guardado</string>
+    <string name="help_save_body">La partida se guarda automáticamente al empezar cada oleada, y también al elegir “Guardar y salir” en el menú de pausa o al cambiar a otra aplicación.\nSi hay una partida guardada, el menú principal muestra el botón “Continuar”, que te lleva a la oleada guardada.\nCuando la partida termina, se borra lo guardado y tu puntuación pasa a la lista de récords (los 10 mejores).</string>
+</resources>

@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 名称与启动画面 -->
+    <string name="app_name">Plane Shooter</string>
+    <string name="title_main">PLANE SHOOTER</string>
+    <string name="title_sub">星河战机</string>
+    <string name="splash_countdown">گیم %1$s سیکنڈ میں شروع ہوگی</string>
+    <string name="splash_skip">اسکپ کرنے کے لیے ٹیپ کریں</string>
+
+    <!-- 通用 -->
+    <string name="back">واپس</string>
+    <string name="ok">ٹھیک ہے</string>
+    <string name="cancel">منسوخ کریں</string>
+    <string name="need_coins">%1$s سکے کم ہیں</string>
+    <string name="need_diamonds">%1$s ہیرے کم ہیں</string>
+    <string name="exchange_title">ہیروں کا تبادلہ</string>
+    <string name="exchange_message">%1$s ہیرے ← %2$s سکے</string>
+    <string name="exchange_ok">تبادلہ کریں</string>
+    <string name="menu_best">بہترین اسکور: %1$s</string>
+
+    <!-- 主菜单 -->
+    <string name="menu_continue">جاری رکھیں</string>
+    <string name="menu_new">نئی گیم</string>
+    <string name="menu_hangar">ہینگر</string>
+    <string name="menu_scores">ہائی اسکورز</string>
+    <string name="menu_settings">سیٹنگز</string>
+    <string name="menu_help">مدد</string>
+    <string name="newgame_title">نئی گیم شروع کریں</string>
+    <string name="newgame_message">آپ کی ایک گیم ابھی ادھوری ہے۔ نئی گیم شروع کرنے سے وہ مٹ جائے گی۔ کیا آپ جاری رکھنا چاہتے ہیں؟</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">سیٹنگز</string>
+    <string name="settings_language">زبان</string>
+    <string name="language_system">سسٹم کی زبان</string>
+    <string name="settings_feedback">آواز اور وائبریشن</string>
+    <string name="settings_sound">ساؤنڈ ایفیکٹس</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_vibrate">وائبریشن</string>
+    <string name="settings_difficulty">مشکل کا درجہ (نئی گیم پر لاگو)</string>
+    <string name="difficulty_easy">آسان</string>
+    <string name="difficulty_normal">نارمل</string>
+    <string name="difficulty_hard">مشکل</string>
+    <string name="settings_control">کنٹرول کا طریقہ (وقفے کے مینو میں بھی بدل سکتے ہیں)</string>
+    <string name="control_relative">ریلیٹو ڈریگ</string>
+    <string name="control_follow">انگلی کے ساتھ</string>
+    <string name="settings_sensitivity">حساسیت (صرف ریلیٹو ڈریگ کے لیے)</string>
+    <string name="settings_hint">ٹپ: جہاز اڑانے کے لیے اسکرین پر کہیں بھی انگلی گھسیٹیں۔ حساسیت جتنی زیادہ ہوگی، جہاز اتنا ہی تیز چلے گا۔</string>
+
+    <!-- 机库 -->
+    <string name="hangar_title">ہینگر</string>
+    <string name="tab_ships">جہاز</string>
+    <string name="tab_wings">ونگ مین</string>
+    <string name="stat_attack">حملہ</string>
+    <string name="stat_hp">ہیلتھ</string>
+    <string name="stat_slots">ونگ مین سلاٹ</string>
+    <string name="in_use">زیرِ استعمال</string>
+    <string name="owned">موجود</string>
+    <string name="owned_count">موجود: %1$s</string>
+    <string name="buy_equip">خریدیں اور منتخب کریں</string>
+    <string name="change">تبدیل کریں</string>
+    <string name="hangar_hint">جہاز یا ونگ مین کی تبدیلی نئی گیم یا سپلائی اسٹیشن پر لاگو ہوتی ہے۔ ونگ مین کی ہیلتھ قسم کے مطابق مقرر ہے: جتنا مہنگا، اتنا مضبوط۔</string>
+    <string name="hangar_equip">منتخب کریں</string>
+
+    <!-- 战机 -->
+    <string name="ship_stats">حملہ %1$s · ہیلتھ %2$s · ونگ مین سلاٹ %3$s</string>
+    <string name="ship_falcon">شاہین</string>
+    <string name="ship_flame">سرخ شعلہ</string>
+    <string name="ship_thunder">رعد</string>
+    <string name="ship_phantom">فینٹم</string>
+    <string name="ship_flagship">کہکشانی فلیگ شپ</string>
+    <string name="ship_annihilator">تباہ کن</string>
+    <string name="ship_fortress">قلعہ بمبار</string>
+    <string name="ship_falcon_desc">متوازن سیدھا فائر + اونچے لیول پر ترچھا فائر</string>
+    <string name="ship_flame_desc">قریب قریب لگی کئی مشین گنیں، فائر کی رفتار انتہائی تیز</string>
+    <string name="ship_thunder_desc">بھاری ریل گن: گولیاں کم مگر چوٹ سخت (ہر گولی کا ڈیمیج x2، آر پار نہیں ہوتی)</string>
+    <string name="ship_phantom_desc">چوڑا پنکھے نما فائر، چھوٹے دشمنوں کے جھنڈ صاف کرنے میں ماہر</string>
+    <string name="ship_flagship_desc">گولیوں کی چوڑی دیوار + اطراف سے ترچھا فائر</string>
+    <string name="ship_annihilator_desc">ویو کینن جو تمام دشمنوں کے آر پار ہو جاتی ہے (ڈیمیج x2)</string>
+    <string name="ship_fortress_desc">بھاری گولیوں کی قطاریں (ڈیمیج x2) + کئی ہومنگ میزائل (مکمل فائر لیول پر 4)، 4 ونگ مین سلاٹ</string>
+
+    <!-- 战机专属技能 -->
+    <string name="skill_falcon">لاک آن شکار</string>
+    <string name="skill_flame">آتشیں دھار</string>
+    <string name="skill_thunder">بجلی کا طوفان</string>
+    <string name="skill_phantom">فینٹم کلونز</string>
+    <string name="skill_flagship">ستاروں کی بوچھاڑ</string>
+    <string name="skill_annihilator">شعاعِ فنا</string>
+    <string name="skill_fortress">کارپٹ بمباری</string>
+    <string name="skill_falcon_desc">پیچھا کرنے والے پر نما بلیڈز کی مسلسل بوچھاڑ جو اسکرین کے ہر دشمن کا تعاقب کرتی ہے</string>
+    <string name="skill_flame_desc">جہاز کی نوک سے آدھی اسکرین پر پھیلی آگ نکلتی ہے جو دشمنوں کو مسلسل جلاتی ہے</string>
+    <string name="skill_thunder_desc">گولیاں نہیں، بلکہ زنجیری بجلی جو تمام دشمنوں کے درمیان بار بار لپکتی ہے</string>
+    <string name="skill_phantom_desc">آپ کے دونوں طرف 2 ہم شکل جہاز آ جاتے ہیں (ونگ مین مزید باہر ہو جاتے ہیں) اور تینوں ایک ساتھ فائر کرتے ہیں</string>
+    <string name="skill_flagship_desc">اسکرین کی پوری چوڑائی پر گولیوں کی ٹھوس دیوار</string>
+    <string name="skill_annihilator_desc">جہاز کی نوک سے نکلتا دیوہیکل لیزر جو ہر چیز کے آر پار ہو جاتا ہے</string>
+    <string name="skill_fortress_desc">ہر سیکنڈ 8×3 کی ترتیب میں 24 ہومنگ میزائل، جو گرنے کی جگہ پر دور تک پھٹتے ہیں</string>
+
+    <!-- 僚机 -->
+    <string name="wing_gun">گن ونگ مین</string>
+    <string name="wing_spread">اسپریڈ ونگ مین</string>
+    <string name="wing_missile">میزائل ونگ مین</string>
+    <string name="wing_beam">بیم ونگ مین</string>
+    <string name="wing_arc">آرک ونگ مین</string>
+    <string name="wing_piercer">پیئرسر ونگ مین</string>
+    <string name="wing_gun_desc">سیدھا فائر کرنے والی گن، مستقل ڈیمیج</string>
+    <string name="wing_spread_desc">تین سمتوں میں فائر، زیادہ پھیلاؤ</string>
+    <string name="wing_missile_desc">دشمن کو خود نشانہ بنانے والے ہومنگ میزائل</string>
+    <string name="wing_beam_desc">تقریباً ہر 4 سیکنڈ بعد 1 سیکنڈ کا لیزر، جو دشمن کی گولیاں بھی روکتا ہے</string>
+    <string name="wing_arc_desc">زنجیری بجلی جو زیادہ سے زیادہ 3 دشمنوں تک لپکتی ہے</string>
+    <string name="wing_piercer_desc">بھاری توپ جو تمام دشمنوں کے آر پار ہو جاتی ہے (ڈیمیج x2)</string>
+
+    <!-- Boss 名号 -->
+    <string name="boss_small_0">سرخ بھڑ</string>
+    <string name="boss_small_1">زہریلا بچھو</string>
+    <string name="boss_small_2">پاتال</string>
+    <string name="boss_small_3">آہنی جبڑا</string>
+    <string name="boss_small_4">جنونی شارک</string>
+    <string name="boss_small_5">ستارہ خور</string>
+    <string name="boss_small_6">سیاہ سایہ</string>
+    <string name="boss_small_7">خونی شاہین</string>
+    <string name="boss_small_8">ٹڈی دل کا سالار</string>
+    <string name="boss_small_9">آسمان شگاف</string>
+    <string name="boss_big_0">تباہی کا دیو</string>
+    <string name="boss_big_1">گہرائیوں کا آقا</string>
+    <string name="boss_big_2">آسمان کا جابر</string>
+    <string name="boss_big_3">شاہِ جہنم</string>
+    <string name="boss_big_4">خلائی مدر شپ</string>
+    <string name="boss_big_5">رعد کا جنگجو</string>
+    <string name="boss_big_6">موت کا قاصد</string>
+    <string name="boss_big_7">ستاروں کا ٹائٹن</string>
+    <string name="boss_big_8">آخری فیصلہ</string>
+    <string name="boss_big_9">شاہِ فنا</string>
+
+    <!-- 战前准备 / 基础补给 -->
+    <string name="prebattle_title">جنگی تیاری</string>
+    <string name="prebattle_sub">ہر گیم سے پہلے ہیرے خرچ کریں۔ اپ گریڈز صرف اسی گیم کے لیے ہیں اور دوبارہ شروع کرنے پر ختم ہو جاتے ہیں۔</string>
+    <string name="basic_title">بنیادی سپلائی</string>
+    <string name="basic_sub">ہیروں سے یہیں اپ گریڈ کریں (فوراً لاگو)</string>
+    <string name="prebattle_fight">جنگ شروع</string>
+    <string name="level_label">لیول</string>
+    <string name="level_max">لیول مکمل</string>
+    <string name="up_fire">ابتدائی فائر پاور</string>
+    <string name="up_fire_desc">شروع میں فائر لیول \u200E+1\u200F</string>
+    <string name="up_armor">مضبوط آرمر</string>
+    <string name="up_armor_desc">زیادہ سے زیادہ ہیلتھ \u200E+25\u200F</string>
+    <string name="up_bomb">بم ریک</string>
+    <string name="up_bomb_desc">شروع میں بم \u200E+1\u200F</string>
+    <string name="up_magnet">سکوں کا مقناطیس</string>
+    <string name="up_magnet_desc">سکے اور آئٹمز زیادہ دور سے کھینچتا ہے</string>
+
+    <!-- 强化商店 -->
+    <string name="up_damage">ہتھیاروں کا ڈیمیج</string>
+    <string name="up_damage_desc" formatted="false">تمام ہتھیاروں کا ڈیمیج \u200E+10%\u200F، اپ گریڈ کی کوئی حد نہیں</string>
+    <string name="up_damage_bonus">(ڈیمیج \u200E+%1$s%%\u200F)</string>
+    <string name="upgrade_title">جہاز اپ گریڈ کریں</string>
+    <string name="upgrade_hint">دشمن کے جہاز گرا کر سکے کمائیں، یہ خود بخود جمع ہوتے ہیں۔ اپ گریڈز ”نئی گیم“ پر لاگو ہوتے ہیں۔</string>
+
+    <!-- 最高分 -->
+    <string name="scores_title">ہائی اسکورز</string>
+    <string name="scores_clear">ریکارڈ صاف کریں</string>
+    <string name="scores_clear_message">کیا تمام ہائی اسکورز مٹا دیے جائیں؟ یہ عمل واپس نہیں ہو سکتا۔</string>
+    <string name="scores_clear_ok">صاف کریں</string>
+    <string name="scores_empty">ابھی کوئی ریکارڈ نہیں\nایک گیم کھیلیں اور اپنا پہلا اسکور بنائیں!</string>
+    <string name="scores_score">اسکور</string>
+
+    <!-- 战斗画面 -->
+    <string name="hud_wave">لہر %1$s</string>
+    <string name="hud_combo">کومبو</string>
+    <string name="hud_wings">ونگ مین ×%1$s</string>
+    <string name="hud_overdrive">⚡ اوور ڈرائیو %1$s سیکنڈ</string>
+    <string name="hud_ult_charge">⚠ لیزر چارج</string>
+    <string name="hud_warning">خبردار!</string>
+    <string name="hud_mini_boss">چھوٹا BOSS</string>
+    <string name="hud_phase_two">مرحلہ 2</string>
+
+    <!-- 战斗中的飘字 -->
+    <string name="pop_diamonds">ہیرے \u200E+%1$s\u200F</string>
+    <string name="pop_shield_break">شیلڈ ٹوٹ گئی!</string>
+    <string name="pop_fire_up">فائر پاور میں اضافہ!</string>
+    <string name="pop_overdrive">اوور ڈرائیو!!</string>
+    <string name="pop_wing">ونگ مین \u200E+2\u200F</string>
+    <string name="pop_skill">اسکل \u200E+1\u200F</string>
+    <string name="pop_bomb">بم \u200E+1\u200F</string>
+    <string name="pop_shield">شیلڈ آن!</string>
+    <string name="pop_repair">مرمت \u200E+%1$s\u200F</string>
+    <string name="pop_revive">پھر سے زندہ!</string>
+
+    <!-- 暂停 -->
+    <string name="pause_title">گیم رکی ہوئی ہے</string>
+    <string name="pause_restart">دوبارہ شروع کریں</string>
+    <string name="help_title">مدد</string>
+    <string name="pause_save_exit">محفوظ کر کے نکلیں</string>
+    <string name="pause_hint">کنٹرول کی تبدیلی فوراً لاگو ہوتی ہے · باہر نکلنے پر گیم خود بخود محفوظ ہو جاتی ہے</string>
+
+    <!-- 补给站 -->
+    <string name="shop_enter_hint">سپلائی کے لیے جہاز کو چمکتے دائرے میں لے جائیں</string>
+    <string name="shop_title">سپلائی اسٹیشن</string>
+    <string name="shop_bomb">بم کی طاقت</string>
+    <string name="shop_unlock">لہر 20 کے بعد کھلے گی</string>
+    <string name="shop_wing">ونگ مین خریدیں</string>
+    <string name="shop_skill">S خریدیں</string>
+    <string name="shop_duration">S کا دورانیہ</string>
+    <string name="shop_continue">جنگ جاری رکھیں</string>
+    <string name="repair">مرمت</string>
+    <string name="run_stats">یہ گیم</string>
+
+    <!-- 复活 -->
+    <string name="revive_title">جہاز تباہ ہو گیا</string>
+    <string name="revive_left">زندہ ہونے کے باقی مواقع: %1$s / %2$s</string>
+    <string name="revive_bank">آپ کے ہیرے: %1$s</string>
+    <string name="revive_button">زندہ ہوں (%1$s ہیرے)</string>
+    <string name="revive_give_up">ہار مانیں، نتیجہ دیکھیں</string>
+    <string name="revive_hint">آپ پوری ہیلتھ اور 3 سیکنڈ کے مکمل تحفظ کے ساتھ لوٹیں گے</string>
+
+    <!-- 结算 -->
+    <string name="over_title">گیم ختم</string>
+    <string name="over_new_record">★ نیا ریکارڈ! ★</string>
+    <string name="over_best">"بہترین اسکور  %1$s"</string>
+    <string name="over_wave">آپ لہر %1$s تک پہنچے</string>
+    <string name="over_again">دوبارہ کھیلیں</string>
+    <string name="over_menu">مین مینو</string>
+    <string name="stat_kills">شکار</string>
+    <string name="stat_max_combo">بہترین کومبو</string>
+    <string name="stat_time">وقت</string>
+
+    <!-- 帮助 -->
+    <string name="help_controls_title">🕹 کنٹرول</string>
+    <string name="help_controls_body" formatted="false">جہاز اڑانے کے لیے اسکرین پر کہیں بھی انگلی گھسیٹیں۔ جہاز خود بخود فائر کرتا ہے۔\n\nکنٹرول کے دو طریقے ہیں (سیٹنگز یا وقفے کے مینو میں کسی بھی وقت بدلیں):\n· ریلیٹو ڈریگ — جہاز آپ کی انگلی کی حرکت کے مطابق چلتا ہے؛ حساسیت بدلی جا سکتی ہے۔\n· انگلی کے ساتھ — جہاز آپ کی انگلی کے عین اوپر رہتا ہے اور جہاں انگلی جائے وہیں پہنچتا ہے۔\n\nبم کا بٹن (نیچے بائیں): دشمن کی تمام گولیاں صاف کرتا ہے، اسکرین پر موجود ہر دشمن کو شدید نقصان پہنچاتا ہے اور باس کی زیادہ سے زیادہ ہیلتھ کا 60%~75% اڑا دیتا ہے! استعمال کے بعد 5 سیکنڈ کا وقفہ ہوتا ہے (الٹی گنتی بٹن پر نظر آتی ہے)۔ باس کی آمد اور مرحلہ 2 میں تبدیلی کے دوران بم استعمال نہیں ہو سکتا (بٹن سرمئی ہو جاتا ہے)۔ لہروں کے ساتھ بم کی طاقت تھوڑی کم ہوتی جاتی ہے، مگر سپلائی اسٹیشن پر ”بم کی طاقت“ سے اسے بغیر کسی حد کے بڑھایا جا سکتا ہے۔ آپ جتنے چاہیں بم جمع کر سکتے ہیں۔</string>
+    <string name="help_items_title">🎁 آئٹمز</string>
+    <string name="help_items_body" formatted="false">"تباہ ہونے والے دشمن کبھی کبھی آئٹمز گراتے ہیں۔ کھینچنے کی حد میں آنے کے بعد آئٹم لازماً آپ تک پہنچتا ہے:\n· P (نیلا) — فائر لیول بڑھاتا ہے، زیادہ سے زیادہ لیول 5۔ لیول 3 پر ہومنگ میزائل کھلتے ہیں اور لیول 5 پر جوڑوں میں چلتے ہیں۔\n  فائر لیول مکمل ہونے کے بعد P اٹھائیں تو 6 سیکنڈ کے لیے ”اوور ڈرائیو“ شروع ہوتی ہے اور فائر کی رفتار بے حد بڑھ جاتی ہے!\n· B (نارنجی) — بم \u200E+1\u200F۔\n· W (فیروزی) — ونگ مین \u200E+2\u200F۔\n· H (سبز) — ہنگامی مرمت، زیادہ سے زیادہ ہیلتھ کا 40% بحال کرتی ہے (ہر 4~7 لہروں میں یقینی)۔\n· D (نیلا) — شیلڈ: اٹھاتے ہی 6 سیکنڈ کے لیے پوری ٹیم (جہاز + ونگ مین) کو ڈھانپ لیتی ہے۔ دشمن کی جو گولی اسے چھوئے وہ جذب ہو کر غائب ہو جاتی ہے (ہر 2~3 لہروں میں یقینی)۔\n· S (جامنی) — اسکل (تفصیل نیچے)۔\n· ہیرا (فیروزی نگینہ) — قیمتی کرنسی (ہر 3~6 لہروں میں 10~20 ہیرے یقینی، جنگی تیاری اور دوبارہ زندہ ہونے کے لیے)۔\n\nP/W/B/S/D جیسے آئٹمز اسکرین کے کناروں سے ٹکرا کر لوٹ آتے ہیں اور کبھی غائب نہیں ہوتے۔ سکے اسکرین سے باہر گر جائیں تو ضائع ہو جاتے ہیں۔\nہر چوٹ پر ہیلتھ کم ہوتی ہے، فائر لیول 1 درجہ گرتا ہے اور آس پاس کی گولیاں صاف ہو جاتی ہیں (2 سیکنڈ کا مکمل تحفظ)۔"</string>
+    <string name="help_wingmen_title">✈️ ونگ مین</string>
+    <string name="help_wingmen_body">تباہ ہونے والے دشمن کبھی کبھی W آئٹم گراتے ہیں۔ ہر W سے \u200E+2\u200F ونگ مین ملتے ہیں (ذخیرہ اسکرین کے نیچے نظر آتا ہے)۔\nونگ مین خود بخود آپ کے جہاز کے سلاٹ بھر دیتے ہیں (عام جہازوں میں 2، قلعہ بمبار میں 4: دائیں بائیں ایک ایک، اور اوپر دائیں بائیں ایک ایک)۔\n\nہر ونگ مین کی اپنی مقررہ ہیلتھ ہے جو قسم پر منحصر ہے؛ بہتر قسمیں زیادہ مضبوط ہیں۔ ہر ایک کی ہیلتھ الگ گنی جاتی ہے (ہیلتھ بار نہیں ہوتا)۔ ہیلتھ ختم ہوتے ہی وہ پھٹ جاتا ہے اور ذخیرے سے کم ہو جاتا ہے، پھر تھوڑی دیر میں ذخیرے سے دوسرا اس کی جگہ لے لیتا ہے۔ اگر آپ کا جہاز تباہ ہو جائے تو میدان میں موجود تمام ونگ مین بھی ساتھ ہی تباہ ہو کر ذخیرے سے کم ہو جاتے ہیں!\n\nونگ مین کی اقسام ”ہینگر“ میں خریدیں اور بدلیں: گن (سیدھا فائر) / اسپریڈ (تین سمتیں) / میزائل (خود نشانہ بناتا ہے) / بیم (تقریباً ہر 4 سیکنڈ بعد 1 سیکنڈ فائر، دشمن کی گولیاں روکتا ہے) / آرک (زنجیری بجلی، زیادہ سے زیادہ 3 دشمن) / پیئرسر (بھاری گولے جو تمام دشمنوں کے آر پار ہو جاتے ہیں)۔\nونگ مین کی گولیاں ہمیشہ اپنے ہی رنگ کی رہتی ہیں، چاہے آپ کوئی بھی جہاز اڑائیں۔</string>
+    <string name="help_hangar_title">🛩 ہینگر</string>
+    <string name="help_hangar_body">خریدنے کے لیے 7 جہاز ہیں (پہلے 4 سکوں سے، آخری 3 ہیروں سے)۔ جہاز جتنا مہنگا، اتنا طاقتور (زیادہ سے زیادہ ہیلتھ بھی مختلف ہے)، اور ہر ایک کے فائر کا انداز الگ ہے:\n· شاہین (ابتدائی) — متوازن سیدھا فائر + اونچے لیول پر ترچھا فائر۔\n· سرخ شعلہ — قریب قریب لگی کئی مشین گنیں، فائر کی رفتار انتہائی تیز۔\n· رعد — بھاری ریل گن: گولیاں کم مگر چوٹ سخت (ہر گولی کا ڈیمیج x2، آر پار نہیں ہوتی)۔\n· فینٹم — چوڑا پنکھے نما فائر، چھوٹے دشمنوں کے جھنڈ صاف کرنے میں ماہر۔\n· کہکشانی فلیگ شپ — گولیوں کی چوڑی دیوار + اطراف سے ترچھا فائر۔\n· قلعہ بمبار — بھاری گولیوں کی قطاریں (ڈیمیج x2) + کئی ہومنگ میزائل (مکمل فائر لیول پر 4)، 4 ونگ مین سلاٹ۔\n· تباہ کن — ویو کینن جو تمام دشمنوں کے آر پار ہو جاتی ہے (ڈیمیج x2)۔\nجہاز اور ونگ مین کی تبدیلی نئی گیم یا سپلائی اسٹیشن پر لاگو ہوتی ہے۔ جہاز بدلنے پر ہیلتھ کا تناسب وہی رہتا ہے۔ محفوظ گیم جاری رکھنے پر وہی ہیلتھ ملتی ہے جس پر آپ نے چھوڑا تھا۔</string>
+    <string name="help_life_title">❤️ ہیلتھ اور دوبارہ زندگی</string>
+    <string name="help_life_body" formatted="false">آپ کے جہاز کی ہیلتھ ہوتی ہے (بنیادی مقدار جہاز پر منحصر ہے، ”مضبوط آرمر“ سے حد بڑھتی ہے):\n· عام دشمنوں کی گولیاں: زیادہ سے زیادہ ہیلتھ کا 10%~25%۔\n· باس کی گولیاں: زیادہ سے زیادہ ہیلتھ کا 20%~50%۔\n· باس کا آر پار لیزر (مہلک وار): چھوتے ہی پوری ہیلتھ ختم!\n· دشمن سے ٹکر: تقریباً 20%~30% (باس سے 50%؛ پھٹتا ہوا ملبہ نقصان نہیں دیتا)۔\nیہ اعداد 100 ہیلتھ والے ابتدائی جہاز کے ہیں۔ زیادہ سے زیادہ ہیلتھ جتنی بڑھے گی، اصل نقصان کا تناسب اتنا ہی کم ہوگا: مکمل آرمر سے تقریباً 20% اور سب سے طاقتور جہاز سے تقریباً 40% زیادہ برداشت ملتی ہے۔\n\nجہاز تباہ ہونے پر تقریباً 1.5 سیکنڈ کا دھماکا ہوتا ہے اور دھواں چھٹتا ہے، پھر دوبارہ زندہ ہونے کی اسکرین آتی ہے۔ آپ ہیرے دے کر زندہ ہو سکتے ہیں، ہر گیم میں زیادہ سے زیادہ 4 بار، اور قیمت بڑھتی جاتی ہے: 20 ← 40 ← 80 ← 160 ہیرے۔ آپ پوری ہیلتھ اور 3 سیکنڈ کے مکمل تحفظ کے ساتھ لوٹتے ہیں۔ یا ہار مان کر سیدھا نتیجے پر جائیں۔ زندہ ہونے کی تعداد گیم کے ساتھ محفوظ رہتی ہے؛ اگر آپ اسی اسکرین سے باہر نکلیں تو گیم جاری رکھنے پر یہی اسکرین دوبارہ آئے گی۔</string>
+    <string name="help_money_title">💰 سکے، ہیرے اور اپ گریڈز</string>
+    <string name="help_money_body" formatted="false">تباہ ہونے والے دشمن تین طرح کے سکے گراتے ہیں: کانسی = 1 (ہمیشہ) / چاندی = 10 (50%) / سونا = 100 (30%)۔ باس ہمیشہ ڈھیروں سکے گراتا ہے۔ مقناطیس کی حد میں آنے والے سکے لازماً آپ کو ملتے ہیں۔\n\n[ہیرے] قیمتی کرنسی (ہر 3~6 لہروں میں 10~20 ہیرے یقینی)، ان کاموں کے لیے:\n· ”نئی گیم“ دبانے کے بعد ”جنگی تیاری“ — ہیروں سے پوری گیم کے لیے اپ گریڈز خریدیں: ابتدائی فائر پاور / مضبوط آرمر / بم ریک / سکوں کا مقناطیس (30 ہیروں سے شروع، قیمت بڑھتی جاتی ہے، ہر گیم میں نئے سرے سے؛ ”دوبارہ شروع کریں“ بھی آپ کو یہیں لاتا ہے)۔\n· جہاز کو دوبارہ زندہ کرنا۔\n\n[سکے] گیم کے دوران صرف سپلائی اسٹیشن پر خرچ ہوتے ہیں (تفصیل نیچے)۔ مشکل کا درجہ سکوں کی کمائی پر اثر ڈالتا ہے: آسان \u200E-20%\u200F، مشکل \u200E+30%\u200F۔</string>
+    <string name="help_combo_title">🔥 کومبو</string>
+    <string name="help_combo_body">لگاتار دشمن گرا کر کومبو بنائیں اور اسکور کا ملٹی پلائر بڑھائیں:\n· 8 کومبو ← x1.5\n· 20 کومبو ← x2\n· 40 کومبو ← x3\n3 سیکنڈ تک کوئی دشمن نہ گرے یا آپ کو چوٹ لگ جائے تو کومبو صفر ہو جاتا ہے۔</string>
+    <string name="help_enemies_title">👾 دشمنوں کی گائیڈ</string>
+    <string name="help_enemies_body">· چھوٹا سرخ جہاز — تیزی سے جھپٹتا ہے؛ آگے کی لہروں میں نشانہ لے کر فائر کرتا ہے۔\n· فیروزی اسکواڈرن — ٹولیوں میں اطراف سے خم کھاتے ہوئے اچانک حملہ کرتا ہے۔\n· پیلا کامیکازی — پہلے نشانہ باندھتا ہے (سرخ انتباہی لکیر)، پھر پوری رفتار سے ٹکراتا ہے۔ فوراً ہٹ جائیں!\n· درمیانہ نارنجی جہاز — آپ پر نشانہ لے کر فائر کرتا ہے۔\n· بڑا جامنی جہاز — تین سمتوں میں پنکھے نما فائر، بہت زیادہ ہیلتھ۔\n· زیتونی مائن لیئر (لہر 8 سے) — اسکرین پار کرتے ہوئے تیرتی بارودی سرنگیں بچھاتا ہے جو وقت پورا ہونے پر پھٹ کر ٹکڑے بکھیرتی ہیں۔\n· سبزی مائل نیلا شیلڈ جہاز (لہر 12 سے) — پہلے اس کی توانائی کی شیلڈ توڑیں، تبھی اسے نقصان ہوگا۔\n· چھوٹا BOSS (لہریں 5/15/25…) — ایک ہیلتھ بار۔ ہر باس کی شکل، نام اور فائر کا انداز الگ ہے، اور ان کی ترتیب ہر گیم میں بدل جاتی ہے۔\n· بڑا BOSS (لہریں 10/20/30…) — سرخ ہیلتھ بار کے اوپر نیلا بار: پہلے نیلا بار ختم کریں (مرحلہ 1) تاکہ سرخ سامنے آئے ← باس درمیان میں لوٹ کر مرحلہ 2 میں بدل جاتا ہے (کانٹے نکل آتے ہیں، رفتار بڑھتی ہے، مہلک وار زیادہ بار کرتا ہے اور گولیوں کے دوہرے چکر چھوڑتا ہے)۔\n\nہر BOSS کے لیے: آمد پر دو بار الارم بجتا ہے۔ آمد کے دوران نہ باس کو نقصان ہوتا ہے نہ آپ کو (بچی ہوئی گولیاں آپ کے آر پار گزر جاتی ہیں)، پھر تھوڑی دیر میں لڑائی شروع ہوتی ہے۔ وہ درمیان میں گھومتے ہوئے حملہ کرتا ہے اور وقفے وقفے سے چارج ہو کر (سرخ انتباہی لکیر) آر پار لیزر چلاتا ہے — اسے چھونا یقینی موت ہے، اس لیے دائیں یا بائیں ہٹ کر بچیں! باس کی شکست کے بعد ایک دھماکا ہوتا ہے اور کچھ دیر میں سپلائی اسٹیشن آ جاتا ہے۔</string>
+    <string name="help_skill_title">⚡ S اسکلز</string>
+    <string name="help_skill_body">ہر جہاز کی اپنی خاص S اسکل ہے (بٹن نیچے دائیں)۔ چلانے پر عام فائر کی جگہ ایک زبردست حملہ لے لیتا ہے (ڈیمیج عام فائر سے تقریباً 5 گنا، فینٹم کلونز کا 2 گنا؛ سپلائی اسٹیشن کے ”ہتھیاروں کا ڈیمیج“ اپ گریڈ سے یہ بھی بڑھتا ہے)، اور اس دوران آپ کا جہاز اور ونگ مین مکمل محفوظ رہتے ہیں۔\nشروع میں دورانیہ 6 سیکنڈ ہے، جسے سپلائی اسٹیشن پر بڑھایا جا سکتا ہے: 6←8←10←12←14←16←20 سیکنڈ (ہر درجہ پچھلے سے مہنگا)۔\nہر 3~6 لہروں میں ایک اسکل یقینی گرتی ہے (اسکرین پر ایک وقت میں زیادہ سے زیادہ 2)۔ سپلائی اسٹیشن سے خرید بھی سکتے ہیں۔ آپ زیادہ سے زیادہ 5 رکھ سکتے ہیں۔\n\n· شاہین · لاک آن شکار — پیچھا کرنے والے پر نما بلیڈز کی مسلسل بوچھاڑ جو اسکرین کے ہر دشمن کا تعاقب کرتی ہے۔\n· سرخ شعلہ · آتشیں دھار — جہاز کی نوک سے آدھی اسکرین پر پھیلی آگ نکلتی ہے جو دشمنوں کو مسلسل جلاتی ہے۔\n· رعد · بجلی کا طوفان — گولیاں نہیں، بلکہ زنجیری بجلی جو تمام دشمنوں کے درمیان بار بار لپکتی ہے۔\n· فینٹم · فینٹم کلونز — آپ کے دونوں طرف 2 ہم شکل جہاز آ جاتے ہیں (ونگ مین مزید باہر ہو جاتے ہیں) اور تینوں ایک ساتھ فائر کرتے ہیں۔\n· کہکشانی فلیگ شپ · ستاروں کی بوچھاڑ — اسکرین کی پوری چوڑائی پر گولیوں کی ٹھوس دیوار۔\n· تباہ کن · شعاعِ فنا — جہاز کی نوک سے نکلتا دیوہیکل لیزر جو ہر چیز کے آر پار ہو جاتا ہے۔\n· قلعہ بمبار · کارپٹ بمباری — ہر سیکنڈ 8×3 کی ترتیب میں 24 ہومنگ میزائل، جو گرنے کی جگہ پر دور تک پھٹتے ہیں۔\n\nمزید: فائر لیول مکمل ہونے پر P اٹھانے سے 6 سیکنڈ کی ”اوور ڈرائیو“ شروع ہوتی ہے: مین گن اور ونگ مین کا ڈیمیج دگنا (2 گنا) اور فائر کی رفتار تیز (اس دوران بیم ونگ مین مسلسل فائر کرتا ہے اور آرک ونگ مین زیادہ تیزی سے وار کرتا ہے)۔</string>
+    <string name="help_shop_title">🚢 سپلائی اسٹیشن (طیارہ بردار بحری جہاز)</string>
+    <string name="help_shop_body" formatted="false">لہر 80 تک ہر 10 لہروں بعد، اور پھر ہر 5 لہروں بعد، اپنا طیارہ بردار بحری جہاز پہنچتا ہے۔ سپلائی کے لیے اس کے چمکتے دائرے میں اڑ کر جائیں۔ اگر آپ 8 سیکنڈ میں داخل نہ ہوں یا ”جنگ جاری رکھیں“ دبائیں تو وہ روانہ ہو جاتا ہے۔\n\nیہاں [گیم میں کمائے سکے] خرچ کریں (سب کچھ فوراً لاگو):\n· بم کی طاقت (لہر 20 کے بعد کھلتی ہے، کوئی حد نہیں)\n· ونگ مین خریدیں \u200E+2\u200F (تعداد بڑھنے پر قیمت بڑھتی ہے، نقصان پر گھٹتی ہے)\n· S خریدیں (5 ہونے پر MAX لکھا آتا ہے؛ استعمال کرنے پر قیمت گھٹتی ہے)\n· S کا دورانیہ بڑھائیں (6←20 سیکنڈ)\n· ہتھیاروں کا ڈیمیج (کوئی حد نہیں، ہر لیول پر \u200E+10%\u200F)\n· جہاز کی مرمت (قیمت کم ہوئی ہیلتھ کے حساب سے: ہیلتھ جتنی کم، قیمت اتنی زیادہ؛ ہیلتھ مکمل ہو تو دستیاب نہیں)\n· ہینگر / ہیروں کا تبادلہ / بنیادی سپلائی (ہیروں سے فوری اپ گریڈ)</string>
+    <string name="help_difficulty_title">📈 بڑھتی ہوئی مشکل</string>
+    <string name="help_difficulty_body">ہر لہر کے ساتھ دشمنوں اور باس کی ہیلتھ آہستہ آہستہ بڑھتی ہے اور ان کی گولیاں تیز ہوتی جاتی ہیں (ایک حد تک)۔ آگے تک جانے کے لیے اپ گریڈز، ونگ مین اور بموں کا سمجھداری سے استعمال کریں۔</string>
+    <string name="help_save_title">💾 پیش رفت اور محفوظ گیم</string>
+    <string name="help_save_body">ہر لہر کے شروع میں گیم خود بخود محفوظ ہوتی ہے؛ وقفے کے مینو میں ”محفوظ کر کے نکلیں“ دبانے یا کسی اور ایپ پر جانے سے بھی محفوظ ہو جاتی ہے۔\nمحفوظ گیم موجود ہو تو مین مینو میں ”جاری رکھیں“ کا بٹن آتا ہے، جو محفوظ شدہ لہر سے گیم آگے بڑھاتا ہے۔\nگیم ختم ہونے پر محفوظ گیم مٹ جاتی ہے اور آپ کا اسکور خود بخود ہائی اسکورز (ٹاپ 10) میں درج ہو جاتا ہے۔</string>
+</resources>
