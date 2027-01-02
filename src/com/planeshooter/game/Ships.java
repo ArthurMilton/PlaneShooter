@@ -40,6 +40,9 @@ public final class Ships {
             R.string.boss_big_0, R.string.boss_big_1, R.string.boss_big_2, R.string.boss_big_3,
             R.string.boss_big_4, R.string.boss_big_5, R.string.boss_big_6, R.string.boss_big_7,
             R.string.boss_big_8, R.string.boss_big_9};
+    // 每个名号固定一种形象(BossArt 的编号),全部不重复
+    public static final int[] BOSS_SMALL_LOOK = {0, 8, 1, 9, 10, 5, 11, 12, 2, 13};
+    public static final int[] BOSS_BIG_LOOK = {7, 14, 15, 16, 4, 6, 17, 3, 18, 19};
 
     // ---- 僚机类型(6 种)----
     public static final int[] WING_NAMES = {
@@ -49,11 +52,14 @@ public final class Ships {
             R.string.wing_gun_desc, R.string.wing_spread_desc, R.string.wing_missile_desc,
             R.string.wing_beam_desc, R.string.wing_arc_desc, R.string.wing_piercer_desc};
     // 价格:0-2 为金币数;3-5 为钻石数
-    public static final long[] WING_PRICES = {0, 2000, 6000, 80, 120, 200};
+    public static final long[] WING_PRICES = {0, 2000, 6000, 250, 120, 200};
+    /** 机库里的排列顺序(从便宜到贵);编号写在存档里,不能改。 */
+    public static final int[] WING_ORDER = {0, 1, 2, 4, 5, 3};
     public static final boolean[] WING_DIAMOND = {false, false, false, true, true, true};
     public static final int[] WING_COLORS = {0xFF4FC3F7, 0xFFFFB74D, 0xFFCFD8DC, 0xFF1DE9B6, 0xFFFFEE58, 0xFFD500F9};
+    public static final int[] WING_BOT = {0xFF1565C0, 0xFFE65100, 0xFF607D8B, 0xFF00796B, 0xFFF57F17, 0xFF6A1B9A};   // 机身渐变的深色端
     // 僚机固定血量(按种类递增,越贵越耐打)
-    public static final int[] WING_HP = {100, 125, 150, 175, 200, 250};
+    public static final int[] WING_HP = {100, 125, 150, 275, 200, 250};
 
     private Ships() {
     }

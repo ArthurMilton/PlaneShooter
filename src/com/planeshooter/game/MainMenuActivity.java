@@ -17,11 +17,11 @@ import android.widget.TextView;
 
 import java.util.Random;
 
-/** 游戏主菜单:当前战机停在航母跑道上,下方是继续 / 新游戏,底部是机库、最高分、帮助。 */
+/** 游戏主菜单:当前战机停在航母跑道上,下方是闯关和无尽模式,底部是机库、最高分、帮助。 */
 public class MainMenuActivity extends LocalizedActivity {
 
     private UiUtil.Wallet wallet;
-    private TextView best, shipName, shipStats, primaryTitle, primarySub, btnNew;
+    private TextView best, shipName, shipStats, primarySub, endlessSub, btnNew;
     private DeckView deck;
 
     @Override
@@ -78,24 +78,45 @@ public class MainMenuActivity extends LocalizedActivity {
         slp.topMargin = UiUtil.dp(this, 8);
         col.addView(scene, slp);
 
-        // ---- 主操作:有存档时是继续,否则是新游戏 ----
+        // ---- 主操作:闯关,从下一个没通过的关卡接着打 ----
         LinearLayout primary = UiUtil.box(this, LinearLayout.VERTICAL);
         primary.setGravity(Gravity.CENTER);
         primary.setBackground(UiUtil.buttonBackground(this, UiUtil.PRIMARY));
         primary.setMinimumHeight(UiUtil.dp(this, 74));
         primary.setPadding(UiUtil.dp(this, 18), UiUtil.dp(this, 6), UiUtil.dp(this, 18), UiUtil.dp(this, 8));
-        primaryTitle = new UiUtil.FitText(this, "", 26, TypedValue.COMPLEX_UNIT_SP, Art.ON_YELLOW, Art.HEAD);
+        TextView primaryTitle = new UiUtil.FitText(this, t(R.string.menu_levels), 26, TypedValue.COMPLEX_UNIT_SP, Art.ON_YELLOW, Art.HEAD);
         primaryTitle.setIncludeFontPadding(false);
         primarySub = UiUtil.makeText(this, "", 14, Art.ON_YELLOW_SUB, true);
         primary.addView(primaryTitle, UiUtil.rowLp(this, 0));
         primary.addView(primarySub, UiUtil.rowLp(this, 4));
-        UiUtil.onClick(primary, () -> startGame(Prefs.hasSave(this)));
+        UiUtil.onClick(primary, () -> open(LevelsActivity.class));
         col.addView(primary, UiUtil.rowLp(this, 12));
 
+        // ---- 无尽模式:有存档时是继续,旁边另有新游戏 ----
+        LinearLayout endlessRow = UiUtil.box(this, LinearLayout.HORIZONTAL);
+        LinearLayout endless = UiUtil.box(this, LinearLayout.VERTICAL);
+        endless.setGravity(Gravity.CENTER);
+        endless.setBackground(UiUtil.buttonBackground(this, UiUtil.NORMAL));
+        endless.setMinimumHeight(UiUtil.dp(this, 58));
+        endless.setPadding(UiUtil.dp(this, 10), UiUtil.dp(this, 5), UiUtil.dp(this, 10), UiUtil.dp(this, 6));
+        endless.addView(new UiUtil.FitText(this, t(R.string.menu_endless), 17, TypedValue.COMPLEX_UNIT_SP, Art.INK, Art.BOLD),
+                UiUtil.rowLp(this, 0));
+        endlessSub = new UiUtil.FitText(this, "", 13, TypedValue.COMPLEX_UNIT_SP, Art.SUB, Art.PLAIN);
+        endless.addView(endlessSub, UiUtil.rowLp(this, 0));
+        UiUtil.onClick(endless, () -> startGame(Prefs.hasSave(this)));
+        LinearLayout.LayoutParams elp = UiUtil.fillLp(this, 0);
+        elp.weight = 1.7f;
+        endlessRow.addView(endless, elp);
+
         btnNew = UiUtil.makeButton(this, t(R.string.menu_new), UiUtil.NORMAL);
+        btnNew.setMinHeight(UiUtil.dp(this, 58));
+        btnNew.setPadding(UiUtil.dp(this, 10), UiUtil.dp(this, 6), UiUtil.dp(this, 10), UiUtil.dp(this, 6));
         UiUtil.onClick(btnNew, () -> UiUtil.dialog(this, t(R.string.newgame_title), t(R.string.newgame_message),
                 t(R.string.ok), UiUtil.PRIMARY, () -> startGame(false)));
-        col.addView(btnNew, UiUtil.rowLp(this, 10));
+        LinearLayout.LayoutParams nlp = UiUtil.fillLp(this, 10);
+        nlp.height = LinearLayout.LayoutParams.MATCH_PARENT;     // 与左侧等高
+        endlessRow.addView(btnNew, nlp);
+        col.addView(endlessRow, UiUtil.rowLp(this, 10));
 
         // ---- 底部入口 ----
         LinearLayout nav = UiUtil.box(this, LinearLayout.HORIZONTAL);
@@ -198,12 +219,11 @@ public class MainMenuActivity extends LocalizedActivity {
         deck.show(ship, Prefs.getSelectedWing(this));
 
         Prefs.SaveData save = Prefs.loadGame(this);
-        primaryTitle.setText(t(save != null ? R.string.menu_continue : R.string.menu_new));
-        primarySub.setVisibility(save != null ? View.VISIBLE : View.GONE);
-        if (save != null) {
-            primarySub.setText(t(R.string.hud_wave, save.wave) + " · "
-                    + t(R.string.scores_score) + " " + Lang.number(save.score));
-        }
+        endlessSub.setText(save != null ? t(R.string.menu_continue) + " · " + t(R.string.hud_wave, save.wave)
+                : t(R.string.menu_new));
+        int next = Levels.next(this);
+        primarySub.setText(next < 0 ? "★ " + Levels.starCount(this) + "/" + Levels.ALL.length * 3
+                : "\u2066" + Levels.ALL[next].code() + "\u2069  " + Levels.ALL[next].name(this));
         btnNew.setVisibility(save != null ? View.VISIBLE : View.GONE);
     }
 

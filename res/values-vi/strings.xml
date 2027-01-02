@@ -71,12 +71,12 @@
     <string name="ship_annihilator">Kẻ Hủy Diệt</string>
     <string name="ship_fortress">Oanh Tạc Cơ Pháo Đài</string>
     <string name="ship_falcon_desc">Đạn thẳng và đạn chéo cân bằng</string>
-    <string name="ship_flame_desc">Nhiều nòng pháo bắn chụm, tốc độ bắn cực nhanh</string>
-    <string name="ship_thunder_desc">Pháo điện từ hạng nặng: bắn ít mà đau (mỗi phát sát thương x2, không xuyên)</string>
+    <string name="ship_flame_desc">Luồng đạn liên thanh lượn trái phải, tốc độ bắn cực nhanh</string>
+    <string name="ship_thunder_desc">Pháo điện từ hạng nặng: bắn loạt ba phát rất đau (sát thương x2 mỗi phát)</string>
     <string name="ship_phantom_desc">Đạn tỏa hình quạt góc rộng, chuyên dọn lính lẻ</string>
     <string name="ship_flagship_desc">Bức tường đạn rộng + đạn chéo hai bên sườn</string>
-    <string name="ship_annihilator_desc">Pháo sóng bắn xuyên qua mọi kẻ địch (sát thương x2)</string>
-    <string name="ship_fortress_desc">Các hàng đạn hạng nặng (sát thương x2) + nhiều tên lửa truy đuổi (4 quả khi hỏa lực tối đa), 4 ô hộ tống</string>
+    <string name="ship_annihilator_desc">Hàng đạn nặng hình cung, càng bay càng tỏa rộng, xuyên qua mọi kẻ địch (sát thương x2)</string>
+    <string name="ship_fortress_desc">Hai hàng đạn nặng so le + nhiều tên lửa truy đuổi (4 quả khi hỏa lực tối đa), 4 ô hộ tống</string>
 
     <!-- 战机专属技能 -->
     <string name="skill_falcon">Truy Sát Mục Tiêu</string>
@@ -104,7 +104,7 @@
     <string name="wing_gun_desc">Bắn thẳng, sát thương ổn định</string>
     <string name="wing_spread_desc">Bắn tỏa ba hướng, phủ rộng hơn</string>
     <string name="wing_missile_desc">Tên lửa truy đuổi, tự khóa mục tiêu</string>
-    <string name="wing_beam_desc">Cứ khoảng 4 giây phóng laser trong 1 giây, chặn được đạn địch</string>
+    <string name="wing_beam_desc">Bắn tia dài xuyên kẻ địch và chặn đạn; hỏa lực càng cao bắn càng nhanh</string>
     <string name="wing_arc_desc">Sét lan truyền, tự nhảy qua tối đa 3 kẻ địch</string>
     <string name="wing_piercer_desc">Pháo hạng nặng, bắn xuyên qua mọi kẻ địch (sát thương x2)</string>
 
@@ -224,17 +224,17 @@
 
     <!-- 帮助 -->
     <string name="help_controls_title">🕹 Điều khiển</string>
-    <string name="help_controls_body" formatted="false">Kéo ngón tay ở bất kỳ đâu trên màn hình để lái chiến cơ. Chiến cơ tự động khai hỏa.\n\nHai kiểu điều khiển (đổi bất cứ lúc nào trong Cài đặt hoặc menu tạm dừng):\n· Kéo tương đối — chiến cơ di chuyển theo hướng kéo của ngón tay, có thể chỉnh độ nhạy;\n· Theo ngón tay — chiến cơ bám ngay phía trên ngón tay, chỉ đâu bay đó.\n\nNút bom (góc dưới bên trái): xóa sạch đạn địch trên màn hình, gây sát thương nặng cho mọi kẻ địch và lấy đi 60–75% HP tối đa của Boss! Sau khi dùng phải chờ hồi 5 giây (đếm ngược trên nút). Không dùng được khi Boss đang xuất hiện hoặc đang biến hình sang giai đoạn 2 (nút chuyển xám). Uy lực bom giảm nhẹ qua từng đợt, nhưng có thể nâng không giới hạn bằng mục “Uy lực bom” ở trạm tiếp tế. Số bom mang theo cũng không giới hạn.</string>
+    <string name="help_controls_body" formatted="false">Kéo ngón tay ở bất kỳ đâu trên màn hình để lái chiến cơ. Chiến cơ tự động khai hỏa.\n\nHai kiểu điều khiển (đổi bất cứ lúc nào trong Cài đặt hoặc menu tạm dừng):\n· Kéo tương đối — chiến cơ di chuyển theo hướng kéo của ngón tay, có thể chỉnh độ nhạy;\n· Theo ngón tay — chiến cơ bám ngay phía trên ngón tay, chỉ đâu bay đó.\n\nNút bom (góc dưới bên trái): xóa sạch đạn địch trên màn hình, gây sát thương nặng cho mọi kẻ địch và lấy đi 60–75% HP tối đa của Boss! Sau khi dùng phải chờ hồi 15 giây (đếm ngược trên nút). Không dùng được khi Boss đang xuất hiện hoặc đang biến hình sang giai đoạn 2 (nút chuyển xám). Uy lực bom giảm nhẹ qua từng đợt, nhưng có thể nâng không giới hạn bằng mục “Uy lực bom” ở trạm tiếp tế. Số bom mang theo cũng không giới hạn.</string>
     <string name="help_items_title">🎁 Vật phẩm</string>
-    <string name="help_items_body" formatted="false">"Kẻ địch bị bắn hạ có thể rơi vật phẩm. Khi đã vào phạm vi hút, vật phẩm chắc chắn sẽ bay đến bạn:\n· P (xanh dương) — tăng cấp hỏa lực, tối đa cấp 5. Cấp 3 mở khóa tên lửa truy đuổi, cấp 5 bắn tên lửa theo cặp;\n  nhặt thêm P khi hỏa lực đã tối đa để vào trạng thái “Cuồng nộ” 6 giây, tốc độ bắn tăng vọt!\n· B (cam) — bom +1;\n· W (xanh lơ) — hộ tống +2;\n· H (xanh lá) — sửa chữa khẩn cấp, hồi 40% HP tối đa (chắc chắn rơi mỗi 4–7 đợt);\n· D (xanh dương) — khiên: chạm vào là bật ngay lá chắn năng lượng 6 giây che cả đội hình (chiến cơ + hộ tống). Đạn địch chạm khiên sẽ bị hấp thụ, không xuyên qua được (chắc chắn rơi mỗi 2–3 đợt);\n· S (tím) — kỹ năng (xem bên dưới);\n· Kim cương (viên ngọc xanh lơ) — tiền tệ cao cấp (chắc chắn rơi 10–20 viên mỗi 3–6 đợt, dùng để chuẩn bị xuất kích và hồi sinh).\n\nCác vật phẩm P/W/B/S/D chạm mép màn hình sẽ nảy lại và không bao giờ biến mất. Xu rơi ra khỏi màn hình thì mất.\nMỗi lần trúng đòn: mất HP, hỏa lực giảm 1 cấp và đạn xung quanh bị xóa (bất tử 2 giây)."</string>
+    <string name="help_items_body" formatted="false">"Kẻ địch bị bắn hạ có thể rơi vật phẩm. Khi đã vào phạm vi hút, vật phẩm chắc chắn sẽ bay đến bạn:\n· P (xanh dương) — tăng cấp hỏa lực, tối đa cấp 5. Cấp 3 mở khóa tên lửa truy đuổi, cấp 5 bắn tên lửa theo cặp;\n  nhặt thêm P khi hỏa lực đã tối đa để vào trạng thái “Cuồng nộ” 6 giây, tốc độ bắn tăng vọt!\n· B (cam) — bom +1;\n· W (xanh lơ) — hộ tống +2;\n· H (xanh lá) — sửa chữa khẩn cấp, hồi 40% HP tối đa (chắc chắn rơi mỗi 4–7 đợt);\n· D (xanh dương) — khiên: chạm vào là bật ngay lá chắn năng lượng 6 giây che cả đội hình (chiến cơ + hộ tống). Đạn địch chạm khiên sẽ bị hấp thụ, không xuyên qua được (chắc chắn rơi mỗi 2–3 đợt);\n· S (tím) — kỹ năng (xem bên dưới);\n· Kim cương (viên ngọc xanh lơ) — tiền tệ cao cấp (chắc chắn rơi 10–20 viên mỗi 3–6 đợt, dùng để chuẩn bị xuất kích và hồi sinh).\n\nCác vật phẩm P/W/B/S/D chạm mép màn hình sẽ nảy lại và không bao giờ biến mất. Xu rơi ra khỏi màn hình thì mất.\nTrong Chế độ vô tận, sau đợt 15 vật phẩm sẽ ít dần. P, H và S giảm nhiều nhất, vật phẩm chắc chắn rơi cũng thưa hơn, nên hãy tận dụng Trạm tiếp tế.\nMỗi lần trúng đòn: mất HP, hỏa lực giảm 1 cấp và đạn xung quanh bị xóa (bất tử 2 giây)."</string>
     <string name="help_wingmen_title">✈️ Hộ tống</string>
-    <string name="help_wingmen_body">Kẻ địch bị bắn hạ có thể rơi vật phẩm W, mỗi vật phẩm cho +2 máy bay hộ tống (số dự trữ hiện ở cuối màn hình).\nHộ tống tự động lấp đầy các ô hộ tống của chiến cơ (chiến cơ thường có 2 ô, Oanh Tạc Cơ Pháo Đài có 4 ô: trái, phải, trên trái và trên phải).\n\nMỗi máy bay hộ tống có lượng HP cố định riêng tùy theo loại, loại càng cao cấp càng bền (không hiện thanh HP). Hết HP là nổ và bị trừ vào số dự trữ, lát sau một chiếc khác trong kho sẽ tự động thay thế. Nếu chiến cơ của bạn bị bắn hạ, toàn bộ hộ tống trên sân cũng nổ theo và bị trừ!\n\nMua và đổi loại hộ tống trong “Kho chiến cơ”: Súng Máy (bắn thẳng) / Đạn Tỏa (ba hướng) / Tên Lửa (tự khóa mục tiêu) / Laser (cứ khoảng 4 giây phóng 1 giây, chặn được đạn địch) / Tia Điện (sét lan truyền, tối đa 3 kẻ địch) / Xuyên Giáp (đạn nặng xuyên qua mọi kẻ địch).\nĐạn của hộ tống luôn giữ màu riêng, không đổi theo chiến cơ của bạn.</string>
+    <string name="help_wingmen_body">Kẻ địch bị bắn hạ có thể rơi vật phẩm W, mỗi vật phẩm cho +2 máy bay hộ tống (số dự trữ hiện ở cuối màn hình).\nHộ tống tự động lấp đầy các ô hộ tống của chiến cơ (chiến cơ thường có 2 ô, Oanh Tạc Cơ Pháo Đài có 4 ô: trái, phải, trên trái và trên phải).\n\nMỗi máy bay hộ tống có lượng HP cố định riêng tùy theo loại, loại càng cao cấp càng bền (không hiện thanh HP). Hết HP là nổ và bị trừ vào số dự trữ, lát sau một chiếc khác trong kho sẽ tự động thay thế. Nếu chiến cơ của bạn bị bắn hạ, toàn bộ hộ tống trên sân cũng nổ theo và bị trừ!\n\nMua và đổi loại hộ tống trong “Kho chiến cơ”: Súng Máy (bắn thẳng) / Đạn Tỏa (ba hướng) / Tên Lửa (tự khóa mục tiêu) / Laser (tia dài xuyên kẻ địch và chặn đạn, hỏa lực càng cao bắn càng nhanh) / Tia Điện (sét lan truyền, tối đa 3 kẻ địch) / Xuyên Giáp (đạn nặng xuyên qua mọi kẻ địch).\nĐạn của hộ tống luôn giữ màu riêng, không đổi theo chiến cơ của bạn.</string>
     <string name="help_hangar_title">🛩 Kho chiến cơ</string>
-    <string name="help_hangar_body">Có 7 chiến cơ để mua (4 chiếc đầu bằng xu, 3 chiếc sau bằng kim cương). Càng đắt càng mạnh (HP tối đa cũng khác nhau), và mỗi chiếc có kiểu đạn riêng:\n· Chim Ưng (ban đầu) — đạn thẳng và đạn chéo cân bằng;\n· Xích Diễm — nhiều nòng pháo bắn chụm, tốc độ bắn cực nhanh;\n· Sấm Sét — pháo điện từ hạng nặng: bắn ít mà đau (mỗi phát sát thương x2, không xuyên);\n· Bóng Ma — đạn tỏa hình quạt góc rộng, chuyên dọn lính lẻ;\n· Soái Hạm Thiên Hà — bức tường đạn rộng + đạn chéo hai bên sườn;\n· Oanh Tạc Cơ Pháo Đài — các hàng đạn hạng nặng (sát thương x2) + nhiều tên lửa truy đuổi (4 quả khi hỏa lực tối đa), 4 ô hộ tống;\n· Kẻ Hủy Diệt — pháo sóng bắn xuyên qua mọi kẻ địch (sát thương x2).\nĐổi chiến cơ và hộ tống có hiệu lực khi chơi ván mới hoặc ở trạm tiếp tế. Khi đổi chiến cơ, HP được giữ nguyên theo tỷ lệ phần trăm. Khi tiếp tục ván đã lưu, HP giữ như lúc bạn thoát.</string>
+    <string name="help_hangar_body">Có 7 chiến cơ để mua (4 chiếc đầu bằng xu, 3 chiếc sau bằng kim cương). Càng đắt càng mạnh (HP tối đa cũng khác nhau), và mỗi chiếc có kiểu đạn riêng:\n· Chim Ưng (ban đầu) — đạn thẳng và đạn chéo cân bằng;\n· Xích Diễm — luồng đạn liên thanh lượn trái phải, tốc độ bắn cực nhanh;\n· Sấm Sét — pháo điện từ hạng nặng: bắn loạt ba phát rất đau (sát thương x2 mỗi phát);\n· Bóng Ma — đạn tỏa hình quạt góc rộng, chuyên dọn lính lẻ;\n· Soái Hạm Thiên Hà — bức tường đạn rộng + đạn chéo hai bên sườn;\n· Oanh Tạc Cơ Pháo Đài — hai hàng đạn nặng so le + nhiều tên lửa truy đuổi (4 quả khi hỏa lực tối đa), 4 ô hộ tống;\n· Kẻ Hủy Diệt — hàng đạn nặng hình cung, càng bay càng tỏa rộng, xuyên qua mọi kẻ địch (sát thương x2).\nĐổi chiến cơ và hộ tống có hiệu lực khi chơi ván mới hoặc ở trạm tiếp tế. Khi đổi chiến cơ, HP được giữ nguyên theo tỷ lệ phần trăm. Khi tiếp tục ván đã lưu, HP giữ như lúc bạn thoát.</string>
     <string name="help_life_title">❤️ HP &amp; hồi sinh</string>
     <string name="help_life_body" formatted="false">Chiến cơ có HP (mức gốc tùy chiến cơ, có thể tăng mức tối đa bằng “Giáp cường hóa”):\n· Đạn của địch thường: mất 10–25% HP tối đa;\n· Đạn của Boss: mất 20–50% HP tối đa;\n· Laser xuyên thấu của Boss (tuyệt chiêu): chạm vào là mất sạch HP!\n· Va chạm với địch: khoảng 20–30% (với Boss là 50%, xác máy bay đang nổ không gây sát thương).\nCác tỷ lệ trên tính cho chiến cơ ban đầu có 100 HP. HP tối đa càng cao thì tỷ lệ mất thực tế càng nhỏ: giáp tối đa giúp trụ lâu hơn khoảng 20%, chiến cơ mạnh nhất khoảng 40%.\n\nKhi chiến cơ bị bắn hạ, vụ nổ diễn ra khoảng 1.5 giây rồi màn hình hồi sinh hiện ra. Bạn có thể dùng kim cương để hồi sinh, tối đa 4 lần mỗi ván, phí tăng dần 20 → 40 → 80 → 160 kim cương. Hồi sinh sẽ đầy HP và bất tử 3 giây. Bạn cũng có thể bỏ cuộc để xem ngay kết quả. Số lần đã hồi sinh được lưu cùng ván chơi. Nếu thoát ở màn hình hồi sinh, khi tiếp tục bạn sẽ quay lại đúng màn hình đó.</string>
     <string name="help_money_title">💰 Xu, kim cương &amp; nâng cấp</string>
-    <string name="help_money_body" formatted="false">Kẻ địch bị bắn hạ rơi ba loại xu: xu đồng = 1 (luôn rơi) / xu bạc = 10 (50%) / xu vàng = 100 (30%). Boss luôn rơi rất nhiều xu. Xu đã vào phạm vi hút thì chắc chắn về tay bạn.\n\n[Kim cương] Tiền tệ cao cấp (chắc chắn rơi 10–20 viên mỗi 3–6 đợt), dùng để:\n· “Chuẩn bị xuất kích” sau khi chọn “Chơi mới” — mua nâng cấp cho cả ván: Hỏa lực ban đầu / Giáp cường hóa / Giá treo bom / Nam châm hút xu (từ 30 kim cương, tăng dần, đặt lại mỗi ván; “Chơi lại” cũng đưa bạn về đây);\n· Hồi sinh chiến cơ.\n\n[Xu] Tiêu trong ván, chỉ dùng ở trạm tiếp tế (xem bên dưới). Độ khó ảnh hưởng đến số xu nhận được: Dễ -20%, Khó +30%.</string>
+    <string name="help_money_body" formatted="false">Kẻ địch bị bắn hạ rơi ba loại xu: xu đồng = 1 (luôn rơi) / xu bạc = 10 (50%) / xu vàng = 100 (30%). Boss bị hạ sẽ không rơi gì cả. Xu đã vào phạm vi hút thì chắc chắn về tay bạn.\n\n[Kim cương] Tiền tệ cao cấp (chắc chắn rơi 10–20 viên mỗi 3–6 đợt), dùng để:\n· “Chuẩn bị xuất kích” sau khi chọn “Chơi mới” — mua nâng cấp cho cả ván: Hỏa lực ban đầu / Giáp cường hóa / Giá treo bom / Nam châm hút xu (từ 30 kim cương, tăng dần, đặt lại mỗi ván; “Chơi lại” cũng đưa bạn về đây);\n· Hồi sinh chiến cơ.\n\n[Xu] Tiêu trong ván, chỉ dùng ở trạm tiếp tế (xem bên dưới). Độ khó ảnh hưởng đến số xu nhận được: Dễ -20%, Khó +30%.</string>
     <string name="help_combo_title">🔥 Combo</string>
     <string name="help_combo_body">Bắn hạ kẻ địch liên tiếp để tích combo và tăng hệ số điểm:\n· Combo 8 → x1.5\n· Combo 20 → x2\n· Combo 40 → x3\nCombo về 0 nếu 3 giây không bắn hạ được địch hoặc bị trúng đòn.</string>
     <string name="help_enemies_title">👾 Các loại kẻ địch</string>
@@ -247,4 +247,63 @@
     <string name="help_difficulty_body">Sau mỗi đợt, HP của kẻ địch và Boss tăng dần, đạn cũng bay ngày càng nhanh (có giới hạn). Hãy tận dụng nâng cấp, hộ tống và bom để tiến xa hơn.</string>
     <string name="help_save_title">💾 Tiến trình &amp; lưu game</string>
     <string name="help_save_body">Game tự động lưu khi bắt đầu mỗi đợt, khi bạn chọn “Lưu &amp; thoát” trong menu tạm dừng hoặc chuyển sang ứng dụng khác.\nKhi có ván đã lưu, menu chính sẽ hiện nút “Tiếp tục” để chơi tiếp từ đợt đã lưu.\nKhi ván chơi kết thúc, bản lưu sẽ bị xóa và điểm được tự động ghi vào bảng điểm cao (top 10).</string>
+    <!-- 闯关 -->
+    <string name="menu_levels">Vượt ải</string>
+    <string name="menu_endless">Chế độ vô tận</string>
+    <string name="chapter_title">Chương %1$s · %2$s</string>
+    <string name="chapter1_name">Phá vây</string>
+    <string name="chapter1_end">Làm tốt lắm. Tàu sân bay đã thoát khỏi vòng vây. Nhưng phía trước là vùng trời của Chúa Tể Vực Thẳm. Hãy nghỉ ngơi và chờ lệnh tiếp theo của tôi.</string>
+    <string name="chapter2_name">Vực thẳm</string>
+    <string name="chapter2_end">Đánh hay lắm. Chúa Tể Vực Thẳm đã chìm, đường bay đã thông. Nhưng radar lại hiện cả đàn máy bay cảm tử: đội tiên phong của Ma Vương Luyện Ngục. Tranh thủ nghỉ đi, trận khó vẫn còn phía trước.</string>
+    <string name="chapter_more">Các chương khác đang được làm</string>
+    <string name="level_locked">Hãy qua %1$s trước</string>
+    <string name="level_brief">Chỉ huy</string>
+    <string name="level_list">Chọn ải</string>
+    <string name="level_exit_hint">Nếu thoát giữa chừng, lần sau ải này sẽ bắt đầu lại. Xu đã nhặt vẫn được giữ.</string>
+    <string name="level_victory">Chiến thắng</string>
+    <string name="level_complete">Hoàn thành nhiệm vụ</string>
+    <string name="level_failed">Nhiệm vụ thất bại</string>
+    <string name="level_next">Ải tiếp theo</string>
+    <string name="hud_seconds">Còn %1$s giây</string>
+    <string name="goal_clear">Đánh bại %1$s đợt địch</string>
+    <string name="goal_survive">Cầm cự %1$s giây</string>
+    <string name="goal_boss">Hạ gục %1$s</string>
+    <string name="star_clear">Hoàn thành nhiệm vụ</string>
+    <string name="star_safe">Không bị bắn rơi lần nào</string>
+    <string name="star_hp">Còn ít nhất một nửa HP</string>
+    <string name="lv1_name">Cất cánh</string>
+    <string name="lv2_name">Kẻ truy đuổi</string>
+    <string name="lv3_name">Yểm trợ rút lui</string>
+    <string name="lv4_name">Đội hình hạng nặng</string>
+    <string name="lv7_name">Phi đội bổ nhào</string>
+    <string name="lv8_name">Gọng kìm</string>
+    <string name="lv9_name">Yểm trợ tiếp dầu</string>
+    <string name="lv10_name">Lính gác vực thẳm</string>
+    <string name="lv1_brief">Hạm đội đã tan tác, chỉ còn phi đội của bạn cất cánh được. Trước hết hãy dọn máy bay trinh sát quanh tàu sân bay.</string>
+    <string name="lv2_brief">Chúng đã phát hiện ra ta. Trong đám truy đuổi có máy bay hạng trung ngắm bắn thẳng vào bạn. Tôi sẽ cử máy bay hộ tống đến.</string>
+    <string name="lv3_brief">Tàu vận tải đang tiến về tàu sân bay và cần thêm chút thời gian. Hãy giữ vững vùng trời này.</string>
+    <string name="lv4_brief">Máy bay hạng nặng đang áp sát, giáp dày, hỏa lực mạnh. Né loạt đạn hình quạt trước rồi tập trung phản công.</string>
+    <string name="lv5_brief">%1$s đã săn lùng phi công của ta từ lâu. Hãy bắn hạ đội hộ tống và buộc nó lộ diện.</string>
+    <string name="lv6_brief">%1$s đang chặn lối thoát duy nhất. Phá được nó thì cả hạm đội sẽ thoát. Cẩn thận, khi bị thương nặng nó càng điên cuồng.</string>
+    <string name="lv7_brief">Tiền đồn đã bị phá. Phi đội địch từng tốp bốn chiếc lao vào từ hai bên, bắn xong là rút. Đừng để chúng tới gần tàu sân bay.</string>
+    <string name="lv8_brief">Chúng đã nắm được đường bay của ta và ép tới từ cả hai phía, trong khi máy bay cỡ trung kìm chân cậu ở chính diện. Hãy phá một bên trước.</string>
+    <string name="lv9_brief">Tàu sân bay phải nạp nhiên liệu ở đây, lúc dừng lại là lúc yếu nhất. Hãy bảo vệ nó cho tới khi đầy bình.</string>
+    <string name="lv10_brief">Từ đây là lãnh địa của Chúa Tể Vực Thẳm. Lính gác toàn máy bay hạng nặng, các phi đội luồn lách ở giữa. Bình tĩnh, bóc từng lớp một.</string>
+    <string name="lv11_brief">Con át chủ bài của chúng đã xuất hiện: %1$s. Mọi phi đội bổ nhào đều nghe lệnh nó. Hạ được nó thì đội hình sẽ rối loạn.</string>
+    <string name="lv12_brief">%1$s đã trồi lên từ vực thẳm. Phải hạ nó thì hạm đội mới đi tiếp được. Xúc tu của nó dệt nên lưới đạn. Hãy chờ khoảng trống rồi lách qua.</string>
+    <string name="lv1_tip">Giữ và kéo ở bất kỳ đâu trên màn hình để bay. Máy bay tự động bắn.</string>
+    <string name="lv2_tip">Nhặt W để gọi máy bay hộ tống, nhặt P để tăng hỏa lực.</string>
+    <string name="lv3_tip">Nhặt H để sửa chữa. Mỗi lần trúng đạn, hỏa lực giảm một cấp.</string>
+    <string name="lv4_tip">Quả bom ở góc dưới bên trái xóa sạch đạn và gây sát thương lớn cho mọi kẻ địch.</string>
+    <string name="lv5_tip">Khi boss tích lực, một vạch cảnh báo sẽ hiện ra. Hãy né sang bên ngay, tia laser của nó bắn rơi bạn chỉ với một phát.</string>
+    <string name="lv6_tip">Sau khi nhặt S, chạm nút ở góc dưới bên phải để dùng kỹ năng. Trong lúc đó bạn bất tử.</string>
+    <string name="lv7_tip">Phi đội bổ nhào lướt qua trước mặt bạn theo đường cong. Chờ ở gần giữa màn hình, bạn có thể hạ vài chiếc một lúc.</string>
+    <string name="lv8_tip">Nhặt D để mở khiên. Trong 6 giây, khiên chặn mọi viên đạn và che cả hộ tống.</string>
+    <string name="lv9_tip">Màn này không cần bắn hạ hết. Hãy né đạn và trụ cho tới khi hết giờ.</string>
+    <string name="lv10_tip">Hãy bắn máy bay lớn trước. Bỏ sót phi đội cũng không sao, chúng sẽ tự bay đi.</string>
+    <string name="lv11_tip">Có những viên đạn dừng giữa không trung rồi lần lượt lao vào bạn. Đừng đứng yên, hãy từ từ dịch sang một bên.</string>
+    <string name="lv12_tip">Vòng đạn nào cũng chừa một khe hở. Hãy tìm khe hở trước, rồi bay qua.</string>
+    <string name="help_levels_title">🎯 Vượt ải</string>
+    <string name="help_levels_body">Tiến lên từng ải một. Qua một ải sẽ mở ải tiếp theo.\nMỗi ải có 3 sao: hoàn thành nhiệm vụ, không bị bắn rơi lần nào, và còn ít nhất một nửa HP. Bạn có thể gom sao qua nhiều lần chơi, mỗi sao mới được thưởng 5 kim cương.\nMỗi ải bắt đầu với hỏa lực cấp 1 và 3 quả bom; “Chuẩn bị xuất kích” không có tác dụng ở đây. Boss trong chế độ này chịu bom tốt hơn: mỗi quả chỉ lấy đi khoảng một phần tư HP.\nVượt ải không ảnh hưởng đến bản lưu của Chế độ vô tận. Nếu thoát giữa chừng, lần sau ải đó sẽ bắt đầu lại.</string>
+    <!-- 闯关结束 -->
 </resources>

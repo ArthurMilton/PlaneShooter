@@ -142,9 +142,12 @@ public final class UiUtil {
             float px = fullPx;
             if (View.MeasureSpec.getMode(widthSpec) != View.MeasureSpec.UNSPECIFIED && room > 0) {
                 TextPaint p = new TextPaint(getPaint());
-                p.setTextSize(fullPx);
-                float w = Layout.getDesiredWidth(getText(), p);
-                if (w > room - 1) px = fullPx * (room - 1) / w;
+                for (int i = 0; i < 4; i++) {        // 字宽不是严格按字号缩放的,缩完再量一次
+                    p.setTextSize(px);
+                    float w = Layout.getDesiredWidth(getText(), p);
+                    if (w <= room - 1) break;
+                    px *= (room - 1) / w;
+                }
             }
             if (Math.abs(getTextSize() - px) > .01f) setTextSize(TypedValue.COMPLEX_UNIT_PX, px);
             super.onMeasure(widthSpec, heightSpec);
@@ -227,8 +230,9 @@ public final class UiUtil {
         return b;
     }
 
-    /** 点击时带按键音。 */
+    /** 点击时带按键音;安卓自带的“嗒”声关掉,否则一次点击响两声,关了音效也还会响。 */
     static void onClick(final View v, final Runnable action) {
+        v.setSoundEffectsEnabled(false);
         v.setOnClickListener(x -> {
             SoundManager.get(v.getContext()).play(SoundManager.CLICK);
             action.run();
@@ -340,7 +344,8 @@ public final class UiUtil {
             buy.setTypeface(Art.NUM);
             buy.setBackground(pressable(c, Art.RAISED, Art.LINE, diamond ? Art.DIAMOND : Art.COIN, 8));
             buy.setContentDescription(name + ", " + Lang.number(price));
-            buy.setOnClickListener(v -> onBuy.run());
+            buy.setOnClickListener(v -> onBuy.run());      // 买成时自己会响
+            buy.setSoundEffectsEnabled(false);
         }
         buy.setPadding(dp(c, 12), dp(c, 6), dp(c, 12), dp(c, 6));
         buy.setMinHeight(dp(c, 48));
@@ -502,7 +507,7 @@ public final class UiUtil {
         frame.setPadding(side, dp(c, 40), side, dp(c, 40));
         frame.addView(body, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-        frame.setOnClickListener(v -> d.dismiss());   // 点空白处关闭
+        onClick(frame, d::dismiss);   // 点空白处关闭
         body.setClickable(true);
         d.setContentView(frame);
         Window w = d.getWindow();
@@ -528,15 +533,15 @@ public final class UiUtil {
     /** 展示用编队:战机居中,按僚机位在周围摆上僚机。size 为战机半高。 */
     static void formation(Canvas c, Art art, int ship, int wing, float cx, float cy, float size, float time) {
         float s = size * Math.min(1.15f, Ships.SCALE[ship]);
-        int color = Ships.WING_COLORS[wing];
-        float r = size * .3f, gap = size * (Ships.SCALE[ship] > 1.2f ? 1.5f : 1.24f);
-        art.wing(c, cx - gap, cy + size * .55f, r, color);
-        art.wing(c, cx + gap, cy + size * .55f, r, color);
-        if (Ships.SLOTS[ship] >= 4) {
-            art.wing(c, cx - size * .72f, cy - size * .72f, r, color);
-            art.wing(c, cx + size * .72f, cy - size * .72f, r, color);
+        float r = size * .36f, gap = size * (Ships.SCALE[ship] > 1.2f ? 1.5f : 1.24f);
+        float flick = .5f + .5f * (float) Math.sin(time * 16);
+        for (int i = 0; i < Ships.SLOTS[ship]; i++) {
+            int side = i % 2 == 0 ? -1 : 1;
+            float x = cx + side * (i < 2 ? gap : size * .72f), y = cy + size * (i < 2 ? .55f : -.72f);
+            art.wingFlame(c, wing, x, y, r, 1 - flick);
+            art.wing(c, wing, x, y, r);
         }
-        art.flame(c, ship, cx, cy, s, .5f + .5f * (float) Math.sin(time * 16));
+        art.flame(c, ship, cx, cy, s, flick);
         art.ship(c, ship, cx, cy, s, false);
     }
 

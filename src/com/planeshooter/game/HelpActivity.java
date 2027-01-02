@@ -12,6 +12,7 @@ public class HelpActivity extends LocalizedActivity {
         super.onCreate(savedInstanceState);
         LinearLayout col = page(t(R.string.help_title), false, null);
         section(col, R.string.help_controls_title, R.string.help_controls_body);
+        section(col, R.string.help_levels_title, R.string.help_levels_body);
         section(col, R.string.help_items_title, R.string.help_items_body);
         section(col, R.string.help_wingmen_title, R.string.help_wingmen_body);
         section(col, R.string.help_hangar_title, R.string.help_hangar_body);

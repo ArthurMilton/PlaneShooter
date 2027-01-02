@@ -14,6 +14,8 @@ import com.planeshooter.game.engine.PlaneShooterGame;
 public class GameActivity extends AndroidApplication {
 
     public static final String EXTRA_CONTINUE = "continue";
+    /** 闯关关卡序号;没有时为无尽模式。 */
+    public static final String EXTRA_LEVEL = "level";
 
     private PlaneShooterGame game;
 
@@ -30,10 +32,12 @@ public class GameActivity extends AndroidApplication {
         // savedInstanceState != null 说明 Activity 被系统重建过(熄屏/切后台被回收等),
         // 此时必须从自动存档恢复进度,绝不能开新局。
         boolean recreated = savedInstanceState != null;
-        boolean cont = recreated || getIntent().getBooleanExtra(EXTRA_CONTINUE, false);
+        // 闯关不存局内进度:重建后本关从头开始,也不碰无尽模式的存档。
+        int level = getIntent().getIntExtra(EXTRA_LEVEL, -1);
+        boolean cont = level < 0 && (recreated || getIntent().getBooleanExtra(EXTRA_CONTINUE, false));
         Prefs.SaveData save = cont ? Prefs.loadGame(this) : null;
         // 重建恢复时以"暂停"状态进入,玩家点继续才开打
-        game = new PlaneShooterGame(this, save, recreated && save != null);
+        game = new PlaneShooterGame(this, save, recreated && (save != null || level >= 0), level);
         AndroidApplicationConfiguration config = new AndroidApplicationConfiguration();
         config.useAccelerometer = false;
         config.useCompass = false;

@@ -43,7 +43,7 @@ final class Art {
     // ---- 图标 ----
     static final int I_COIN = 0, I_DIAMOND = 1, I_GEAR = 2, I_HANGAR = 3, I_RANK = 4, I_HELP = 5, I_BOMB = 6,
             I_GUN = 7, I_TIME = 8, I_WING = 9, I_SKILL = 10, I_REPAIR = 11, I_BACK = 12, I_NEXT = 13,
-            I_PLUS = 14, I_SHIELD = 15, I_MAGNET = 16, I_CHECK = 17;
+            I_PLUS = 14, I_SHIELD = 15, I_MAGNET = 16, I_CHECK = 17, I_STAR = 18, I_LOCK = 19;
 
     // ---- 战机外形:机头朝上的右半边轮廓(x,y 交替),左半边镜像 ----
     private static final float[][] HULL = {
@@ -64,11 +64,28 @@ final class Art {
             {0}, {-.2f, .2f}, {-.2f, .2f}, {0}, {-.2f, .2f}, {-.2f, .2f}, {-.62f, -.36f, .36f, .62f}};
     private static final int FORTRESS = 6, ANNIHILATOR = 5;
 
+    // ---- 僚机外形:无人护航机,没有座舱,轮廓按武器区分(同样是右半边轮廓)----
+    private static final float[][] DRONE = {
+            {0, -.42f, .1f, -.46f, .1f, -1, .3f, -1, .3f, -.3f, .92f, .3f, .92f, .6f, .34f, .44f,
+                    .26f, .76f, 0, .62f},                                                                // 机炮:并列双管
+            {0, -1, .15f, -.94f, .19f, -.36f, .52f, -.86f, .76f, -.7f, .56f, -.12f, 1, .14f, .84f, .46f,
+                    .32f, .36f, .22f, .74f, 0, .6f},                                                     // 散射:三管扇形
+            {0, -.72f, .2f, -.42f, .24f, -.08f, 1, .04f, 1, .34f, .26f, .4f, .4f, .82f, 0, .68f},        // 导弹:平直翼挂弹
+            {0, -1, .16f, -.72f, .5f, -.08f, .62f, .42f, .4f, .34f, .2f, .82f, 0, .66f},                 // 光束:菱形机身
+            {0, .04f, .24f, -.1f, .42f, -.42f, .34f, -.98f, .74f, -.56f, .84f, .06f, .6f, .56f,
+                    .3f, .62f, .24f, .84f, 0, .7f},                                                      // 电弧:双角电极
+            {0, -.94f, .5f, -.2f, .35f, -.16f, .4f, .04f, 1, .42f, .92f, .7f, .42f, .56f, .32f, .84f,
+                    0, .68f},                                                                            // 穿甲:破甲箭头
+    };
+    private static final float[][] DRONE_ENGINES = {{0}, {0}, {-.24f, .24f}, {0}, {-.26f, .26f}, {-.3f, .3f}};
+
     final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
     private final RectF box = new RectF();
     private final Path[] hulls = new Path[HULL.length], halves = new Path[HULL.length];
     private final Shader[] paints = new Shader[HULL.length], locked = new Shader[HULL.length];
+    private final Path[] drones = new Path[DRONE.length], droneHalves = new Path[DRONE.length];
+    private final Shader[] dronePaints = new Shader[DRONE.length];
 
     /** 从右往左的语言:大于 0 时把传入的横坐标按此宽度左右镜像。 */
     float mirror;
@@ -219,9 +236,8 @@ final class Art {
 
     // ================= 战机 =================
 
-    private void buildHull(int i) {
-        float[] h = HULL[i];
-        Path whole = new Path(), half = new Path();
+    /** 由右半边轮廓生成整机与右半边两条路径。 */
+    private static void outline(float[] h, Path whole, Path half) {
         whole.moveTo(h[0], h[1]);
         half.moveTo(h[0], h[1]);
         for (int k = 2; k < h.length; k += 2) {
@@ -231,8 +247,10 @@ final class Art {
         for (int k = h.length - 4; k > 0; k -= 2) whole.lineTo(-h[k], h[k + 1]);
         whole.close();
         half.close();
-        hulls[i] = whole;
-        halves[i] = half;
+    }
+
+    private void buildHull(int i) {
+        outline(HULL[i], hulls[i] = new Path(), halves[i] = new Path());
         paints[i] = new LinearGradient(0, -1, 0, 1, Ships.TOP[i], Ships.BOT[i], Shader.TileMode.CLAMP);
         locked[i] = new LinearGradient(0, -1, 0, 1, 0xFF5B6D7B, 0xFF33424E, Shader.TileMode.CLAMP);
     }
@@ -340,21 +358,87 @@ final class Art {
         return i == 2 ? .19f : i == ANNIHILATOR ? .2f : 0;
     }
 
-    /** 僚机。 */
-    void wing(Canvas c, float x, float y, float size, int color) {
+    // ================= 僚机 =================
+
+    private static final int W_MISSILE = 2, W_BEAM = 3, W_ARC = 4, W_PIERCER = 5;
+
+    /** 两种颜色按 k(0~1)混合。 */
+    private static int mix(int a, int b, float k) {
+        int out = 0xFF;
+        for (int shift = 16; shift >= 0; shift -= 8) {
+            int from = a >> shift & 0xFF, to = b >> shift & 0xFF;
+            out = out << 8 | Math.round(from + (to - from) * k);
+        }
+        return out;
+    }
+
+    /** 僚机机身。type 为僚机型号,size 为半高。 */
+    void wing(Canvas c, int type, float x, float y, float size) {
+        int color = Ships.WING_COLORS[type];
+        if (drones[type] == null) {
+            outline(DRONE[type], drones[type] = new Path(), droneHalves[type] = new Path());
+            dronePaints[type] = new LinearGradient(0, -1, 0, .9f, mix(color, 0xFFFFFFFF, .3f),
+                    Ships.WING_BOT[type], Shader.TileMode.CLAMP);
+        }
+        if (mirror > 0) x = mirror - x;
+        c.save();
+        c.translate(x, y);
+        c.scale(size, size);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(0xFFFFFFFF);             // 渐变会乘上画笔透明度,必须先还原成不透明
+        p.setShader(dronePaints[type]);
+        c.drawPath(drones[type], p);
+        p.setShader(null);
+        p.setColor(0x33000000);
+        c.drawPath(droneHalves[type], p);
+
+        // 武器部件
+        if (type == W_MISSILE) {
+            for (int side = -1; side <= 1; side += 2) {
+                float px = side * .62f;
+                p.setColor(0xFFF4F7F9);
+                c.drawRect(px - .13f, -.42f, px + .13f, .5f, p);
+                p.setColor(RED);
+                poly(c, px, 0, 1, 0, -.8f, .13f, -.42f, -.13f, -.42f);
+                c.drawRect(px - .13f, .34f, px + .13f, .5f, p);
+            }
+        } else if (type == W_PIERCER) {
+            p.setColor(0x40FFFFFF);         // 翼面装甲板
+            for (int side = -1; side <= 1; side += 2) poly(c, 0, 0, 1, side * .4f, .04f, side, .42f, side * .97f, .53f, side * .38f, .2f);
+            p.setColor(0xFFFFE3FF);         // 亮色弹尖和一道箭纹
+            poly(c, 0, 0, 1, 0, -.94f, .23f, -.6f, 0, -.47f, -.23f, -.6f);
+            poly(c, 0, 0, 1, 0, -.37f, .3f, -.2f, .3f, -.11f, 0, -.28f, -.3f, -.11f, -.3f, -.2f);
+        } else if (type == W_ARC) {
+            p.setColor(0x55FFFFFF);
+            c.drawCircle(0, -.42f, .32f, p);
+            p.setColor(0xFFFFFFFF);
+            c.drawCircle(0, -.42f, .17f, p);
+        }
+        // 传感器:代替座舱;光束机的是大透镜
+        float eyeY = type == W_ARC ? .34f : type == W_BEAM ? -.12f : .1f, eye = type == W_BEAM ? .25f : .15f;
+        p.setColor(BG);
+        c.drawCircle(0, eyeY, eye + .07f, p);
+        p.setColor(mix(color, 0xFFFFFFFF, .7f));
+        c.drawCircle(0, eyeY, eye, p);
+        c.restore();
+    }
+
+    /** 僚机尾焰,flick 0~1 控制长短。 */
+    void wingFlame(Canvas c, int type, float x, float y, float size, float flick) {
+        if (mirror > 0) x = mirror - x;
+        for (float e : DRONE_ENGINES[type]) {
+            tongue(c, x + e * size, y, size, .6f, .15f, 1.1f + .3f * flick, 0x88FF9800);
+            tongue(c, x + e * size, y, size, .6f, .09f, .95f + .2f * flick, 0xDDFFC107);
+        }
+    }
+
+    /** 僚机位标记:不分型号的小箭头。 */
+    void wingMark(Canvas c, float x, float y, float size, int color) {
         if (mirror > 0) x = mirror - x;
         p.setShader(null);
         p.setStyle(Paint.Style.FILL);
-        path.reset();
-        path.moveTo(x, y - size);
-        path.lineTo(x + size * .8f, y + size * .55f);
-        path.lineTo(x, y + size * .25f);
-        path.lineTo(x - size * .8f, y + size * .55f);
-        path.close();
         p.setColor(color);
-        c.drawPath(path, p);
-        p.setColor(0xCCFFFFFF);
-        c.drawCircle(x, y - size * .15f, size * .16f, p);
+        poly(c, x, y, size, 0, -1, .8f, .55f, 0, .25f, -.8f, .55f);
     }
 
     // ================= 图标 =================
@@ -466,6 +550,27 @@ final class Art {
                 path.lineTo(x - r * .62f, y - r * .13f);
                 path.arcTo(box, 180, 180, false);
                 path.lineTo(x + r * .62f, y + r * .85f);
+                c.drawPath(path, p);
+                break;
+            case I_STAR:
+                for (int i = 0; i < 10; i++) {
+                    double a = Math.PI * (i / 5.0 - .5);
+                    float k = i % 2 == 0 ? r : r * .46f;
+                    float px = x + (float) Math.cos(a) * k, py = y + r * .08f + (float) Math.sin(a) * k;
+                    if (i == 0) path.moveTo(px, py);
+                    else path.lineTo(px, py);
+                }
+                path.close();
+                c.drawPath(path, p);
+                break;
+            case I_LOCK:
+                c.drawRect(x - r * .7f, y - r * .1f, x + r * .7f, y + r * .85f, p);
+                stroke(r * .22f);
+                path.moveTo(x - r * .42f, y - r * .1f);
+                path.lineTo(x - r * .42f, y - r * .45f);
+                path.quadTo(x - r * .42f, y - r * .9f, x, y - r * .9f);
+                path.quadTo(x + r * .42f, y - r * .9f, x + r * .42f, y - r * .45f);
+                path.lineTo(x + r * .42f, y - r * .1f);
                 c.drawPath(path, p);
                 break;
             case I_CHECK:

@@ -71,12 +71,12 @@
     <string name="ship_annihilator">Aniquilador</string>
     <string name="ship_fortress">Bombardeiro Fortaleza</string>
     <string name="ship_falcon_desc">Tiros retos equilibrados e, em níveis altos, também na diagonal</string>
-    <string name="ship_flame_desc">Vários canhões bem juntos com uma cadência altíssima</string>
-    <string name="ship_thunder_desc">Canhão eletromagnético pesado: poucos tiros, mas devastadores (dano x2 por tiro, não perfura)</string>
+    <string name="ship_flame_desc">Rajadas que oscilam para a esquerda e a direita com uma cadência altíssima</string>
+    <string name="ship_thunder_desc">Canhão eletromagnético pesado: rajadas de três tiros devastadores (dano x2 por tiro)</string>
     <string name="ship_phantom_desc">Tiro em leque bem aberto, perfeito para limpar grupos</string>
     <string name="ship_flagship_desc">Larga parede de tiros mais disparos diagonais pelos flancos</string>
-    <string name="ship_annihilator_desc">Canhão de ondas que atravessa todos os inimigos (dano x2)</string>
-    <string name="ship_fortress_desc">Fileiras de projéteis pesados (dano x2) + vários mísseis teleguiados (4 com o poder de fogo no máximo) e 4 vagas de escolta</string>
+    <string name="ship_annihilator_desc">Arco de tiros pesados que se abre no caminho e atravessa todos os inimigos (dano x2)</string>
+    <string name="ship_fortress_desc">Duas fileiras alternadas de tiros pesados + vários mísseis teleguiados (4 com o poder de fogo no máximo) e 4 vagas de escolta</string>
 
     <!-- 战机专属技能 -->
     <string name="skill_falcon">Caçada Teleguiada</string>
@@ -104,7 +104,7 @@
     <string name="wing_gun_desc">Tiro reto, dano constante</string>
     <string name="wing_spread_desc">Tiro em três direções, maior cobertura</string>
     <string name="wing_missile_desc">Mísseis teleguiados que travam no alvo sozinhos</string>
-    <string name="wing_beam_desc">Dispara um laser de 1 s a cada 4 s (aprox.); o laser bloqueia tiros inimigos</string>
+    <string name="wing_beam_desc">Dispara raios longos que atravessam inimigos e bloqueiam tiros; com mais poder de fogo, atira mais rápido</string>
     <string name="wing_arc_desc">Relâmpago em cadeia que atinge até 3 inimigos</string>
     <string name="wing_piercer_desc">Canhão pesado que atravessa todos os inimigos (dano x2)</string>
 
@@ -224,17 +224,17 @@
 
     <!-- 帮助 -->
     <string name="help_controls_title">🕹 Controles</string>
-    <string name="help_controls_body" formatted="false">Arraste o dedo em qualquer lugar da tela para pilotar. A nave atira sozinha.\n\nHá dois modos de controle (troque quando quiser nas configurações ou no menu de pausa):\n· Arrasto relativo — a nave copia o movimento do seu dedo; a sensibilidade é ajustável.\n· Seguir o dedo — a nave fica logo acima do seu dedo e vai para onde você apontar.\n\nBotão de bomba (canto inferior esquerdo): elimina todos os tiros inimigos, causa dano pesado a todos os inimigos na tela e tira de um Boss de 60% a 75% da vida máxima! Depois leva 5 segundos para recarregar (o botão mostra a contagem regressiva). Não pode ser usada enquanto um Boss entra em cena ou se transforma (o botão fica cinza). O poder das bombas cai um pouco com o passar das ondas, mas você pode aumentá-lo sem limite com “Poder das bombas” na estação de suprimentos. Você pode acumular quantas bombas quiser.</string>
+    <string name="help_controls_body" formatted="false">Arraste o dedo em qualquer lugar da tela para pilotar. A nave atira sozinha.\n\nHá dois modos de controle (troque quando quiser nas configurações ou no menu de pausa):\n· Arrasto relativo — a nave copia o movimento do seu dedo; a sensibilidade é ajustável.\n· Seguir o dedo — a nave fica logo acima do seu dedo e vai para onde você apontar.\n\nBotão de bomba (canto inferior esquerdo): elimina todos os tiros inimigos, causa dano pesado a todos os inimigos na tela e tira de um Boss de 60% a 75% da vida máxima! Depois leva 15 segundos para recarregar (o botão mostra a contagem regressiva). Não pode ser usada enquanto um Boss entra em cena ou se transforma (o botão fica cinza). O poder das bombas cai um pouco com o passar das ondas, mas você pode aumentá-lo sem limite com “Poder das bombas” na estação de suprimentos. Você pode acumular quantas bombas quiser.</string>
     <string name="help_items_title">🎁 Itens</string>
-    <string name="help_items_body" formatted="false">"Inimigos abatidos podem soltar itens. Quando um item entra no seu raio de atração, ele sempre chega até você:\n· P (azul) — aumenta o poder de fogo, até o nível 5. O nível 3 libera mísseis teleguiados e o nível 5 os dispara em dupla.\n  Pegue outro P com o poder de fogo no máximo para entrar em Fúria por 6 segundos e atirar muito mais rápido!\n· B (laranja) — bomba +1.\n· W (ciano) — escoltas +2.\n· H (verde) — reparo de emergência: recupera 40% da vida máxima (garantido a cada 4-7 ondas).\n· D (azul) — escudo: ao tocar nele, um campo de energia protege toda a formação (nave + escoltas) por 6 segundos e absorve os tiros inimigos que encostam nele (garantido a cada 2-3 ondas).\n· S (roxo) — habilidade (veja abaixo).\n· Diamante (gema ciano) — moeda premium (10-20 garantidos a cada 3-6 ondas; usados na preparação de combate e para reviver).\n\nItens como P/W/B/S/D quicam nas bordas da tela e nunca somem. As moedas se perdem se saírem da tela.\nCada golpe que você leva tira vida, reduz seu poder de fogo em 1 nível e elimina os tiros próximos (2 segundos de invencibilidade)."</string>
+    <string name="help_items_body" formatted="false">"Inimigos abatidos podem soltar itens. Quando um item entra no seu raio de atração, ele sempre chega até você:\n· P (azul) — aumenta o poder de fogo, até o nível 5. O nível 3 libera mísseis teleguiados e o nível 5 os dispara em dupla.\n  Pegue outro P com o poder de fogo no máximo para entrar em Fúria por 6 segundos e atirar muito mais rápido!\n· B (laranja) — bomba +1.\n· W (ciano) — escoltas +2.\n· H (verde) — reparo de emergência: recupera 40% da vida máxima (garantido a cada 4-7 ondas).\n· D (azul) — escudo: ao tocar nele, um campo de energia protege toda a formação (nave + escoltas) por 6 segundos e absorve os tiros inimigos que encostam nele (garantido a cada 2-3 ondas).\n· S (roxo) — habilidade (veja abaixo).\n· Diamante (gema ciano) — moeda premium (10-20 garantidos a cada 3-6 ondas; usados na preparação de combate e para reviver).\n\nItens como P/W/B/S/D quicam nas bordas da tela e nunca somem. As moedas se perdem se saírem da tela.\nNo modo infinito, os itens ficam mais raros depois da onda 15. P, H e S são os que mais diminuem e os garantidos demoram mais para cair, então conte mais com a estação de suprimentos.\nCada golpe que você leva tira vida, reduz seu poder de fogo em 1 nível e elimina os tiros próximos (2 segundos de invencibilidade)."</string>
     <string name="help_wingmen_title">✈️ Escoltas</string>
-    <string name="help_wingmen_body">Inimigos abatidos podem soltar itens W. Cada um dá +2 escoltas (sua reserva aparece na parte de baixo da tela).\nAs escoltas ocupam automaticamente as vagas de escolta da sua nave (2 nas naves comuns e 4 no Bombardeiro Fortaleza: uma de cada lado, mais uma no alto à esquerda e outra no alto à direita).\n\nCada escolta tem sua própria vida fixa, que depende do tipo: as melhores aguentam mais. Não há barra de vida. Quando a vida chega a zero, a escolta explode e sai da sua reserva; logo depois, outra da reserva ocupa o lugar. Se a sua nave for abatida, todas as escoltas em combate são perdidas junto!\n\nCompre e troque o tipo de escolta no “Hangar”: Metralhadora (tiro reto) / Dispersora (três direções) / Lança-mísseis (trava no alvo sozinha) / Laser (dispara por 1 segundo a cada 4 segundos, aproximadamente, e bloqueia tiros inimigos) / Elétrica (relâmpago em cadeia, até 3 inimigos) / Perfurante (projéteis pesados que atravessam todos os inimigos).\nOs tiros das escoltas sempre mantêm a cor delas, seja qual for a sua nave.</string>
+    <string name="help_wingmen_body">Inimigos abatidos podem soltar itens W. Cada um dá +2 escoltas (sua reserva aparece na parte de baixo da tela).\nAs escoltas ocupam automaticamente as vagas de escolta da sua nave (2 nas naves comuns e 4 no Bombardeiro Fortaleza: uma de cada lado, mais uma no alto à esquerda e outra no alto à direita).\n\nCada escolta tem sua própria vida fixa, que depende do tipo: as melhores aguentam mais. Não há barra de vida. Quando a vida chega a zero, a escolta explode e sai da sua reserva; logo depois, outra da reserva ocupa o lugar. Se a sua nave for abatida, todas as escoltas em combate são perdidas junto!\n\nCompre e troque o tipo de escolta no “Hangar”: Metralhadora (tiro reto) / Dispersora (três direções) / Lança-mísseis (trava no alvo sozinha) / Laser (raios longos que atravessam inimigos e bloqueiam tiros; com mais poder de fogo, atira mais rápido) / Elétrica (relâmpago em cadeia, até 3 inimigos) / Perfurante (projéteis pesados que atravessam todos os inimigos).\nOs tiros das escoltas sempre mantêm a cor delas, seja qual for a sua nave.</string>
     <string name="help_hangar_title">🛩 Hangar</string>
-    <string name="help_hangar_body">Há 7 naves à venda (as 4 primeiras custam moedas; as 3 últimas, diamantes). Quanto mais cara a nave, mais poderosa ela é (a vida máxima também muda), e cada uma tem seu próprio padrão de tiro:\n· Falcão (inicial) — tiros retos equilibrados e, em níveis altos, também na diagonal.\n· Chama Rubra — vários canhões bem juntos com uma cadência altíssima.\n· Trovão — canhão eletromagnético pesado: poucos tiros, mas devastadores (dano x2 por tiro, não perfura).\n· Fantasma — tiro em leque bem aberto, perfeito para limpar grupos.\n· Nau Capitânia Estelar — larga parede de tiros mais disparos diagonais pelos flancos.\n· Bombardeiro Fortaleza — fileiras de projéteis pesados (dano x2) + vários mísseis teleguiados (4 com o poder de fogo no máximo) e 4 vagas de escolta.\n· Aniquilador — canhão de ondas que atravessa todos os inimigos (dano x2).\nAs trocas de nave e de escolta valem em um novo jogo ou na estação de suprimentos. Ao trocar de nave, você mantém a mesma porcentagem de vida. Ao continuar uma partida salva, você volta com a vida que tinha quando saiu.</string>
+    <string name="help_hangar_body">Há 7 naves à venda (as 4 primeiras custam moedas; as 3 últimas, diamantes). Quanto mais cara a nave, mais poderosa ela é (a vida máxima também muda), e cada uma tem seu próprio padrão de tiro:\n· Falcão (inicial) — tiros retos equilibrados e, em níveis altos, também na diagonal.\n· Chama Rubra — rajadas que oscilam para a esquerda e a direita com uma cadência altíssima.\n· Trovão — canhão eletromagnético pesado: rajadas de três tiros devastadores (dano x2 por tiro).\n· Fantasma — tiro em leque bem aberto, perfeito para limpar grupos.\n· Nau Capitânia Estelar — larga parede de tiros mais disparos diagonais pelos flancos.\n· Bombardeiro Fortaleza — duas fileiras alternadas de tiros pesados + vários mísseis teleguiados (4 com o poder de fogo no máximo) e 4 vagas de escolta.\n· Aniquilador — arco de tiros pesados que se abre no caminho e atravessa todos os inimigos (dano x2).\nAs trocas de nave e de escolta valem em um novo jogo ou na estação de suprimentos. Ao trocar de nave, você mantém a mesma porcentagem de vida. Ao continuar uma partida salva, você volta com a vida que tinha quando saiu.</string>
     <string name="help_life_title">❤️ Vida e ressurreição</string>
     <string name="help_life_body" formatted="false">Sua nave tem pontos de vida (a base depende da nave, e “Blindagem reforçada” aumenta o máximo):\n· Tiros de inimigos comuns: tiram de 10% a 25% da vida máxima.\n· Tiros de um Boss: tiram de 20% a 50% da vida máxima.\n· Laser perfurante de um Boss (ataque supremo): basta encostar para perder toda a vida!\n· Colisão com um inimigo: cerca de 20% a 30% (50% se for um Boss; destroços em explosão não causam dano).\nEsses valores são para a nave inicial, com 100 de vida. Quanto maior a sua vida máxima, menor a proporção que você perde: com a blindagem no máximo você aguenta cerca de 20% a mais; com a nave mais forte, cerca de 40% a mais.\n\nQuando sua nave é abatida, há uma explosão de cerca de 1.5 segundo e depois aparece a tela para reviver. Você pode reviver com diamantes até 4 vezes por partida, com custo crescente de 20 → 40 → 80 → 160 diamantes. Você volta com a vida cheia e 3 segundos de invencibilidade. Também pode desistir e ir direto para os resultados. O número de vezes que você reviveu fica salvo com a partida. Se sair na tela para reviver, você volta a ela ao continuar.</string>
     <string name="help_money_title">💰 Moedas, diamantes e melhorias</string>
-    <string name="help_money_body" formatted="false">Inimigos abatidos soltam três tipos de moedas: bronze = 1 (sempre) / prata = 10 (50%) / ouro = 100 (30%). Um Boss sempre solta um monte de moedas. As moedas que entram no raio do ímã sempre chegam até você.\n\nDIAMANTES — Moeda premium (10-20 garantidos a cada 3-6 ondas). Servem para:\n· A “Preparação de combate”, que aparece ao tocar em “Novo jogo”: compre melhorias de Poder de fogo inicial / Blindagem reforçada / Porta-bombas / Ímã de moedas (a partir de 30 diamantes, com preço crescente; são zeradas a cada partida, e “Reiniciar” também traz você de volta aqui).\n· Reviver sua nave.\n\nMOEDAS — São gastas durante a partida, só na estação de suprimentos (veja abaixo). A dificuldade muda quantas moedas você ganha: Fácil -20%, Difícil +30%.</string>
+    <string name="help_money_body" formatted="false">Inimigos abatidos soltam três tipos de moedas: bronze = 1 (sempre) / prata = 10 (50%) / ouro = 100 (30%). Os Boss não soltam nada ao morrer. As moedas que entram no raio do ímã sempre chegam até você.\n\nDIAMANTES — Moeda premium (10-20 garantidos a cada 3-6 ondas). Servem para:\n· A “Preparação de combate”, que aparece ao tocar em “Novo jogo”: compre melhorias de Poder de fogo inicial / Blindagem reforçada / Porta-bombas / Ímã de moedas (a partir de 30 diamantes, com preço crescente; são zeradas a cada partida, e “Reiniciar” também traz você de volta aqui).\n· Reviver sua nave.\n\nMOEDAS — São gastas durante a partida, só na estação de suprimentos (veja abaixo). A dificuldade muda quantas moedas você ganha: Fácil -20%, Difícil +30%.</string>
     <string name="help_combo_title">🔥 Combo</string>
     <string name="help_combo_body">Abata inimigos em sequência para acumular combo e aumentar seu multiplicador de pontos:\n· Combo 8 → x1.5\n· Combo 20 → x2\n· Combo 40 → x3\nO combo volta a zero se você passar 3 segundos sem abater ninguém ou se for atingido.</string>
     <string name="help_enemies_title">👾 Guia de inimigos</string>
@@ -247,4 +247,63 @@
     <string name="help_difficulty_body">A cada onda, os inimigos e os Boss ganham um pouco mais de vida, e os tiros ficam cada vez mais rápidos (até certo limite). Use bem as melhorias, as escoltas e as bombas para ir mais longe.</string>
     <string name="help_save_title">💾 Progresso e salvamento</string>
     <string name="help_save_body">A partida é salva automaticamente no início de cada onda e também quando você escolhe “Salvar e sair” no menu de pausa ou muda para outro aplicativo.\nSe houver uma partida salva, o menu principal mostra o botão “Continuar”, que retoma a partir da onda salva.\nQuando a partida termina, o progresso salvo é apagado e sua pontuação entra na lista de recordes (os 10 melhores).</string>
+    <!-- 闯关 -->
+    <string name="menu_levels">Campanha</string>
+    <string name="menu_endless">Modo infinito</string>
+    <string name="chapter_title">Capítulo %1$s · %2$s</string>
+    <string name="chapter1_name">A fuga</string>
+    <string name="chapter1_end">Excelente. O porta-aviões rompeu o cerco. Mas à frente fica o território do Senhor do Abismo. Descanse e aguarde minha próxima ordem.</string>
+    <string name="chapter2_name">Rumo ao abismo</string>
+    <string name="chapter2_end">Bela luta. O Senhor do Abismo afundou e a rota está livre. Mas o radar mostra enxames de kamikazes: a vanguarda do Rei do Inferno. Descanse enquanto pode, o mais difícil ainda vem aí.</string>
+    <string name="chapter_more">Mais capítulos a caminho</string>
+    <string name="level_locked">Vença %1$s primeiro</string>
+    <string name="level_brief">Comandante</string>
+    <string name="level_list">Escolher fase</string>
+    <string name="level_exit_hint">Se você sair, esta fase recomeça do zero na próxima vez. As moedas coletadas ficam com você.</string>
+    <string name="level_victory">Vitória</string>
+    <string name="level_complete">Missão cumprida</string>
+    <string name="level_failed">Missão fracassada</string>
+    <string name="level_next">Próxima fase</string>
+    <string name="hud_seconds">Faltam %1$s s</string>
+    <string name="goal_clear">Derrote %1$s ondas de inimigos</string>
+    <string name="goal_survive">Resista por %1$s segundos</string>
+    <string name="goal_boss">Derrote %1$s</string>
+    <string name="star_clear">Complete a missão</string>
+    <string name="star_safe">Não seja abatido nenhuma vez</string>
+    <string name="star_hp">Termine com pelo menos metade da vida</string>
+    <string name="lv1_name">Decolagem</string>
+    <string name="lv2_name">Perseguidores</string>
+    <string name="lv3_name">Cobrir a retirada</string>
+    <string name="lv4_name">Formação pesada</string>
+    <string name="lv7_name">Esquadrões em mergulho</string>
+    <string name="lv8_name">Ataque em pinça</string>
+    <string name="lv9_name">Reabastecimento</string>
+    <string name="lv10_name">Guardas do abismo</string>
+    <string name="lv1_brief">A frota se dispersou, e só o seu esquadrão ainda pode decolar. Primeiro, elimine os batedores ao redor do porta-aviões.</string>
+    <string name="lv2_brief">Eles nos encontraram. Entre os perseguidores há caças médios que miram direto em você. Vou mandar escoltas.</string>
+    <string name="lv3_brief">Os transportes estão indo para o porta-aviões e precisam de um pouco de tempo. Segure este espaço aéreo.</string>
+    <string name="lv4_brief">Caças pesados estão chegando, com blindagem grossa e fogo intenso. Desvie primeiro dos tiros em leque e depois revide.</string>
+    <string name="lv5_brief">%1$s vem caçando nossos pilotos há tempos. Abata a escolta e force o inimigo a aparecer.</string>
+    <string name="lv6_brief">%1$s bloqueia a única saída. Atravesse e toda a frota poderá escapar. Cuidado: muito danificado, ele fica ainda mais furioso.</string>
+    <string name="lv7_brief">Nosso posto avançado caiu. Os esquadrões inimigos entram pelos dois lados, de quatro em quatro, atacam e vão embora. Mantenha-os longe do porta-aviões.</string>
+    <string name="lv8_brief">Eles descobriram nossa rota e avançam pela esquerda e pela direita, enquanto caças médios seguram você de frente. Abra primeiro um dos lados.</string>
+    <string name="lv9_brief">O porta-aviões precisa reabastecer aqui e, parado, fica muito vulnerável. Proteja-o até os tanques ficarem cheios.</string>
+    <string name="lv10_brief">Daqui em diante quem manda é o Senhor do Abismo. Os guardas são naves pesadas, e os esquadrões passam entre elas. Fique calmo e elimine-os camada por camada.</string>
+    <string name="lv11_brief">O ás deles apareceu: %1$s. Todos os esquadrões seguem suas ordens. Derrube-o e eles se desfazem.</string>
+    <string name="lv12_brief">%1$s emergiu do abismo. Sem vencê-lo, a frota não segue adiante. Os tentáculos tecem redes de balas: espere uma abertura e passe.</string>
+    <string name="lv1_tip">Segure e arraste em qualquer ponto da tela para voar. A nave atira sozinha.</string>
+    <string name="lv2_tip">Pegue W para chamar escoltas e P para ter mais poder de fogo.</string>
+    <string name="lv3_tip">Pegue H para reparar. Cada golpe sofrido tira um nível do poder de fogo.</string>
+    <string name="lv4_tip">A bomba no canto inferior esquerdo apaga todos os tiros e fere muito todos os inimigos.</string>
+    <string name="lv5_tip">Quando o chefe carrega energia, aparece uma linha de aviso. Saia da frente na hora: o laser derruba você com um só golpe.</string>
+    <string name="lv6_tip">Depois de pegar S, toque no botão no canto inferior direito para usar a habilidade. Enquanto ela dura, você é invencível.</string>
+    <string name="lv7_tip">Os esquadrões passam na sua frente em arco. Espere perto do meio da tela e você acerta vários de uma vez.</string>
+    <string name="lv8_tip">Pegue D para abrir um escudo. Por 6 segundos ele barra todas as balas e também protege suas escoltas.</string>
+    <string name="lv9_tip">Aqui você não precisa derrubar todos. Desvie das balas e aguente até o tempo acabar.</string>
+    <string name="lv10_tip">Mire primeiro nas naves grandes. Se um esquadrão escapar, tudo bem: ele vai embora sozinho.</string>
+    <string name="lv11_tip">Algumas balas param no ar e depois mergulham em você, uma a uma. Não fique parado, deslize devagar para um lado.</string>
+    <string name="lv12_tip">Um anel de balas sempre deixa uma abertura. Primeiro encontre a abertura, depois atravesse.</string>
+    <string name="help_levels_title">🎯 Campanha</string>
+    <string name="help_levels_body">Abra caminho fase a fase. Vencer uma fase libera a próxima.\nCada fase tem 3 estrelas: completar a missão, não ser abatido e terminar com pelo menos metade da vida. Você pode conquistá-las em várias tentativas, e cada estrela nova rende 5 diamantes.\nToda fase começa com poder de fogo 1 e 3 bombas; a preparação de combate não vale aqui. Os Boss da campanha resistem mais às bombas: cada uma tira cerca de um quarto da vida.\nA campanha não mexe no seu jogo salvo do modo infinito. Se você sair no meio de uma fase, ela recomeça do zero.</string>
+    <!-- 闯关结束 -->
 </resources>

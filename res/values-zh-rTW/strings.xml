@@ -70,13 +70,13 @@
     <string name="ship_flagship">星河旗艦</string>
     <string name="ship_annihilator">湮滅者</string>
     <string name="ship_fortress">堡壘轟炸機</string>
-    <string name="ship_falcon_desc">均衡直射＋高級斜射；</string>
-    <string name="ship_flame_desc">窄距多聯裝機砲，射速極快；</string>
-    <string name="ship_thunder_desc">重型磁軌砲，彈少而威力強（單發傷害 x2，不貫穿）；</string>
-    <string name="ship_phantom_desc">廣角扇形散射，清雜兵之王；</string>
-    <string name="ship_flagship_desc">寬幅彈幕牆＋側翼斜射；</string>
-    <string name="ship_annihilator_desc">貫穿波動砲，完全貫穿所有敵機（傷害 x2）</string>
-    <string name="ship_fortress_desc">重型彈幕橫排（傷害 x2）＋多發追蹤飛彈（滿火力 4 枚），4 個僚機位；</string>
+    <string name="ship_falcon_desc">均衡直射＋高級斜射</string>
+    <string name="ship_flame_desc">左右擺動的連射彈流，射速極快</string>
+    <string name="ship_thunder_desc">重型磁軌砲，三連點射，彈少而威力強（單發傷害 x2）</string>
+    <string name="ship_phantom_desc">廣角扇形散射，清雜兵之王</string>
+    <string name="ship_flagship_desc">寬幅彈幕牆＋側翼斜射</string>
+    <string name="ship_annihilator_desc">弧形排開的重彈，邊飛邊散開，貫穿所有敵機（傷害 x2）</string>
+    <string name="ship_fortress_desc">前後交錯的兩排重彈＋多發追蹤飛彈（滿火力 4 枚），4 個僚機位</string>
 
     <!-- 战机专属技能 -->
     <string name="skill_falcon">鎖定獵殺</string>
@@ -104,7 +104,7 @@
     <string name="wing_gun_desc">直射機砲，穩定輸出</string>
     <string name="wing_spread_desc">三向散射，覆蓋更廣</string>
     <string name="wing_missile_desc">追蹤飛彈，自動鎖定敵機</string>
-    <string name="wing_beam_desc">每隔約 4 秒發射 1 秒雷射，可抵擋敵方子彈</string>
+    <string name="wing_beam_desc">射出長光束，貫穿敵機並抵消敵彈；火力越高射得越勤</string>
     <string name="wing_arc_desc">連鎖閃電，自動跳躍攻擊最多 3 個敵人</string>
     <string name="wing_piercer_desc">重型穿甲砲，完全貫穿所有敵機（傷害 x2）</string>
 
@@ -224,17 +224,17 @@
 
     <!-- 帮助 -->
     <string name="help_controls_title">🕹 基本操作</string>
-    <string name="help_controls_body" formatted="false">手指在螢幕任意位置拖曳即可操控戰機，戰機會自動開火。\n\n兩種操作方式（可隨時在設定或暫停選單中切換）：\n· 相對拖曳 —— 戰機跟隨手指的移動方向，靈敏度可調整；\n· 跟隨手指 —— 戰機直接吸附在手指上方，指哪打哪。\n\n左下角炸彈按鈕：清除全螢幕彈幕、重創全場敵機，並對 Boss 造成其最大生命 60%~75% 的巨額傷害！使用後冷卻 5 秒（按鈕上會顯示倒數）；Boss 登場與二階段變身期間無法使用（按鈕變灰）。炸彈威力會隨波數略微衰減，可在補給站透過「炸彈威力」無限提升；炸彈可無限囤積。</string>
+    <string name="help_controls_body" formatted="false">手指在螢幕任意位置拖曳即可操控戰機，戰機會自動開火。\n\n兩種操作方式（可隨時在設定或暫停選單中切換）：\n· 相對拖曳 —— 戰機跟隨手指的移動方向，靈敏度可調整；\n· 跟隨手指 —— 戰機直接吸附在手指上方，指哪打哪。\n\n左下角炸彈按鈕：清除全螢幕彈幕、重創全場敵機，並對 Boss 造成其最大生命 60%~75% 的巨額傷害！使用後冷卻 15 秒（按鈕上會顯示倒數）；Boss 登場與二階段變身期間無法使用（按鈕變灰）。炸彈威力會隨波數略微衰減，可在補給站透過「炸彈威力」無限提升；炸彈可無限囤積。</string>
     <string name="help_items_title">🎁 道具</string>
-    <string name="help_items_body" formatted="false">"擊墜敵機有機率掉落，進入吸附範圍後必定會追上你：\n· P（藍）—— 火力升級，最高 5 級；3 級解鎖追蹤飛彈，5 級變為雙發；\n  火力滿級後再撿 P：進入 6 秒「暴走」，射速暴增！\n· B（橘）—— 炸彈 +1；\n· W（青）—— 僚機 +2；\n· H（綠）—— 緊急維修，恢復 40% 生命上限（每 4~7 波保底掉落）；\n· D（藍）—— 護盾，碰到立即展開 6 秒能量罩，護住整個編隊（主機＋僚機）；護盾期間敵方彈幕碰到護罩就會被吸收消失，不會打穿（每 2~3 波保底掉落）；\n· S（紫）—— 技能（詳見下方）；\n· 鑽石（青色寶石）—— 高級貨幣（每 3~6 波保底掉落 10~20 顆，用於戰前準備和復活）。\n\nP/W/B/S/D 等道具碰到螢幕邊緣會反彈，永不消失；金幣掉出螢幕則會消失。\n每次受到傷害：扣生命值、火力降 1 級，並清除附近彈幕（2 秒無敵）。"</string>
+    <string name="help_items_body" formatted="false">"擊墜敵機有機率掉落，進入吸附範圍後必定會追上你：\n· P（藍）—— 火力升級，最高 5 級；3 級解鎖追蹤飛彈，5 級變為雙發；\n  火力滿級後再撿 P：進入 6 秒「暴走」，射速暴增！\n· B（橘）—— 炸彈 +1；\n· W（青）—— 僚機 +2；\n· H（綠）—— 緊急維修，恢復 40% 生命上限（每 4~7 波保底掉落）；\n· D（藍）—— 護盾，碰到立即展開 6 秒能量罩，護住整個編隊（主機＋僚機）；護盾期間敵方彈幕碰到護罩就會被吸收消失，不會打穿（每 2~3 波保底掉落）；\n· S（紫）—— 技能（詳見下方）；\n· 鑽石（青色寶石）—— 高級貨幣（每 3~6 波保底掉落 10~20 顆，用於戰前準備和復活）。\n\nP/W/B/S/D 等道具碰到螢幕邊緣會反彈，永不消失；金幣掉出螢幕則會消失。\n無盡模式第 15 波後道具越來越少，P、H 和 S 減得最多，保底間隔也會變長；後期要多靠補給站。\n每次受到傷害：扣生命值、火力降 1 級，並清除附近彈幕（2 秒無敵）。"</string>
     <string name="help_wingmen_title">✈️ 僚機系統</string>
-    <string name="help_wingmen_body">擊墜敵機有機率掉落 W 道具，每個 +2 架僚機（庫存顯示在畫面底部）。\n僚機會自動填滿戰機的僚機位（一般戰機 2 個，堡壘轟炸機 4 個：左右各一＋左上右上各一）。\n\n僚機各有固定血量（依種類不同，越高級越耐打），各自獨立計算（不顯示血條），歸零即爆炸並扣除庫存，稍後由庫存自動補位。主機被擊墜時，場上僚機會全部一同爆炸並扣除！\n\n僚機類型可在「機庫」購買與切換：機砲（直射）／散射（三向）／飛彈（自動鎖定）／光束（每隔約 4 秒發射 1 秒，可抵擋敵方子彈）／電弧（連鎖閃電，最多跳躍攻擊 3 個敵人）／穿甲（重彈完全貫穿所有敵機）。\n僚機子彈始終是僚機自身的顏色，不隨主戰機改變。</string>
+    <string name="help_wingmen_body">擊墜敵機有機率掉落 W 道具，每個 +2 架僚機（庫存顯示在畫面底部）。\n僚機會自動填滿戰機的僚機位（一般戰機 2 個，堡壘轟炸機 4 個：左右各一＋左上右上各一）。\n\n僚機各有固定血量（依種類不同，越高級越耐打），各自獨立計算（不顯示血條），歸零即爆炸並扣除庫存，稍後由庫存自動補位。主機被擊墜時，場上僚機會全部一同爆炸並扣除！\n\n僚機類型可在「機庫」購買與切換：機砲（直射）／散射（三向）／飛彈（自動鎖定）／光束（射出長光束，貫穿敵機並抵消敵彈，火力越高射得越勤）／電弧（連鎖閃電，最多跳躍攻擊 3 個敵人）／穿甲（重彈完全貫穿所有敵機）。\n僚機子彈始終是僚機自身的顏色，不隨主戰機改變。</string>
     <string name="help_hangar_title">🛩 機庫</string>
-    <string name="help_hangar_body">可購買 7 種戰機（前 4 架用金幣，後 3 架用鑽石），越貴越強（生命上限不同），且每架都有專屬彈幕：\n· 蒼隼（初始）—— 均衡直射＋高級斜射；\n· 赤焰 —— 窄距多聯裝機砲，射速極快；\n· 雷霆 —— 重型磁軌砲，彈少而威力強（單發傷害 x2，不貫穿）；\n· 幽靈 —— 廣角扇形散射，清雜兵之王；\n· 星河旗艦 —— 寬幅彈幕牆＋側翼斜射；\n· 堡壘轟炸機 —— 重型彈幕橫排（傷害 x2）＋多發追蹤飛彈（滿火力 4 枚），4 個僚機位；\n· 湮滅者 —— 貫穿波動砲，完全貫穿所有敵機（傷害 x2）。\n戰機與僚機的切換會在新遊戲或補給站中生效，更換戰機時依原本的血量比例換算；繼續遊戲會沿用上次離開時的血量。</string>
+    <string name="help_hangar_body">可購買 7 種戰機（前 4 架用金幣，後 3 架用鑽石），越貴越強（生命上限不同），且每架都有專屬彈幕：\n· 蒼隼（初始）—— 均衡直射＋高級斜射；\n· 赤焰 —— 左右擺動的連射彈流，射速極快；\n· 雷霆 —— 重型磁軌砲，三連點射，彈少而威力強（單發傷害 x2）；\n· 幽靈 —— 廣角扇形散射，清雜兵之王；\n· 星河旗艦 —— 寬幅彈幕牆＋側翼斜射；\n· 堡壘轟炸機 —— 前後交錯的兩排重彈＋多發追蹤飛彈（滿火力 4 枚），4 個僚機位；\n· 湮滅者 —— 弧形排開的重彈，邊飛邊散開，貫穿所有敵機（傷害 x2）。\n戰機與僚機的切換會在新遊戲或補給站中生效，更換戰機時依原本的血量比例換算；繼續遊戲會沿用上次離開時的血量。</string>
     <string name="help_life_title">❤️ 生命與復活</string>
     <string name="help_life_body" formatted="false">戰機擁有生命值（基礎值依戰機而定，可用「強化裝甲」提升上限）：\n· 一般敵機彈幕：造成上限 10%~25% 傷害；\n· Boss 彈幕：造成上限 20%~50% 傷害；\n· Boss 貫穿雷射（必殺技）：碰到直接清空生命！\n· 敵機撞擊：約 20%~30%（Boss 機體 50%，爆炸中的殘骸不會造成傷害）。\n以上比例以 100 生命的初始戰機計算，生命上限越高，實際扣血比例越小：滿級裝甲約可多撐兩成，最強戰機約可多撐四成。\n\n戰機被擊落時會先播放約 1.5 秒的爆炸（隨後煙霧升騰散去），再彈出復活畫面：可花費鑽石復活，每局最多 4 次，費用依序遞增 20 → 40 → 80 → 160 鑽石。復活後滿血並獲得 3 秒無敵；也可放棄，直接進入結算畫面。復活次數會隨存檔保存；若在復活畫面離開，繼續遊戲時仍會回到復活畫面。</string>
     <string name="help_money_title">💰 金幣／鑽石與強化</string>
-    <string name="help_money_body" formatted="false">敵機擊墜後會掉落三種錢幣：銅幣=1（必掉）／銀幣=10（50%）／金幣=100（30%）；Boss 必掉大量金幣。錢幣進入磁吸範圍後必定入帳。\n\n【鑽石】高級貨幣（每 3~6 波保底掉落 10~20 顆），用於：\n· 點「新遊戲」後的「戰前準備」—— 用鑽石購買強化：初始火力／強化裝甲／炸彈掛載／金幣磁鐵（30 鑽石起，逐級遞增，每局重置，「重新開始」也會回到這裡）；\n· 戰機復活。\n\n【金幣】局內消耗，只在補給站使用（詳見下方）；難度會影響金幣收益：簡單 -20%，困難 +30%。</string>
+    <string name="help_money_body" formatted="false">敵機擊墜後會掉落三種錢幣：銅幣=1（必掉）／銀幣=10（50%）／金幣=100（30%）；Boss 死後不掉任何東西。錢幣進入磁吸範圍後必定入帳。\n\n【鑽石】高級貨幣（每 3~6 波保底掉落 10~20 顆），用於：\n· 點「新遊戲」後的「戰前準備」—— 用鑽石購買強化：初始火力／強化裝甲／炸彈掛載／金幣磁鐵（30 鑽石起，逐級遞增，每局重置，「重新開始」也會回到這裡）；\n· 戰機復活。\n\n【金幣】局內消耗，只在補給站使用（詳見下方）；難度會影響金幣收益：簡單 -20%，困難 +30%。</string>
     <string name="help_combo_title">🔥 連擊</string>
     <string name="help_combo_body">連續擊墜敵機可累積連擊數，提升得分倍率：\n· 8 連擊 → x1.5\n· 20 連擊 → x2\n· 40 連擊 → x3\n3 秒內未擊墜敵機或被擊中，連擊歸零。</string>
     <string name="help_enemies_title">👾 敵機圖鑑</string>
@@ -247,4 +247,63 @@
     <string name="help_difficulty_body">每過一波，敵機與 Boss 的血量都會逐漸提高，彈幕速度也會越來越快（有上限）。善用強化、僚機和炸彈，才能走得更遠。</string>
     <string name="help_save_title">💾 進度與存檔</string>
     <string name="help_save_body">每波開始時會自動存檔；在暫停選單點「儲存並離開」或切換到其他應用程式時也會儲存。\n有存檔時，主選單會出現「繼續遊戲」按鈕，從存檔的波次繼續。\n遊戲結束後存檔會清除，成績自動記入最高分排行榜（前十名）。</string>
+    <!-- 闯关 -->
+    <string name="menu_levels">闖關</string>
+    <string name="menu_endless">無盡模式</string>
+    <string name="chapter_title">第 %1$s 章 · %2$s</string>
+    <string name="chapter1_name">突圍</string>
+    <string name="chapter1_end">幹得漂亮,航母已經衝出包圍圈。但前方是深淵領主的空域。先休整,等我下一道命令。</string>
+    <string name="chapter2_name">深淵</string>
+    <string name="chapter2_end">打得好,深淵領主沉下去了,航道已經打通。可雷達上又出現了成群的衝撞機,那是煉獄魔王的先鋒。抓緊休整,硬仗還在後面。</string>
+    <string name="chapter_more">更多章節製作中</string>
+    <string name="level_locked">先通過 %1$s</string>
+    <string name="level_brief">指揮官</string>
+    <string name="level_list">返回選關</string>
+    <string name="level_exit_hint">中途離開,下次要從本關重新開始;撿到的金幣會保留。</string>
+    <string name="level_victory">勝利</string>
+    <string name="level_complete">任務完成</string>
+    <string name="level_failed">任務失敗</string>
+    <string name="level_next">下一關</string>
+    <string name="hud_seconds">剩餘 %1$s 秒</string>
+    <string name="goal_clear">擊退 %1$s 波敵機</string>
+    <string name="goal_survive">堅持 %1$s 秒</string>
+    <string name="goal_boss">擊敗%1$s</string>
+    <string name="star_clear">完成任務</string>
+    <string name="star_safe">沒有被擊墜</string>
+    <string name="star_hp">剩餘生命不少於一半</string>
+    <string name="lv1_name">起飛</string>
+    <string name="lv2_name">追兵</string>
+    <string name="lv3_name">掩護撤離</string>
+    <string name="lv4_name">重型編隊</string>
+    <string name="lv7_name">俯衝編隊</string>
+    <string name="lv8_name">左右夾擊</string>
+    <string name="lv9_name">掩護加油</string>
+    <string name="lv10_name">深淵守衛</string>
+    <string name="lv1_brief">艦隊被打散了,只剩你的中隊還能起飛。先清掉航母周圍的偵察機。</string>
+    <string name="lv2_brief">他們發現我們了。追兵裡有中型機,會瞄準你開火。我派僚機去支援你。</string>
+    <string name="lv3_brief">運輸船正在向航母靠攏,還需要一點時間。守住這片空域。</string>
+    <string name="lv4_brief">大型機壓上來了,裝甲厚,火力猛。先躲開扇形彈,再集中還擊。</string>
+    <string name="lv5_brief">%1$s一直在追殺我們的飛行員。打掉護航機,逼它現身。</string>
+    <string name="lv6_brief">%1$s堵住了唯一的出口。打穿它,整支艦隊就能突圍。小心,它受重創後會更瘋狂。</string>
+    <string name="lv7_brief">前哨被端掉了。敵人的俯衝編隊四架一組,從兩側切進來,打完就走。別讓它們靠近航母。</string>
+    <string name="lv8_brief">它們摸清了我們的航線,左右兩邊同時壓上來,中型機還在正面牽制你。先撕開一邊。</string>
+    <string name="lv9_brief">航母必須在這裡補充燃料,停下來的時候最脆弱。守住它,直到加滿為止。</string>
+    <string name="lv10_brief">再往前就是深淵領主的地盤。守衛全是重型機,編隊在它們中間穿插。穩住,一層一層剝開。</string>
+    <string name="lv11_brief">帶隊的王牌現身了:%1$s。所有俯衝編隊都聽它指揮。打掉它,編隊就亂了。</string>
+    <string name="lv12_brief">%1$s從深淵裡浮上來了。打敗它,艦隊才能繼續前進。它的觸手會織出彈幕,看準空檔再穿過去。</string>
+    <string name="lv1_tip">按住螢幕任意位置拖動就能飛行,戰機會自動開火。</string>
+    <string name="lv2_tip">撿 W 召來僚機,撿 P 提升火力。</string>
+    <string name="lv3_tip">撿 H 可以維修。每次被擊中,火力會降一級。</string>
+    <string name="lv4_tip">左下角的炸彈能清空彈幕,重創全場敵機。</string>
+    <string name="lv5_tip">Boss 蓄力時會亮出警示線,馬上往旁邊躲,碰到雷射會直接墜毀。</string>
+    <string name="lv6_tip">撿到 S 後,點右下角的按鈕施放技能,期間無敵。</string>
+    <string name="lv7_tip">俯衝編隊會沿弧線從你面前掠過。守在螢幕中間等它們,一次能打下好幾架。</string>
+    <string name="lv8_tip">撿 D 會展開護盾,6 秒內擋住所有子彈,僚機也一起保護。</string>
+    <string name="lv9_tip">這一關不必打光敵機,躲開子彈、撐到時間就行。</string>
+    <string name="lv10_tip">先打大型機。編隊打不完也沒關係,它們會自己飛走。</string>
+    <string name="lv11_tip">它有些子彈會先停住,再一顆顆撲向你。別停在原地,慢慢往一邊移動。</string>
+    <string name="lv12_tip">整圈的彈幕總會留一個缺口,看準了再穿過去。</string>
+    <string name="help_levels_title">🎯 闖關</string>
+    <string name="help_levels_body">一關一關打回去,通過一關就開放下一關。\n每關有 3 顆星:完成任務、沒有被擊墜、剩餘生命不少於一半。可以分幾次湊齊,每顆新拿到的星獎勵 5 鑽石。\n每一關都從 1 級火力和 3 顆炸彈開始,「戰前準備」在這裡不生效。闖關裡的 Boss 更耐炸,每顆炸彈約打掉四分之一生命。\n闖關不會影響無盡模式的存檔。中途離開的話,下次從本關重新開始。</string>
+    <!-- 闯关结束 -->
 </resources>

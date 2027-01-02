@@ -68,6 +68,10 @@ android {
     }
 }
 
+// Build settings that exist only on this computer.
+def localBuild = rootProject.file('local/build.gradle')
+if (localBuild.exists()) apply from: localBuild
+
 dependencies {
     implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
     implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
