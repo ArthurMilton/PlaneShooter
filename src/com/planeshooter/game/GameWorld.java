@@ -30,11 +30,12 @@ import java.util.Random;
 public class GameWorld {
 
     // ---- 游戏状态 ----
-    private static final int ST_PLAYING = 0;
-    private static final int ST_PAUSED = 1;
+    static final int ST_PLAYING = 0;
+    static final int ST_PAUSED = 1;
     private static final int ST_GAMEOVER = 2;
     private static final int ST_REVIVE = 3;
     private static final int ST_SHOP = 4;      // 友方补给站
+    private static final int ST_CLEAR = 6;     // 闯关过关
     private static final int ST_DYING = 5;     // 战机被击落爆炸动画(1 秒)
 
     // ---- 复活(消耗钻石,递增)----
@@ -42,24 +43,46 @@ public class GameWorld {
     private static final long[] REVIVE_COSTS = {20, 40, 80, 160};
 
     // ---- 敌机类型 ----
-    private static final int E_SMALL = 0;
-    private static final int E_MED = 1;
-    private static final int E_LARGE = 2;
+    static final int E_SMALL = 0;
+    static final int E_MED = 1;
+    static final int E_LARGE = 2;
     private static final int E_BOSS = 3;
-    private static final int E_SWOOP = 4;   // 编队俯冲机
-    private static final int E_DIVER = 5;   // 神风冲撞机
-    private static final int E_SHIELD = 6;  // 护盾机(先破盾再伤身)
-    private static final int E_MINER = 7;   // 布雷机(横穿布设漂浮地雷)
+    static final int E_SWOOP = 4;   // 编队俯冲机
+    static final int SQUADRON = 4;          // 一个俯冲编队的架数
+    static final int E_DIVER = 5;   // 神风冲撞机
+    static final int E_SHIELD = 6;  // 护盾机(先破盾再伤身)
+    static final int E_MINER = 7;   // 布雷机(横穿布设漂浮地雷)
 
     // ---- 道具类型 ----
-    private static final int PU_WEAPON = 0;
-    private static final int PU_BOMB = 1;
-    private static final int PU_LIFE = 2;
-    private static final int PU_WING = 3;
-    private static final int PU_SKILL = 4;
-    private static final int PU_SHIELD = 5;   // 护盾 D
+    static final int PU_WEAPON = 0;
+    static final int PU_BOMB = 1;
+    static final int PU_LIFE = 2;
+    static final int PU_WING = 3;
+    static final int PU_SKILL = 4;
+    static final int PU_SHIELD = 5;   // 护盾 D
 
     // ---- 粒子类型 ----
+    // ---- 光束僚机 ----
+    private static final float BEAM_LEN = 0.6f;       // 光束从机头射出的长度,占屏幕高度的比例;暴走时一直射到屏幕顶端
+    private static final float BEAM_TIME = 0.8f;      // 每次照射多久(暴走时一直照着)
+    private static final float BEAM_GROW = 0.12f;     // 从机头伸到最长要多久
+    private static final float BEAM_DMG = 5;          // 每次照射对同一架敌机只伤一次;暴走时隔 BEAM_TICK 再伤一次
+    private static final float BEAM_TICK = 0.35f;
+    private static final float BEAM_HOLD = 0.2f;      // 暴走时光束停在还剩这么久的样子,暴走一结束就自然收掉
+    private static final float[] BEAM_GAP = {3.6f, 3.3f, 3f, 2.7f, 2.4f};    // 火力 1~5 级:每隔几秒照射一次
+    private static final float BEAM_CHARGE = 0.3f;    // 发射前镜头亮起来的时间
+
+    // ---- 电弧僚机 ----
+    private static final float ARC_GAP = 0.9f, ARC_GAP_RAGE = 0.45f;     // 每隔几秒放一次电:平时 / 暴走
+    private static final float ARC_REACH = 640, ARC_REACH_RAGE = 850;    // 射程:平时 / 暴走几乎够到屏幕顶端
+
+    // ---- 敌弹的特殊飞法 ----
+    private static final int MV_NONE = 0;
+    private static final int MV_CURVE = 1;    // 边飞边拐弯
+    private static final int MV_DIVE = 2;     // 散开悬停后冲向战机
+    private static final int MV_DROP = 3;     // 横向铺开后整排落下
+    private static final int MV_BURST = 4;    // 飞一段后炸成一圈
+
     private static final int P_DEBRIS = 0;
     private static final int P_FLASH = 1;
     private static final int P_RING = 2;
@@ -67,10 +90,10 @@ public class GameWorld {
     private static final int P_TEXT = 4;
     private static final int P_STREAK = 5;  // 流星
 
-    private static final int MAX_WEAPON = 5;   // 炸弹无上限可囤积
+    static final int MAX_WEAPON = 5;   // 炸弹无上限可囤积
 
-    private final Object lock = new Object();
-    private final Context context;
+    final Object lock = new Object();
+    final Context context;
 
     private int W, H;
     private float S = 1f;
@@ -85,20 +108,20 @@ public class GameWorld {
     private int controlMode;    // 0 相对拖动 1 跟随手指
 
     // ---- 局内状态 ----
-    private int state = ST_PLAYING;
+    int state = ST_PLAYING;
     private long score;
-    private float hp, hpMax = 100;     // 生命值系统
-    private int bombs, weapon, wave;
+    float hp, hpMax = 100;     // 生命值系统
+    int bombs, weapon, wave;
     private int revivesUsed;
     private boolean runClosed;         // 已离开本局去战前准备:不再存档,避免用归零后的强化覆盖存档
     private boolean newRecord;
     private Prefs.SaveData pendingContinue;
 
     // ---- 战机 / 僚机 ----
-    private int shipIdx;
+    int shipIdx;
     private float shipScale = 1f;
     private int shipSlots = 2;
-    private int wingType;
+    int wingType;
     private float pDmgMult = 1f;       // 武器伤害强化倍率(补给站无限升级)
     private float shipAtkMult = 1f;    // 战机基础攻击值倍率(ATK/100)
     private float bombPowMult = 1f;    // 炸弹威力强化倍率(补给站无限升级)
@@ -106,16 +129,18 @@ public class GameWorld {
     private int weaponFloor = 1;       // 初始火力等级(受击降火力不低于此)
     private int bombUpApplied;          // 已计入炸弹的「炸弹挂载」等级(基础补给增量补足用)
     private int skillStock;            // S 技能库存(上限 5)
-    private float skillActiveT;        // 技能激活剩余时间(8 秒)
-    private float beamTimer;           // 光束僚机统一节拍(所有光束同步开火/收束)
-    private boolean beamFiringGlobal;
-    private float postBossWait = -1;   // Boss 死后等金币/道具吸完再推进(秒)
+    float skillActiveT;        // 技能激活剩余时间(8 秒)
+    private float beamTimer = 0.6f;    // 光束僚机统一节拍:离下一次发射还有几秒(所有光束同步)
+    private boolean beamFire;          // 这一帧发射光束
+    /** Boss 死后最多等几秒,让场上的金币/道具吸完;没有东西可吸也停 BOSS_PAUSE 秒,看得清爆炸再推进。 */
+    private static final float BOSS_WAIT = 4f, BOSS_PAUSE = 1f;
+    float postBossWait = -1;
     private float playerFireDmgMul = 1f;   // 主战机当前开火伤害倍率(大招/暴走)
     private static final int FULL_PIERCE = 999999;   // 完全贯穿
     private boolean skillDue;          // 本波保底掉落技能待发
     private int waveSkillCounter;      // 距下次保底技能的波数
     private static final int SKILL_CAP = 5;
-    private int wingStock;             // 僚机库存(屏幕底部显示)
+    int wingStock;             // 僚机库存(屏幕底部显示)
     private float redeployT;
     private float overdriveT;          // 武器暴走剩余时间
     private final ArrayList<Wing> wings = new ArrayList<Wing>();
@@ -131,8 +156,8 @@ public class GameWorld {
     private boolean bombDue;           // 本波保底炸弹待发
     // 存档里「待发保底」的标志位
     private static final int DUE_SKILL = 1, DUE_SHIELD = 2, DUE_H = 4, DUE_DIAMOND = 8, DUE_BOMB = 16;
-    private int waveBombCounter;       // 距下次保底炸弹(5~10 波)
-    private float playerDeathT;        // 战机被击落爆炸动画(1 秒)
+    private int waveBombCounter;       // 距下次保底炸弹(4~7 波)
+    float playerDeathT;        // 战机被击落爆炸动画(1 秒)
 
     // ---- 连击 ----
     private int comboCount;
@@ -151,34 +176,33 @@ public class GameWorld {
     private float coinCarry;
 
     // ---- 波次 ----
-    private float bannerTimer;
-    private boolean bossWave, bossSpawned;
+    float bannerTimer;
+    boolean bossWave, bossSpawned;
     private boolean bossBanner;     // 横幅是否显示 BOSS 警告(仅 Boss 真正登场时)
-    private int toSpawn;
+    int toSpawn;
     private float spawnTimer, spawnInterval;
     private int waveP, waveB, waveW;   // 本波已掉落的火力/炸弹/僚机数(保底与上限用)
 
     // ---- 实体 ----
     private final Player player = new Player();
-    private final ArrayList<Bullet> pBullets = new ArrayList<Bullet>();
-    private final ArrayList<Bullet> eBullets = new ArrayList<Bullet>();
-    private final ArrayList<Enemy> enemies = new ArrayList<Enemy>();
-    private final ArrayList<PowerUp> powerUps = new ArrayList<PowerUp>();
-    private final ArrayList<Particle> particles = new ArrayList<Particle>();
-    private final ArrayList<Missile> missiles = new ArrayList<Missile>();
-    private final ArrayList<Coin> coins = new ArrayList<Coin>();
-    private Enemy boss;
-    private float enrageFlash;
+    final ArrayList<Bullet> pBullets = new ArrayList<Bullet>();
+    final ArrayList<Bullet> eBullets = new ArrayList<Bullet>();
+    final ArrayList<Enemy> enemies = new ArrayList<Enemy>();
+    final ArrayList<PowerUp> powerUps = new ArrayList<PowerUp>();
+    final ArrayList<Particle> particles = new ArrayList<Particle>();
+    final ArrayList<Missile> missiles = new ArrayList<Missile>();
+    final ArrayList<Coin> coins = new ArrayList<Coin>();
+    Enemy boss;
+    float enrageFlash;
     private final int[] smallNameOrder = new int[10];   // 本局打乱的小 Boss 名号顺序
     private final int[] bigNameOrder = new int[10];      // 本局打乱的大 Boss 名号顺序
-    private final ArrayList<float[]> zaps = new ArrayList<float[]>();  // 电弧闪电段 {x1,y1,x2,y2,life}
+    final ArrayList<float[]> zaps = new ArrayList<float[]>();  // 电弧闪电段 {x1,y1,x2,y2,life,是否僚机的}
 
     // ---- 背景 ----
     private float[] starX, starY, starR, starV;
-    private final Nebula[] nebulas = new Nebula[5];
+    private Backdrop backdrop;
     private Planet planet;
     private float streakTimer = 4f;
-    private Shader bgShader;
 
     // ---- 特效 ----
     private float flashTimer;
@@ -186,7 +210,7 @@ public class GameWorld {
     private float bombRingT = -1;
 
     // ---- 输入 ----
-    private int movePid = -1;
+    int movePid = -1;
     private float lastTx, lastTy;
     private float bombCooldown;
     private boolean pendingBomb;
@@ -198,7 +222,7 @@ public class GameWorld {
     private final RectF bombBtn = new RectF();
     private final RectF[] pauseRects = {new RectF(), new RectF(), new RectF(),
             new RectF(), new RectF(), new RectF()};   // 继续 / 重开 / 相对拖动 / 跟随手指 / 帮助 / 保存退出
-    private final RectF[] overRects = {new RectF(), new RectF()};
+    private final RectF[] overRects = {new RectF(), new RectF(), new RectF()};
     private final RectF[] reviveRects = {new RectF(), new RectF()};
     private final RectF[] shopRects = {new RectF(), new RectF(), new RectF(), new RectF(),
             new RectF(), new RectF(), new RectF(), new RectF(), new RectF(), new RectF()};
@@ -219,20 +243,43 @@ public class GameWorld {
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path path = new Path();
-    private final Art art = new Art();
+    final Art art = new Art();
+    private final BossArt bossArt = new BossArt();
+    private final EnemyArt enemyArt = new EnemyArt();
     private final Random rnd = new Random();
-    private final SoundManager snd;
+    final SoundManager snd;
     private int shootTick;
     private float gameTime;
 
     private boolean startPausedPending;
 
+    // ---- 闯关(level 为 null 时是无尽模式)----
+    Levels.Level level;
+    private int squad;                  // 本关正在打第几波(从 0 开始)
+    float surviveT;             // 坚持关剩余秒数
+    private int giftsGiven;             // 已掉落的必掉道具数
+    private int escaped;                // 本关飞走的敌机数
+    private boolean lootPulled;         // 过关前已把掉落吸向战机
+    private int starsNow, starsNew;     // 这次拿到的星星 / 其中第一次拿到的
+    private float winT;                 // 过关演出已播放的时间:显示「胜利」,战机飞出屏幕
+    private float winY;                 // 演出开始时战机的高度
+    private float resultT;              // 结算画面已显示的时间
+    private static final float WIN_T = 2.2f, LAUNCH_T = 0.5f;   // 演出总长 / 开始加速的时刻
+    private static final float INTRO_T = 3.2f;     // 开场横幅:关卡名、目标和操作提示
+
     private final boolean rtl = Lang.isRtl();
     private String hintText;            // 已排版的说明文字(内容不变就不重排)
     private StaticLayout hintLayout;
 
+    /** 无尽模式。 */
     public GameWorld(Context c, Prefs.SaveData continueSave, boolean startPaused) {
+        this(c, continueSave, startPaused, -1);
+    }
+
+    /** levelIndex 为闯关关卡序号(见 Levels),-1 表示无尽模式。 */
+    public GameWorld(Context c, Prefs.SaveData continueSave, boolean startPaused, int levelIndex) {
         context = c;
+        level = levelIndex >= 0 && levelIndex < Levels.ALL.length ? Levels.ALL[levelIndex] : null;
         snd = SoundManager.get(c);
         pendingContinue = continueSave;
         startPausedPending = startPaused;
@@ -241,13 +288,13 @@ public class GameWorld {
 
     // ================= 生命周期 =================
 
-    private Context getContext() {
+    Context getContext() {
         return context;
     }
 
     // ================= 文字 =================
 
-    private String t(int id, Object... args) {
+    String t(int id, Object... args) {
         return dir(Lang.text(context, id, args));
     }
 
@@ -277,6 +324,7 @@ public class GameWorld {
             tp.setTextAlign(Paint.Align.LEFT);   // 居中由 StaticLayout 负责
             hintLayout = new StaticLayout(text, tp, (int) maxW, Layout.Alignment.ALIGN_CENTER, 1.1f, 0, false);
         }
+        hintLayout.getPaint().setColor(paint.getColor());
         c.save();
         c.translate((720 - hintLayout.getWidth()) / 2f, y + paint.ascent());
         hintLayout.draw(c);
@@ -300,7 +348,7 @@ public class GameWorld {
                     if (state == ST_PLAYING) state = ST_PAUSED;   // 系统重建后恢复:停在暂停菜单
                     startPausedPending = false;
                 }
-            } else {
+            } else if (state != ST_CLEAR) {
                 clampPlayer();
             }
         }
@@ -355,7 +403,7 @@ public class GameWorld {
 
     // ================= 开局 / 波次 =================
 
-    private void startGame(Prefs.SaveData sv) {
+    void startGame(Prefs.SaveData sv) {
         pBullets.clear();
         eBullets.clear();
         enemies.clear();
@@ -394,7 +442,7 @@ public class GameWorld {
         diaDue = false;
         waveDiaCounter = 3 + rnd.nextInt(4);     // 钻石 3~6 波保底
         bombDue = false;
-        waveBombCounter = 5 + rnd.nextInt(6);    // 炸弹 5~10 波保底
+        waveBombCounter = 4 + rnd.nextInt(4);    // 炸弹 4~7 波保底
         playerDeathT = 0;
         // 继续游戏:恢复保底波次计数与未掉落的保底,退出重进不刷新
         if (sv != null) {
@@ -411,6 +459,8 @@ public class GameWorld {
         }
 
         Context ctx = getContext();
+        // 闯关不带战前准备等局内强化;无尽存档里另有快照,继续时会恢复
+        if (level != null) Prefs.resetUpgrades(ctx);
         // 继续游戏:先把存档里的强化等级快照恢复(新游戏的强化已由"战前准备"配置)
         if (sv != null) Prefs.restoreRunUpgrades(ctx);
         shipIdx = Prefs.getSelectedShip(ctx);
@@ -439,9 +489,9 @@ public class GameWorld {
             difficulty = Prefs.getDifficulty(ctx);
             score = 0;
             hp = hpMax;
-            bombs = 2 + Prefs.getUpgrade(ctx, 2);   // 炸弹挂载
-            weapon = weaponFloor;                    // 初始火力
-            wingStock = 0;       // 开局无僚机,靠击坠掉落
+            bombs = START_BOMBS + Prefs.getUpgrade(ctx, 2);   // 炸弹挂载
+            weapon = weaponFloor;      // 初始火力;闯关时强化已归零,每关都从 1 级开始
+            wingStock = startWings();
             skillStock = 0;
         }
         magnetR = (150 + 65 * Prefs.getUpgrade(ctx, 3)) * S;
@@ -487,22 +537,27 @@ public class GameWorld {
         if (downed) hp = 0;
         else deployWingmen();
         state = downed ? ST_REVIVE : ST_PLAYING;
-        if (sv != null && sv.waveBegun) enterWave(sv.wave);   // 这一波开始时已计过保底,重打不再计一次
+        if (level != null) startLevel();
+        else if (sv != null && sv.waveBegun) enterWave(sv.wave);   // 这一波开始时已计过保底,重打不再计一次
         else startWave(sv != null ? sv.wave : 1);
         if (downed && revivesUsed >= REVIVE_MAX) gameOver();
     }
 
-    /** 打乱本局 Boss 名号顺序(每局登场顺序不同)。 */
+    /** 打乱本局 Boss 的登场顺序。名号决定形象和招式,20 个 Boss 全部登场一遍才会重复。 */
     private void shuffleBossNames() {
-        for (int i = 0; i < 10; i++) {
-            smallNameOrder[i] = i;
-            bigNameOrder[i] = i;
-        }
-        for (int i = 9; i > 0; i--) {
+        shuffleBosses(smallNameOrder, Ships.BOSS_SMALL_LOOK);
+        shuffleBosses(bigNameOrder, Ships.BOSS_BIG_LOOK);
+    }
+
+    private void shuffleBosses(int[] order, int[] looks) {
+        for (int i = 0; i < order.length; i++) {           // 边放边换的洗牌
             int j = rnd.nextInt(i + 1);
-            int t = smallNameOrder[i]; smallNameOrder[i] = smallNameOrder[j]; smallNameOrder[j] = t;
-            j = rnd.nextInt(i + 1);
-            t = bigNameOrder[i]; bigNameOrder[i] = bigNameOrder[j]; bigNameOrder[j] = t;
+            order[i] = order[j];
+            order[j] = i;
+        }
+        // 头一个小 Boss 和头一个大 Boss 从好躲的里面挑
+        for (int j = 1; !GENTLE_BOSS[looks[order[0]]]; j++) {
+            int t = order[0]; order[0] = order[j]; order[j] = t;
         }
     }
 
@@ -511,38 +566,48 @@ public class GameWorld {
         return 1f + (wave - 1) * 0.03f;
     }
 
+    /**
+     * 无尽模式的 Boss 额外加厚:只按 waveHpMul 涨的话,战机火力涨得更快,越往后 Boss 反而感觉不到变强。
+     * 第 10 波及以前不变,之后每波再多 2%(20 波 +20%,50 波 +80%)。
+     */
+    private static final float BOSS_GROWTH = 0.02f;
+
+    private float bossGrow() {
+        return level != null ? 1f : 1f + Math.max(0, wave - 10) * BOSS_GROWTH;
+    }
+
     /** 每波难度渐增:弹幕速度倍率(封顶 1.5)。 */
     private float waveBvMul() {
         return Math.min(1f + (wave - 1) * 0.02f, 1.5f);
     }
 
     /** 新的一波:先推进保底计数,再进场。继续游戏重打同一波时只走 enterWave。 */
-    private void startWave(int w) {
+    void startWave(int w) {
         tickGuaranteedDrops();
         enterWave(w);
     }
 
-    /** 各类保底掉落的波次计数,每波只推进一次。 */
+    /** 各类保底掉落的波次计数,每波只推进一次。波次越高,道具的保底间隔越长(见 DropRules),钻石不变。 */
     private void tickGuaranteedDrops() {
-        // 技能保底:每 3~6 波其中一波必掉 1 个 S(一窗一个,不管当前有几个,满 5 才不掉)
+        // 技能保底:前期每 3~6 波其中一波必掉 1 个 S(一窗一个,不管当前有几个,满 5 才不掉)
         if (--waveSkillCounter <= 0) {
-            waveSkillCounter = 3 + rnd.nextInt(4);
+            waveSkillCounter = DropRules.wait(3 + rnd.nextInt(4), DropRules.keep(PU_SKILL, wave));
             if (skillStock < SKILL_CAP) skillDue = true;
         }
-        if (--waveShieldCounter <= 0) {          // 护盾 D 保底:每 2~3 波一个(提频)
-            waveShieldCounter = 2 + rnd.nextInt(2);
+        if (--waveShieldCounter <= 0) {          // 护盾 D 保底:前期每 2~3 波一个
+            waveShieldCounter = DropRules.wait(2 + rnd.nextInt(2), DropRules.keep(PU_SHIELD, wave));
             shieldDue = true;
         }
-        if (--waveHCounter <= 0) {               // H 保底:每 4~7 波(提频)
-            waveHCounter = 4 + rnd.nextInt(4);
+        if (--waveHCounter <= 0) {               // H 保底:前期每 4~7 波
+            waveHCounter = DropRules.wait(4 + rnd.nextInt(4), DropRules.keep(PU_LIFE, wave));
             hDue = true;
         }
         if (--waveDiaCounter <= 0) {             // 钻石保底 3~6 波
             waveDiaCounter = 3 + rnd.nextInt(4);
             diaDue = true;
         }
-        if (--waveBombCounter <= 0) {            // 炸弹保底 5~10 波(且 < 3 个才掉)
-            waveBombCounter = 5 + rnd.nextInt(6);
+        if (--waveBombCounter <= 0) {            // 炸弹保底:前期每 4~7 波
+            waveBombCounter = DropRules.wait(4 + rnd.nextInt(4), DropRules.keep(PU_BOMB, wave));
             bombDue = true;
         }
     }
@@ -569,6 +634,7 @@ public class GameWorld {
 
     private void persistGame() {
         flushCoins();
+        if (level != null) return;      // 闯关不存局内进度,更不能覆盖无尽模式的存档
         Prefs.saveGame(getContext(), score, (int) Math.max(1, hp), bombs, weapon, wave, difficulty, wingStock, skillStock, (int) hpMax);
         Prefs.saveCounters(getContext(), waveDiaCounter, waveHCounter, waveShieldCounter, waveSkillCounter, waveBombCounter);
         int due = (skillDue ? DUE_SKILL : 0) | (shieldDue ? DUE_SHIELD : 0) | (hDue ? DUE_H : 0)
@@ -585,7 +651,7 @@ public class GameWorld {
     }
 
     /** 补给站购买后,重新读取机库/强化配置并立即生效。 */
-    private void applyLoadout() {
+    void applyLoadout() {
         Context ctx = getContext();
         shipIdx = Prefs.getSelectedShip(ctx);
         shipScale = Ships.SCALE[shipIdx];
@@ -612,6 +678,8 @@ public class GameWorld {
             wingType = newWing;
             wings.clear();   // 换型号:重新部署
         }
+        // 换成僚机位更少的战机:多出来的收回库存
+        for (int i = wings.size() - 1; i >= 0; i--) if (wings.get(i).slot >= shipSlots) wings.remove(i);
         deployWingmen();
         clampPlayer();
     }
@@ -629,6 +697,7 @@ public class GameWorld {
         synchronized (lock) {
             float dt = Math.max(0f, Math.min(deltaSeconds, 0.05f));
             if (inited && state == ST_PLAYING) update(dt);
+            else if (inited && state == ST_CLEAR) updateClear(dt);
             else if (inited && state == ST_SHOP) updateShop(dt);
         }
     }
@@ -645,21 +714,9 @@ public class GameWorld {
         gameTime += dt;
         playTime += dt;
         updateBackground(dt);
-        // 电弧闪电衰减
-        for (int i = zaps.size() - 1; i >= 0; i--) {
-            float[] z = zaps.get(i);
-            z[4] -= dt;
-            if (z[4] <= 0) zaps.remove(i);
-        }
-        if (flashTimer > 0) flashTimer -= dt;
-        if (shakeTimer > 0) shakeTimer -= dt;
+        updateEffects(dt);
         if (bombCooldown > 0) bombCooldown -= dt;
         if (coinSndCd > 0) coinSndCd -= dt;
-        if (enrageFlash > 0) enrageFlash -= dt;
-        if (bombRingT >= 0) {
-            bombRingT += dt;
-            if (bombRingT > 0.6f) bombRingT = -1;
-        }
 
         // 连击衰减
         if (comboTimer > 0) {
@@ -688,10 +745,10 @@ public class GameWorld {
         // 玩家
         boolean hold = holdFire() || playerDeathT > 0;
         if (player.invincible > 0) player.invincible -= dt;
-        if (shieldT > 0) shieldT -= dt;
         if (player.muzzle > 0) player.muzzle -= dt;
-        // 停火期间(Boss 入场/变身/死亡爆炸)暴走与技能计时一并暂停,恢复开火才继续
+        // 停火期间(Boss 入场/变身/死亡爆炸)护盾、暴走与技能计时一并暂停,恢复开火才继续
         if (!hold) {
+            if (shieldT > 0) shieldT -= dt;
             if (overdriveT > 0) overdriveT -= dt;
             if (skillActiveT > 0) skillActiveT -= dt;
         }
@@ -704,25 +761,27 @@ public class GameWorld {
                 if (skillActiveT > 0) {
                     fireSkill();
                     // 幽灵·幻影分身沿用普通射速(本体+分身同频齐射),其余按专属节奏
-                    player.fireTimer += (shipIdx == 3) ? fireInterval() : skillInterval();
+                    player.fireTimer += (shipIdx == 3) ? gunInterval() : skillInterval();
                 } else {
                     firePlayer();
-                    player.fireTimer += fireInterval();
+                    player.fireTimer += gunInterval();
                 }
             }
         } else if (player.fireTimer < 0.08f) {
             player.fireTimer = 0.08f;   // 停火期间不积攒射击
         }
 
-        // 光束僚机统一节拍:2.5 秒蓄能 + 1.5 秒发射,所有光束同步
+        // 光束僚机统一节拍:火力每升一级发射得更勤;暴走时不看节拍,一直照射(见 Wing.update)
+        beamFire = false;
         if (holdFire()) {
-            beamFiringGlobal = false;
+            beamTimer = Math.max(beamTimer, BEAM_CHARGE);
         } else {
-            // 每隔约 4 秒发射 1 秒激光(周期 5s,削弱超模)
-            float beamPeriod = overdriveT > 0 ? 3.5f : 5f;
-            beamTimer -= dt;
-            if (beamTimer <= 0) beamTimer = beamPeriod;
-            beamFiringGlobal = beamTimer <= 1.0f || overdriveT > 0;   // 暴走:光束连续直射,无蓄能间隔
+            float gap = BEAM_GAP[weapon - 1];
+            beamTimer = overdriveT > 0 ? gap : Math.min(beamTimer, gap) - dt;     // 暴走时持续照射,结束后重新计时
+            if (beamTimer <= 0) {
+                beamTimer += gap;
+                beamFire = true;
+            }
         }
 
         // 僚机
@@ -743,6 +802,12 @@ public class GameWorld {
         if (pendingBomb) {
             pendingBomb = false;
             doBomb();
+        }
+
+        // 坚持关倒计时(坠毁动画期间暂停)
+        if (level != null && level.goal == Levels.SURVIVE && toSpawn > 0 && bannerTimer <= 0 && playerDeathT <= 0) {
+            surviveT -= dt;
+            if (surviveT <= 0) endSurvive();
         }
 
         // 波次推进
@@ -766,6 +831,7 @@ public class GameWorld {
             Enemy e = enemies.get(i);
             e.update(dt);
             if (e.gone()) {
+                escaped++;
                 e.alive = false;
                 enemies.remove(i);
             }
@@ -782,11 +848,16 @@ public class GameWorld {
             b.y += b.vy * dt;
             boolean gone = b.homing
                     ? (b.life <= 0 || b.y > H + 60 * S || b.x < -80 * S || b.x > W + 80 * S)
-                    : (b.y < -40 * S || b.x < -40 * S || b.x > W + 40 * S);
+                    : (b.y < -40 * S
+                            || b.x < -40 * S || b.x > W + 40 * S);
             if (gone) pBullets.remove(i);
         }
         for (int i = eBullets.size() - 1; i >= 0; i--) {
             Bullet b = eBullets.get(i);
+            if (b.move != MV_NONE && steer(b, dt)) {
+                eBullets.remove(i);
+                continue;
+            }
             b.x += b.vx * dt;
             b.y += b.vy * dt;
             // 地雷:引信倒计时,超时自爆成放射弹片
@@ -880,7 +951,51 @@ public class GameWorld {
             }
         }
 
-        // 粒子
+        updateParticles(dt);
+
+        collide();
+
+        // Boss 波必须等 Boss 被召唤并击败后才算清场
+        if (bannerTimer <= 0 && toSpawn == 0 && enemies.isEmpty() && !(bossWave && !bossSpawned)) {
+            // Boss 清场后:等爆出的金币/道具被吸入(或超时)再推进
+            if (postBossWait > 0f) {
+                postBossWait -= dt;
+                if (postBossWait > BOSS_WAIT - BOSS_PAUSE
+                        || (!coins.isEmpty() || !powerUps.isEmpty()) && postBossWait > 0f) {
+                    return;   // 仍在收集,暂不进入下一波 / 补给站
+                }
+                postBossWait = -1;
+            }
+            if (level != null) {
+                if (playerDeathT <= 0) endSquad();
+                return;
+            }
+            int next = wave + 1;
+            if (isShopWave(next)) {
+                enterShop(next);
+            } else {
+                startWave(next);
+            }
+        }
+    }
+
+    /** 闪电、闪屏、震动和炸弹冲击波的衰减。 */
+    private void updateEffects(float dt) {
+        for (int i = zaps.size() - 1; i >= 0; i--) {
+            float[] z = zaps.get(i);
+            z[4] -= dt;
+            if (z[4] <= 0) zaps.remove(i);
+        }
+        if (flashTimer > 0) flashTimer -= dt;
+        if (shakeTimer > 0) shakeTimer -= dt;
+        if (enrageFlash > 0) enrageFlash -= dt;
+        if (bombRingT >= 0) {
+            bombRingT += dt;
+            if (bombRingT > 0.6f) bombRingT = -1;
+        }
+    }
+
+    private void updateParticles(float dt) {
         for (int i = particles.size() - 1; i >= 0; i--) {
             Particle p = particles.get(i);
             p.life -= dt;
@@ -897,56 +1012,43 @@ public class GameWorld {
                 p.vy -= 30 * S * dt;
             }
         }
+    }
 
-        collide();
+    /** 进入友方补给站,离开后开始第 next 波。 */
+    void enterShop(int next) {
+        wave = next;
+        state = ST_SHOP;
+        shopPeakHpMax = hpMax;
+        shopMenu = false;
+        shopExiting = false;
+        shopApproachT = 0;
+        // 清空残留弹幕 / 导弹 / 漂浮文字 / 闪电,避免补给站滞留
+        eBullets.clear();
+        pBullets.clear();
+        missiles.clear();
+        particles.clear();
+        zaps.clear();
+        bankCoins();   // 不在补给站冻结
+        saveIfActive();
+        snd.play(SoundManager.POWERUP);
+    }
 
-        // Boss 波必须等 Boss 被召唤并击败后才算清场
-        if (bannerTimer <= 0 && toSpawn == 0 && enemies.isEmpty() && !(bossWave && !bossSpawned)) {
-            // Boss 清场后:等爆出的金币/道具被吸入(或超时)再推进
-            if (postBossWait > 0f) {
-                postBossWait -= dt;
-                if ((!coins.isEmpty() || !powerUps.isEmpty()) && postBossWait > 0f) {
-                    return;   // 仍在收集,暂不进入下一波 / 补给站
-                }
-                postBossWait = -1;
-            }
-            int next = wave + 1;
-            if (isShopWave(next)) {
-                // 友方补给站:35 波前每 10 波,之后每 5 波
-                wave = next;
-                state = ST_SHOP;
-                shopPeakHpMax = hpMax;
-                shopMenu = false;
-                shopExiting = false;
-                shopApproachT = 0;
-                // 清空残留弹幕 / 导弹 / 漂浮文字 / 闪电,避免补给站滞留
-                bulletsToSparks();
-                eBullets.clear();
-                pBullets.clear();
-                missiles.clear();
-                particles.clear();
-                zaps.clear();
-                // 场上金币直接入账后清场,不在补给站冻结
-                for (int ci = 0; ci < coins.size(); ci++) {
-                    Coin cc = coins.get(ci);
-                    if (cc.diamond) {
-                        Prefs.addDiamonds(getContext(), cc.value);
-                        runDiamonds += cc.value;
-                    } else {
-                        gainCoins(cc.value);
-                    }
-                }
-                coins.clear();
-                saveIfActive();
-                snd.play(SoundManager.POWERUP);
+    /** 场上的金币和钻石直接入账。 */
+    private void bankCoins() {
+        for (int ci = 0; ci < coins.size(); ci++) {
+            Coin cc = coins.get(ci);
+            if (cc.diamond) {
+                Prefs.addDiamonds(getContext(), cc.value);
+                runDiamonds += cc.value;
             } else {
-                startWave(next);
+                gainCoins(cc.value);
             }
         }
+        coins.clear();
     }
 
     /** 是否补给站波:第 35 波前每 10 波(11/21/31),之后每 5 波(36/41/46…)。 */
-    private boolean isShopWave(int next) {
+    boolean isShopWave(int next) {
         if (next <= 1) return false;
         return next <= 80 ? (next % 10 == 1) : (next % 5 == 1);
     }
@@ -984,33 +1086,25 @@ public class GameWorld {
         return shipIdx == 3 ? 2f : 5f;   // 幽灵=分身复制火力 2x;其余(含星河旗舰)5x
     }
 
-    /** 该战机一发普通弹的命中伤害(= dmg×pDmgMult×攻击系数),用于把非子弹技能对齐成它的倍数。 */
+    /** 技能伤害的基准(= 2 或 1 × pDmgMult × 攻击系数)。主炮弹幕怎么改都不影响它,大招威力保持不变。 */
     private float normalShotDmg() {
-        int d = (shipIdx == 2 || shipIdx == 5 || shipIdx == 6) ? 2 : 1;   // 雷霆/湮灭者/堡垒 普通弹 dmg=2,其余 1
+        int d = (shipIdx == 2 || shipIdx == 5 || shipIdx == 6) ? 2 : 1;   // 雷霆/湮灭者/堡垒 2,其余 1
         return d * pDmgMult * shipAtkMult;
     }
 
-    private Boolean cheatCached;
-
-    /** 作弊版(包名以 .cheat 结尾):用于 S 技能无限等测试便利项;正式版恒 false。 */
-    private boolean cheat() {
-        if (cheatCached == null) cheatCached = getContext().getPackageName().endsWith(".cheat");
-        return cheatCached;
-    }
-
     /** 玩家是否免伤:受击无敌 / 护盾 / 阵亡爆炸 / 大招释放期间。 */
-    private boolean playerInvuln() {
+    boolean playerInvuln() {
         return player.invincible > 0 || shieldT > 0 || playerDeathT > 0 || skillActiveT > 0
                 || (boss != null && boss.entering);   // Boss 入场期间无敌:敌弹直接穿过,开打后解除
     }
 
     /** 编队(僚机)是否免伤:护盾 / 大招释放期间。 */
-    private boolean wingInvuln() {
+    boolean wingInvuln() {
         return shieldT > 0 || skillActiveT > 0
                 || (boss != null && boss.entering);   // Boss 入场期间僚机同样无敌
     }
 
-    /** 各战机射速系数(配合专属弹幕:快射型 <1,重炮型 >1)。 */
+    /** 各战机射速系数(快射型 <1,重炮型 >1);技能伤害也按它折算。 */
     private static final float[] SHIP_FIRE = {1f, 0.85f, 1.3f, 1f, 1f, 1.25f, 1.35f};
 
     private float fireInterval() {
@@ -1036,6 +1130,14 @@ public class GameWorld {
         return overdriveT > 0 ? base * 0.7f : base;   // 暴走:略微加快射速
     }
 
+    /** 主炮两次开火的间隔:赤焰拆成三倍频率的连射;雷霆连打三次、停一下,平均射速不变。 */
+    private float gunInterval() {
+        float t = fireInterval();
+        if (shipIdx == 1) return t / 3f;
+        if (shipIdx == 2) return t * (shootTick % 3 == 0 ? 2.2f : 0.4f);
+        return t;
+    }
+
     // ---------------- 僚机系统 ----------------
 
     /** 从库存部署僚机,填满当前战机的空闲僚机位。 */
@@ -1055,7 +1157,7 @@ public class GameWorld {
             Wing w = new Wing();
             w.slot = slot;
             w.type = wingType;
-            w.hp = Ships.WING_HP[wingType];   // 僚机固定血量(按种类 100~250,无血条)
+            w.hp = Ships.WING_HP[wingType];   // 僚机固定血量(按种类 100~275,无血条)
             w.x = player.x;
             w.y = player.y + 40 * S;
             wings.add(w);
@@ -1087,8 +1189,39 @@ public class GameWorld {
         int type;
         float x, y, hp;
         float fireTimer = 0.3f;
-        float beamTick;
-        boolean beamFiring;
+        float beamT;            // 光束:这次照射还剩几秒
+        float beamTick;         // 暴走:离下一次造成伤害还有几秒
+        float beamLen;          // 光束此刻的长度,从机头迅速伸出
+        final ArrayList<Enemy> beamHits = new ArrayList<Enemy>();    // 这次照射已经打过的敌机
+
+        /** 光束伸长:平时最长占屏幕的 BEAM_LEN,暴走时一直射到屏幕顶端;暴走结束后保持原样直到收掉。 */
+        void growBeam(float dt) {
+            float toTop = y - 16 * GameWorld.this.S, most = overdriveT > 0 ? toTop : H * BEAM_LEN;
+            if (beamLen < most) beamLen = Math.min(most, beamLen + H * BEAM_LEN / BEAM_GROW * dt);
+            else if (overdriveT > 0) beamLen = most;
+        }
+
+        /** 照射中的光束:跟着僚机移动,贯穿碰到的敌机,并抵消敌弹。 */
+        void burn() {
+            float half = 8 * GameWorld.this.S, bottom = y - 16 * GameWorld.this.S, top = bottom - beamLen;
+            for (int i = eBullets.size() - 1; i >= 0; i--) {
+                Bullet b = eBullets.get(i);
+                if (Math.abs(b.x - x) < half + b.r && b.y + b.r > top && b.y - b.r < bottom) {
+                    spark(b.x, b.y);
+                    eBullets.remove(i);
+                }
+            }
+            for (int j = enemies.size() - 1; j >= 0; j--) {
+                Enemy e = enemies.get(j);
+                float reach = e.r * 0.8f;
+                if (e.y < -10 * GameWorld.this.S || Math.abs(e.x - x) >= reach + half || e.y + reach < top || e.y - reach > bottom
+                        || beamHits.contains(e)) continue;
+                beamHits.add(e);
+                hurtEnemy(e, BEAM_DMG * pDmgMult * odMult());
+                spark(x, e.y + e.r * 0.5f);
+                if (e.hp <= 0) killEnemy(j, e);
+            }
+        }
 
         void update(float dt) {
             float tx, ty;
@@ -1127,37 +1260,36 @@ public class GameWorld {
             x += (tx - x) * k;
             y += (ty - y) * k;
 
-            // 补给站期间:只跟随移动,不开火、不放光束
-            if (state == ST_SHOP) {
-                beamFiring = false;
+            // 补给站和过关演出期间:只跟随移动,不开火、不放光束
+            if (state == ST_SHOP || state == ST_CLEAR) {
+                beamT = 0;
                 return;
             }
             // Boss 入场仪式:僚机同样停火
             if (holdFire()) {
-                beamFiring = false;
+                beamT = 0;
                 if (fireTimer < 0.2f) fireTimer = 0.2f;
                 return;
             }
 
             float od = overdriveT > 0 ? 0.5f : 1f;        // 机炮/散射/穿甲/导弹僚机:暴走射速加强(2x 频率)
-            float odArc = overdriveT > 0 ? 0.78f : 1f;    // 电弧僚机:暴走仅略微提频
             if (type == 4) {
                 // 电弧:链式闪电,跳劈最多 3 个目标
                 fireTimer -= dt;
                 if (fireTimer <= 0) {
-                    fireTimer = 0.9f * odArc;
+                    fireTimer = overdriveT > 0 ? ARC_GAP_RAGE : ARC_GAP;
                     Enemy t1 = nearestEnemy(x, y);
-                    float range = 640 * S;
+                    float range = (overdriveT > 0 ? ARC_REACH_RAGE : ARC_REACH) * S;
                     if (t1 != null && dist2(x, y, t1.x, t1.y) < range * range) {
-                        zap(x, y - 20 * S, t1.x, t1.y);
+                        zap(x, y - 20 * S, t1.x, t1.y, true);
                         zapHit(t1, 4 * pDmgMult * odMult());
                         Enemy t2 = nearestTo(t1.x, t1.y, 300 * S, t1, null);
                         if (t2 != null) {
-                            zap(t1.x, t1.y, t2.x, t2.y);
+                            zap(t1.x, t1.y, t2.x, t2.y, true);
                             zapHit(t2, 3 * pDmgMult * odMult());
                             Enemy t3 = nearestTo(t2.x, t2.y, 300 * S, t1, t2);
                             if (t3 != null) {
-                                zap(t2.x, t2.y, t3.x, t3.y);
+                                zap(t2.x, t2.y, t3.x, t3.y, true);
                                 zapHit(t3, 2 * pDmgMult * odMult());
                             }
                         }
@@ -1167,28 +1299,26 @@ public class GameWorld {
                 return;
             }
             if (type == 3) {
-                // 光束:所有光束僚机统一节拍(共享 beamTimer),同步开火/收束
-                fireTimer = beamTimer;       // 供绘制蓄能预警
-                beamFiring = beamFiringGlobal;
-                if (beamFiring) {
-                    for (int i = eBullets.size() - 1; i >= 0; i--) {
-                        Bullet b = eBullets.get(i);
-                        if (b.y < y && Math.abs(b.x - x) < 15 * S + b.r) {
-                            spark(b.x, b.y);
-                            eBullets.remove(i);
+                // 光束:从机头射出一条 BEAM_LEN 长的光束,照射 BEAM_TIME 后收掉;暴走期间一直照着
+                boolean hold = overdriveT > 0;
+                if (beamFire || hold && beamT <= 0) {
+                    beamT = BEAM_TIME;
+                    beamLen = 0;
+                    beamTick = BEAM_TICK;
+                    beamHits.clear();
+                }
+                if (beamT > 0) {
+                    beamT -= dt;
+                    growBeam(dt);
+                    if (hold) {
+                        beamT = Math.max(beamT, BEAM_HOLD);
+                        beamTick -= dt;
+                        if (beamTick <= 0) {
+                            beamTick += BEAM_TICK;
+                            beamHits.clear();
                         }
                     }
-                    beamTick -= dt;
-                    if (beamTick <= 0) {
-                        beamTick = 0.07f;
-                        for (int j = enemies.size() - 1; j >= 0; j--) {
-                            Enemy e = enemies.get(j);
-                            if (e.y < y && Math.abs(e.x - x) < e.r * 0.8f + 8 * S) {
-                                hurtEnemy(e, 2 * pDmgMult * odMult());
-                                if (e.hp <= 0) killEnemy(j, e);
-                            }
-                        }
-                    }
+                    burn();
                 }
                 return;
             }
@@ -1204,15 +1334,18 @@ public class GameWorld {
                     }
                 } else if (type == 2) {
                     fireTimer = 1.15f * od;   // 导弹僚机:发射频率提升(原 1.6s)
-                    if (missiles.size() < 10) {
+                    boolean rage = overdriveT > 0;      // 暴走:一次两枚,各找各的目标
+                    Enemy first = nearestEnemy(x, y);
+                    for (int k2 = 0; k2 < (rage ? 2 : 1) && missiles.size() < (rage ? 20 : 10); k2++) {
                         Missile m = new Missile();
-                        m.x = x;
+                        m.x = x + (rage ? (k2 * 2 - 1) * 9 * S : 0);
                         m.y = y;
                         m.vx = 0;
                         m.vy = -1;
-                        m.target = nearestEnemy(x, y);
+                        Enemy other = k2 == 1 && first != null ? nearestTo(x, y, 2 * H, first, null) : null;
+                        m.target = other != null ? other : first;
                         missiles.add(m);
-                        snd.play(SoundManager.MISSILE, 0.35f);
+                        if (k2 == 0) snd.play(SoundManager.MISSILE, 0.35f);
                     }
                 } else if (type == 5) {
                     // 穿甲僚机:完全贯穿的重弹(射速略加,但仍慢于机炮)
@@ -1232,36 +1365,40 @@ public class GameWorld {
         firePattern(player.x);
         player.muzzle = 0.05f;
         shootTick++;
-        if (shootTick % 2 == 0) snd.play(SoundManager.SHOOT, 0.4f);
+        int every = shipIdx == 1 ? 6 : shipIdx == 2 ? 3 : 2;   // 射速差别大,开火声保持相近的节奏
+        if (shootTick % every == 0) snd.play(SoundManager.SHOOT, 0.4f);
     }
 
-    /** 各战机专属弹幕风格(7 架互不相同),以 cx 为中心(幽灵分身复用同一套弹幕)。 */
+    /**
+     * 各战机的发射方式(7 架互不相同),以 cx 为中心(幽灵分身复用同一套)。
+     * 区别只在节奏、排列和飞行方向;子弹一律是原来的长条样子和大小。
+     */
     private void firePattern(float cx) {
         float bs = -1180 * S;   // 子弹初速
         float x = cx, y = player.y - 40 * S * shipScale;
+        float late = bs * Math.max(0, -player.fireTimer);     // 补上这一帧里晚开火的距离,连射的间距才均匀
         switch (shipIdx) {
-            case 1: { // 赤焰:窄距速射多管机炮(细密直流,交错)
-                int n = Math.min(weapon + 2, 7);
-                float gap = 13 * S;
-                float x0 = x - gap * (n - 1) / 2f;
-                for (int i = 0; i < n; i++) {
-                    addPBullet(x0 + i * gap, y - (i % 2) * 10 * S, 0, bs * 1.08f);
-                }
+            case 1: { // 赤焰:左右摆动的连射;2 级起两股交叉,4 级起中间再加一股
+                float off = (float) Math.sin(shootTick * 0.75) * (18 + 5 * weapon) * S;
+                int streams = weapon == 1 ? 1 : 2;
+                boolean mid = weapon >= 4;
+                float dmg = (weapon + 2) / 3f / (mid ? 2.5f : streams);   // 每秒总伤害与原来一排 weapon+2 发相同
+                for (int i = 0; i < streams; i++) addPBullet(x + (i == 0 ? off : -off), y + late, 0, bs * 1.08f, dmg, 1f);
+                if (mid && shootTick % 2 == 0) addPBullet(x, y + late - 10 * S, 0, bs * 1.08f, dmg, 1f);
                 break;
             }
-            case 2: { // 雷霆:重型磁轨炮,少而痛(单发伤害 x2,不贯穿)
+            case 2: { // 雷霆:三连点射,一排重弹连打三次再停一下(单发伤害 x2)
                 int n = 1 + (weapon + 1) / 2;
                 float gap = 32 * S;
                 float x0 = x - gap * (n - 1) / 2f;
-                for (int i = 0; i < n; i++) {
-                    addPBullet(x0 + i * gap, y, 0, bs * 0.92f, 2, 1.5f);
-                }
+                for (int i = 0; i < n; i++) addPBullet(x0 + i * gap, y + late, 0, bs * 0.92f, 2, 1.5f);
                 break;
             }
-            case 3: { // 幽灵:扇形散射(收窄一点,从各自方向偏移出膛,绝不交叉)
-                int n = weapon + 3;
+            case 3: { // 幽灵:扇形散射,前后两排交错补空(从各自方向偏移出膛,绝不交叉)
+                int n = weapon + 3;                          // 平均发数;两排总取奇数,正前方永远有一发
+                if (n % 2 == 0) n += (shootTick & 1) == 0 ? -1 : 1;
                 for (int i = 0; i < n; i++) {
-                    double a = (i - (n - 1) / 2.0) * 0.10;   // 收窄散射角(原 0.14 太散)
+                    double a = (i - (n - 1) / 2.0) * 0.085;
                     float vx = (float) (Math.sin(a) * -bs);
                     float vy = (float) (Math.cos(a) * bs);
                     float ox = x + (float) Math.sin(a) * 22 * S;   // 出膛点与方向同侧
@@ -1269,34 +1406,32 @@ public class GameWorld {
                 }
                 break;
             }
-            case 4: { // 星河旗舰:宽幅弹幕墙(招牌——一整排平行直射)
-                int n = weapon + 3;
-                float gap = 30 * S;
-                float x0 = x - gap * (n - 1) / 2f;
+            case 4: { // 星河旗舰:人字形弹墙,3 级起两翼加斜射
+                int n = 5 + (weapon - 1) / 2 * 2;            // 5 / 5 / 7 / 7 / 9 发,保证正中有箭头
+                boolean wingShots = weapon >= 3;
+                float dmg = (weapon + 3 - (wingShots ? 0.8f : 0)) / n;
                 for (int i = 0; i < n; i++) {
-                    addPBullet(x0 + i * gap, y, 0, bs);
+                    int o = i - n / 2;
+                    addPBullet(x + o * 24 * S, y + Math.abs(o) * 14 * S, 0, bs, dmg, 1f);
+                }
+                if (wingShots) {
+                    addPBullet(x - 64 * S, y + 30 * S, bs * 0.3f, bs * 0.95f, 0.4f, 1f);
+                    addPBullet(x + 64 * S, y + 30 * S, bs * -0.3f, bs * 0.95f, 0.4f, 1f);
                 }
                 break;
             }
-            case 5: { // 湮灭者:贯穿波动炮(加强——多道宽厚完全贯穿波 + 侧波)
-                int n = weapon + 1;               // 2~6 道
-                float gap = 44 * S;
-                float x0 = x - gap * (n - 1) / 2f;
+            case 5: { // 湮灭者:一排贯穿重弹排成弧形,边飞边向两侧散开
+                int n = weapon + (weapon >= 3 ? 3 : 1);      // 2 / 3 / 6 / 7 / 8 发,与原来相同
                 for (int i = 0; i < n; i++) {
-                    addPBullet(x0 + i * gap, y, 0, bs * 0.85f, 2, 2.0f, FULL_PIERCE);
-                }
-                if (weapon >= 3) {
-                    addPBullet(x - 60 * S, y, bs * -0.28f, bs * 0.8f, 2, 1.6f, FULL_PIERCE);
-                    addPBullet(x + 60 * S, y, bs * 0.28f, bs * 0.8f, 2, 1.6f, FULL_PIERCE);
+                    float o = i - (n - 1) / 2f;
+                    addPBullet(x + o * 28 * S, y + o * o * 7 * S, o * 30 * S, bs * 0.85f, 2, 2.0f).pierce = FULL_PIERCE;
                 }
                 break;
             }
-            case 6: { // 堡垒轰炸机:重型弹幕横排,慢而狠(单发伤害 x2)
-                int n = Math.min(weapon + 2, 7);
-                float gap = 34 * S;
-                float x0 = x - gap * (n - 1) / 2f;
+            case 6: { // 堡垒轰炸机:前后两排交错的重弹,后一排正好补前一排的空
+                int n = BOMB_ROWS[weapon - 1][shootTick & 1];
                 for (int i = 0; i < n; i++) {
-                    addPBullet(x0 + i * gap, y, 0, bs * 0.85f, 2, 1.6f);
+                    addPBullet(x + (i - (n - 1) / 2f) * 62 * S, y, 0, bs * 0.85f, 4, 1.6f);
                 }
                 break;
             }
@@ -1318,6 +1453,8 @@ public class GameWorld {
             }
         }
     }
+
+    private static final int[][] BOMB_ROWS = {{1, 2}, {1, 3}, {2, 3}, {2, 4}, {3, 4}};       // 堡垒前后两排各几发
 
     // ---------------- S 技能(激活 8 秒,弹幕替换为专属技能)----------------
 
@@ -1460,7 +1597,7 @@ public class GameWorld {
         float fx = player.x, fy = player.y - 30 * S;
         int maxJumps = 18;
         for (int n = 0; n < maxJumps && cur != null; n++) {
-            zap(fx, fy, cur.x, cur.y);
+            zap(fx, fy, cur.x, cur.y, false);
             fx = cur.x;
             fy = cur.y;
             chain.add(cur);
@@ -1559,7 +1696,7 @@ public class GameWorld {
         } else {
             n = weapon >= 5 ? 2 : 1;
         }
-        if (missiles.size() >= 12) return;
+        if (missiles.size() >= (overdriveT > 0 ? 24 : 12)) return;    // 暴走时导弹僚机也在猛射,上限一起放宽
         snd.play(SoundManager.MISSILE, 0.6f);
         for (int i = 0; i < n; i++) {
             Missile m = new Missile();
@@ -1584,8 +1721,9 @@ public class GameWorld {
         }
     }
 
-    private void zap(float x1, float y1, float x2, float y2) {
-        zaps.add(new float[]{x1, y1, x2, y2, 0.12f});
+    /** 一段闪电;wing = 电弧僚机放的,画得又细又淡,大招的保持原来的亮度。 */
+    private void zap(float x1, float y1, float x2, float y2, boolean wing) {
+        zaps.add(new float[]{x1, y1, x2, y2, 0.12f, wing ? 1 : 0});
     }
 
     /** 距 (x,y) 最近且在 maxR 内的敌机(可排除两个目标)。 */
@@ -1623,11 +1761,7 @@ public class GameWorld {
         addPBullet(x, y, vx, vy, 1, 1f);
     }
 
-    private void addPBullet(float x, float y, float vx, float vy, int dmg, float rScale) {
-        addPBullet(x, y, vx, vy, dmg, rScale, 0);
-    }
-
-    private void addPBullet(float x, float y, float vx, float vy, int dmg, float rScale, int pierce) {
+    private Bullet addPBullet(float x, float y, float vx, float vy, float dmg, float rScale) {
         Bullet b = new Bullet();
         b.x = x;
         b.y = y;
@@ -1636,23 +1770,8 @@ public class GameWorld {
         b.r = 7 * S * rScale;
         b.kind = 0;
         b.dmg = dmg;
-        b.pierce = pierce;
         pBullets.add(b);
-    }
-
-    /** 圆形弹体的主战机子弹(雷霆磁轨弹 / 轰炸机大圆炸弹)。 */
-    private void addPlayerOrb(float x, float y, float vx, float vy, int dmg, float rScale, int pierce) {
-        Bullet b = new Bullet();
-        b.x = x;
-        b.y = y;
-        b.vx = vx;
-        b.vy = vy;
-        b.r = 7 * S * rScale;
-        b.kind = 0;
-        b.dmg = dmg;
-        b.pierce = pierce;
-        b.orb = true;
-        pBullets.add(b);
+        return b;
     }
 
     /** 僚机子弹:使用僚机自身配色(tint),不随战机颜色变化。 */
@@ -1674,7 +1793,58 @@ public class GameWorld {
         addEBullet(x, y, vx, vy, kind, false);
     }
 
-    private void addEBullet(float x, float y, float vx, float vy, int kind, boolean fromBoss) {
+    /** 按角度和速度发一颗 Boss 子弹。 */
+    private Bullet bossShot(float x, float y, double a, float speed, int kind) {
+        return addEBullet(x, y, (float) Math.cos(a) * speed, (float) Math.sin(a) * speed, kind, true);
+    }
+
+    /** 特殊飞法的敌弹(MV_*)每帧转向;返回 true 表示这颗已经炸开,该移除了。 */
+    private boolean steer(Bullet b, float dt) {
+        b.life -= dt;
+        switch (b.move) {
+            case MV_CURVE: {            // 边飞边拐弯,时间到后直飞
+                if (b.life <= 0) {
+                    b.move = MV_NONE;
+                    break;
+                }
+                double cos = Math.cos(b.turn * dt), sin = Math.sin(b.turn * dt);
+                float vx = b.vx;
+                b.vx = (float) (vx * cos - b.vy * sin);
+                b.vy = (float) (vx * sin + b.vy * cos);
+                break;
+            }
+            case MV_DIVE:               // 散开、减速、悬停,然后冲向战机
+                if (b.life > 0) {
+                    float k = Math.max(0f, 1f - 2.2f * dt);
+                    b.vx *= k;
+                    b.vy *= k;
+                } else {
+                    double a = Math.atan2(player.y - b.y, player.x - b.x);
+                    b.vx = (float) Math.cos(a) * b.speed2;
+                    b.vy = (float) Math.sin(a) * b.speed2;
+                    b.kind = 2;
+                    b.move = MV_NONE;
+                }
+                break;
+            case MV_DROP:               // 先横向铺开,再整排落下
+                if (b.life <= 0) {
+                    b.vx = 0;
+                    b.vy = b.speed2;
+                    b.move = MV_NONE;
+                }
+                break;
+            default:                    // MV_BURST:时间到炸成一圈
+                if (b.life <= 0) {
+                    for (int k = 0; k < 10; k++) bossShot(b.x, b.y, Math.PI * 2 * k / 10 + b.turn, b.speed2, 2);
+                    explosion(b.x, b.y, 0xFFFF4081, 5, 0.6f);
+                    return true;
+                }
+                break;
+        }
+        return false;
+    }
+
+    private Bullet addEBullet(float x, float y, float vx, float vy, int kind, boolean fromBoss) {
         Bullet b = new Bullet();
         b.x = x;
         b.y = y;
@@ -1684,11 +1854,23 @@ public class GameWorld {
         b.kind = kind;
         b.fromBoss = fromBoss;
         eBullets.add(b);
+        return b;
     }
 
     // ---- 敌机生成 ----
 
     private void spawnSomething() {
+        if (level != null) {
+            int[] mix = level.mix;
+            int roll = rnd.nextInt(mix[0] + mix[1] + mix[2] + (toSpawn >= SQUADRON ? mix[3] : 0));
+            if (roll >= mix[0] + mix[1] + mix[2]) {
+                spawnSquadron();
+                return;
+            }
+            toSpawn--;
+            spawnEnemy(roll < mix[0] ? E_SMALL : roll < mix[0] + mix[1] ? E_MED : E_LARGE);
+            return;
+        }
         // 编队俯冲(第 2 波起)
         if (wave >= 2 && toSpawn >= 4 && rnd.nextFloat() < 0.20f) {
             spawnSquadron();
@@ -1746,7 +1928,7 @@ public class GameWorld {
     }
 
     private void spawnSquadron() {
-        int n = 4;
+        int n = SQUADRON;
         toSpawn -= n;
         boolean fromLeft = rnd.nextBoolean();
         float y0 = (80 + rnd.nextFloat() * 80) * S;
@@ -1785,20 +1967,24 @@ public class GameWorld {
     }
 
     private void spawnEnemy() {
-        float m = 70 * S;
-        float x = m + rnd.nextFloat() * (W - 2 * m);
         float pLarge = Math.min(0.08f + wave * 0.012f, 0.26f);
         float pMed = Math.min(0.26f + wave * 0.014f, 0.4f);
         float roll = rnd.nextFloat();
+        spawnEnemy(roll < pLarge ? E_LARGE : roll < pLarge + pMed ? E_MED : E_SMALL);
+    }
+
+    private void spawnEnemy(int type) {
+        float m = 70 * S;
+        float x = m + rnd.nextFloat() * (W - 2 * m);
         Enemy e = new Enemy();
         float wm = waveHpMul();
-        if (roll < pLarge) {
+        if (type == E_LARGE) {
             e.type = E_LARGE;
             e.r = 62 * S;
             e.hp = e.maxHp = (12 + wave * 1.6f) * hpMult * wm;
             e.vy = (70 + rnd.nextFloat() * 30) * S * spdMult;
             e.fireTimer = 1.2f / rateMult;
-        } else if (roll < pLarge + pMed) {
+        } else if (type == E_MED) {
             e.type = E_MED;
             e.r = 42 * S;
             e.hp = e.maxHp = (4 + wave * 0.8f) * hpMult * wm;
@@ -1819,38 +2005,70 @@ public class GameWorld {
         enemies.add(e);
     }
 
-    // 各 Boss 外形(variant)的专属弹幕组合(pattern id:0环形 1双螺旋 2瞄准扇 3弹雨 4弹球 5十字旋转 6正反双螺旋)
+    // 通用招式:0环形 1双螺旋 2瞄准扇 3弹雨 4弹球 5十字旋转 6正反双螺旋
+    // 专属招式(每种外形独有):7羽翼合拢 8蝠群俯冲 9虫卵炸裂 10晶格六边形 11缺口旋环 12蛛网 13舷炮齐射 14重炮连射
+    /** 各 Boss 形象(variant,见 BossArt)的招式:初代 8 种是一招专属加两招通用,8 号以后是不同专属招式的搭配。没有两种完全相同。 */
     private static final int[][] BOSS_PATTERNS = {
-            {0, 2, 6},      // 0 魔翼
-            {1, 5},         // 1 蝠翼
-            {3, 0, 4},      // 2 甲虫
-            {5, 1, 2},      // 3 六角晶体
-            {4, 0, 2},      // 4 飞碟
-            {3, 5, 4},      // 5 巨蛛
-            {2, 6, 1},      // 6 棱形战舰
-            {0, 3, 5},      // 7 巨炮台
+            {7, 2, 0},      // 0 魔翼
+            {8, 1, 2},      // 1 蝠翼
+            {9, 3, 4},      // 2 甲虫
+            {10, 5, 2},     // 3 六角晶体
+            {11, 4, 1},     // 4 飞碟
+            {12, 3, 5},     // 5 巨蛛
+            {13, 2, 6},     // 6 棱形战舰
+            {14, 0, 5},     // 7 巨炮台
+            {9, 14, 1},     // 8 毒蝎
+            {13, 9, 2},     // 9 铁颚
+            {7, 11, 3},     // 10 狂鲨
+            {8, 10, 2},     // 11 暗影
+            {7, 8, 2},      // 12 血隼
+            {10, 14, 5},    // 13 裂空
+            {12, 9, 11},    // 14 深渊领主
+            {13, 7, 1},     // 15 苍穹霸主
+            {9, 10, 14},    // 16 炼狱魔王
+            {8, 12, 4},     // 17 死亡使者
+            {11, 7, 0},     // 18 末日审判
+            {10, 13, 12},   // 19 湮灭之王
     };
+    /** 大 Boss 进入二阶段后追加的招式(战舰本来就会双螺旋,换成十字旋转)。 */
+    private static final int[] BOSS_RAGE = {6, 6, 6, 6, 6, 6, 5, 6, 6, 6, 6, 6, 6, 6, 6, 5, 6, 6, 6, 5};
+    /** 好躲的 Boss(按自动试打的中弹次数选):无尽的头一个小 Boss 和头一个大 Boss 从这里面挑。 */
+    private static final boolean[] GENTLE_BOSS = new boolean[BossArt.COUNT];
+    static {
+        for (int look : new int[]{0, 8, 11, 12, 13, 3, 7, 16, 18}) GENTLE_BOSS[look] = true;
+    }
 
-    /** Boss 名号(按本局打乱的顺序取,小/大各自不重复)。 */
-    private String bossNameForWave(int w) {
-        boolean big = w % 10 == 0;
-        int idx = big ? (w / 10 - 1) : ((w - 5) / 10);
+    /** 这一波的 Boss 是第几个名号(按本局打乱的顺序取,小/大各自轮完才重复)。 */
+    private int bossIndex(int w) {
+        if (level != null) return level.bossName;
+        int idx = w % 10 == 0 ? w / 10 - 1 : (w - 5) / 10;
         idx = ((idx % 10) + 10) % 10;
-        return Lang.text(context, big ? Ships.BOSS_BIG[bigNameOrder[idx]] : Ships.BOSS_SMALL[smallNameOrder[idx]]);
+        return w % 10 == 0 ? bigNameOrder[idx] : smallNameOrder[idx];
+    }
+
+    /** Boss 名号。 */
+    private String bossNameForWave(int w) {
+        if (level != null) return level.bossName(context);
+        return Lang.text(context, (w % 10 == 0 ? Ships.BOSS_BIG : Ships.BOSS_SMALL)[bossIndex(w)]);
+    }
+
+    /** 这一波的 Boss 是否为大 Boss。 */
+    private boolean bigBoss() {
+        return level != null ? level.bigBoss : wave % 10 == 0;
     }
 
     private void spawnBoss() {
         bossSpawned = true;
         Enemy e = new Enemy();
         e.type = E_BOSS;
-        boolean big = wave % 10 == 0;
+        boolean big = bigBoss();
         e.miniBoss = !big;
         e.r = (big ? 120 : 92) * S;
-        int bossNum = wave / 5;                        // 第几个 Boss(小/大统一计数)
-        e.variant = ((bossNum - 1) % 8 + 8) % 8;       // 连续 Boss 外形必不同(8 种轮换)
-        e.bossName = bossNameForWave(wave);            // 打乱后的名号
+        e.variant = (big ? Ships.BOSS_BIG_LOOK : Ships.BOSS_SMALL_LOOK)[bossIndex(wave)];   // 名号决定形象和招式
+        e.bossName = bossNameForWave(wave);
         // 小 Boss 一管血;大 Boss 两管血(总量更高,半血进二阶段)
-        e.hp = e.maxHp = (big ? 360 + wave * 30 : 210 + wave * 16) * hpMult * waveHpMul();
+        e.hp = e.maxHp = (big ? 360 + wave * 30 : 210 + wave * 16) * hpMult * waveHpMul()
+                * (level != null ? level.bossHp : bossGrow());
         e.x = W / 2f;
         e.baseX = W / 2f;
         e.y = -e.r;
@@ -1859,6 +2077,9 @@ public class GameWorld {
         e.fireTimer = 1f;
         enemies.add(e);
         boss = e;
+        if (level != null) {            // 还没发完的必掉道具,在 Boss 进场时一次补齐
+            while (giftsGiven < level.gifts.length()) giveGift(W * (0.25f + 0.5f * rnd.nextFloat()), 60 * S);
+        }
         snd.play(SoundManager.WARNING);   // 第一声
     }
 
@@ -1889,20 +2110,21 @@ public class GameWorld {
             for (int j = enemies.size() - 1; j >= 0; j--) {
                 Enemy e = enemies.get(j);
                 if (e.y < -10 * S) continue;
-                float rr = e.r * 0.8f + b.r;
-                if (dist2(b.x, b.y, e.x, e.y) < rr * rr) {
-                    if (e == b.lastHit) continue;   // 贯穿弹不重复命中同一目标
+                if (b.touches(e)) {
+                    if (b.hits != null && b.hits.contains(e)) continue;   // 贯穿弹不重复命中同一目标
                     // 僚机子弹:吃武器伤害(pDmgMult)与暴走 2x(odMult),但不吃技能倍率/战机攻击系数;主战机子弹全吃
                     float m = (b.tint != 0) ? odMult() : outMult() * shipAtkMult;
-                    hurtEnemy(e, b.dmg * pDmgMult * m);
+                    float dmg = b.dmg * pDmgMult * m;
+                    hurtEnemy(e, dmg);
                     spark(b.x, b.y);
                     if (e.hp <= 0) killEnemy(j, e);
                     if (b.pierce > 0) {
                         b.pierce--;
-                        b.lastHit = e;
-                    } else {
-                        pBullets.remove(i);
+                        if (b.hits == null) b.hits = new ArrayList<Enemy>();
+                        b.hits.add(e);
+                        continue;          // 同一帧可以贯穿多架
                     }
+                    pBullets.remove(i);
                     break;
                 }
             }
@@ -2135,26 +2357,27 @@ public class GameWorld {
         } else if (diaDue) {
             diaDue = false;
             dropDiamonds(e.x, e.y);
-        } else if (bombDue) {     // 炸弹保底:每 5~10 波其中一波必掉 1 个,一窗一个,不管当前库存
+        } else if (bombDue) {     // 炸弹保底:每 4~7 波其中一波必掉 1 个,一窗一个,不管当前库存
             bombDue = false;
             dropPowerUpKind(e.x, e.y - 40 * S, PU_BOMB);
         }
         float p = e.type == E_LARGE ? 0.45f : (e.type == E_MED ? 0.18f : 0.04f);
+        if (level != null) p *= 0.4f;            // 闯关主要靠每关安排好的必掉道具
         if (rnd.nextFloat() < p) dropPowerUp(e.x, e.y);
-        // 每波保底:临近清波若还没出过火力 / 僚机,强制掉落
+        if (level != null) {
+            dropGift(e);
+            return;
+        }
+        // 临近清波若还没出过火力 / 僚机,强制掉落;波次越高,隔越多波才保底一次
         int remaining = toSpawn + enemies.size();
-        if (waveP < 1 && remaining <= 4 && wave % 4 == 0) {   // P 保底:每 4 波必掉 1 个,其余波靠随机
+        if (waveP < 1 && remaining <= 4 && DropRules.weaponDue(wave)) {
             dropPowerUpKind(e.x, e.y - 30 * S, PU_WEAPON);
-        } else if (waveW < 1 && remaining <= 2) {
+        } else if (waveW < 1 && remaining <= 2 && DropRules.wingDue(wave)) {
             dropPowerUpKind(e.x, e.y - 30 * S, PU_WING);
         }
     }
 
-    /**
-     * 三级货币掉落:铜币=1 / 银币=10 / 金币=100。
-     * 普通敌机:必掉铜币,50% 掉银币,30% 掉金币;Boss:必掉大量金币 + 铜银。
-     */
-    /** Boss 死亡结算:移除、计分、掉落,并把全场金币/道具吸向战机。 */
+    /** Boss 死亡结算:移除、计分,并把全场剩下的金币/道具吸向战机。 */
     private void finalizeBossDeath(Enemy e) {
         enemies.remove(e);
         if (boss == e) boss = null;
@@ -2169,15 +2392,12 @@ public class GameWorld {
         explosion(e.x, e.y, 0xFFFFA726, 80, 3.0f);
         snd.play(SoundManager.EXPLODE, 1f);
         snd.vibrate(400);
-        dropPowerUpKind(e.x - 90 * S, e.y, PU_WEAPON);
-        dropPowerUpKind(e.x + 90 * S, e.y, PU_BOMB);
-        dropPowerUpKind(e.x, e.y - 50 * S, PU_WING);
-        dropPowerUp(e.x, e.y + 60 * S);
-        if (skillStock < SKILL_CAP && rnd.nextFloat() < 0.25f) dropPowerUpKind(e.x, e.y - 80 * S, PU_SKILL);   // 任意 Boss:25% 掉 S(满 5 不掉)
-        if (!e.miniBoss && rnd.nextFloat() < 0.30f) {                                 // 大 Boss:额外 30% 掉炸弹
-            dropPowerUpKind(e.x + 40 * S, e.y - 30 * S, PU_BOMB);
-        }
-        dropLoot(e);
+        pullLoot();             // Boss 自己死后什么都不掉(无尽、闯关一样),只收走场上剩下的
+        postBossWait = BOSS_WAIT;
+    }
+
+    /** 把全场金币和道具吸向战机。 */
+    private void pullLoot() {
         for (int i = 0; i < coins.size(); i++) {
             Coin c = coins.get(i);
             c.magnetized = true;
@@ -2188,9 +2408,9 @@ public class GameWorld {
             p.magnetized = true;
             if (p.homeSpeed < 520 * S) p.homeSpeed = 520 * S;
         }
-        postBossWait = 4f;   // 等金币/道具吸入(最多 4 秒)再推进/进补给站
     }
 
+    /** 普通敌机的三级货币掉落:铜币=1(必掉)/ 银币=10 / 金币=100。 */
     private void dropLoot(Enemy e) {
         int copper, silver = 0, gold = 0;
         switch (e.type) {
@@ -2203,17 +2423,6 @@ public class GameWorld {
                 copper = 8 + rnd.nextInt(4);
                 if (rnd.nextFloat() < 0.62f) silver = 2 + rnd.nextInt(3);
                 if (rnd.nextFloat() < 0.42f) gold = 1 + rnd.nextInt(2);
-                break;
-            case E_BOSS:
-                if (e.miniBoss) {
-                    copper = 8 + rnd.nextInt(4);
-                    silver = 4 + rnd.nextInt(3);
-                    gold = 4 + rnd.nextInt(3);      // 小 Boss 必掉金币(略少)
-                } else {
-                    copper = 12 + rnd.nextInt(5);
-                    silver = 6 + rnd.nextInt(4);
-                    gold = 8 + rnd.nextInt(5);      // 大 Boss 必掉大量金币
-                }
                 break;
             case E_DIVER:
                 copper = 4 + rnd.nextInt(2);
@@ -2281,13 +2490,19 @@ public class GameWorld {
     }
 
     private void dropPowerUp(float x, float y) {
-        // 随机掉落不再产出炸弹(炸弹改为每 5~10 波保底 + Boss + 补给站)
+        // 随机掉落不再产出炸弹(炸弹改为每 4~7 波保底 + Boss + 补给站)
         float roll = rnd.nextFloat();
         int kind;
         if (roll < 0.36f) kind = PU_WEAPON;        // P 占比再次下调(0.52→0.44→0.36)
         else if (roll < 0.74f) kind = PU_WING;     // W(0.38)
         else kind = PU_LIFE;                         // H(0.26)
-        dropPowerUpKind(x, y, kind);
+        if (kind == PU_WING && waveW >= 2) kind = PU_WEAPON;   // 先换再筛:多出来的 W 变成 P,也要按 P 减少
+        if (rnd.nextFloat() < keepRate(kind)) dropPowerUpKind(x, y, kind);
+    }
+
+    /** 无尽模式越往后道具越少;闯关由每关自己安排,不受影响。 */
+    private float keepRate(int kind) {
+        return level != null ? 1f : DropRules.keep(kind, wave);
     }
 
     private void dropPowerUpKind(float x, float y, int kind) {
@@ -2352,7 +2567,7 @@ public class GameWorld {
         }
     }
 
-    private void playerHit(float dmg) {
+    void playerHit(float dmg) {
         comboCount = 0;
         comboTimer = 0;
         hp -= dmg;
@@ -2434,13 +2649,44 @@ public class GameWorld {
         eBullets.clear();
     }
 
-    private static final float BOMB_COOLDOWN = 5f;
+    private static final float BOMB_COOLDOWN = 15f;
+    /** 开局炸弹数,所有模式和难度都一样;无尽模式的「炸弹挂载」另外加。 */
+    private static final int START_BOMBS = 3;
 
-    private void doBomb() {
-        if (bombs <= 0 || bombCooldown > 0 || state != ST_PLAYING) return;
-        if (boss != null && (boss.entering || boss.morphing)) return;   // Boss 进场 / 二阶段变身期间炸弹不可用
+    /** 开局自带的僚机:没有,靠击坠掉落。 */
+    int startWings() {
+        return 0;
+    }
+
+    boolean hasBomb() {
+        return bombs > 0;
+    }
+
+    void useBomb() {
         bombs--;
         bombCooldown = BOMB_COOLDOWN;
+    }
+
+    String bombCount() {
+        return "×" + bombs;
+    }
+
+    boolean hasSkill() {
+        return skillStock > 0;
+    }
+
+    void useSkill() {
+        skillStock--;
+    }
+
+    String skillCount() {
+        return "×" + skillStock;
+    }
+
+    private void doBomb() {
+        if (!hasBomb() || bombCooldown > 0 || state != ST_PLAYING) return;
+        if (boss != null && (boss.entering || boss.morphing)) return;   // Boss 进场 / 二阶段变身期间炸弹不可用
+        useBomb();
         flashTimer = 0.3f;
         shakeTimer = 0.45f;
         bombRingT = 0;
@@ -2452,7 +2698,9 @@ public class GameWorld {
         for (int j = enemies.size() - 1; j >= 0; j--) {
             Enemy e = enemies.get(j);
             if (e.type == E_BOSS) {
-                float dmg = e.maxHp * (0.60f + rnd.nextFloat() * 0.15f) * decay;
+                // 闯关的 Boss 更耐炸:每颗固定约四分之一血,否则开局 3 颗炸弹就能秒杀
+                float dmg = level != null ? e.maxHp * (0.22f + rnd.nextFloat() * 0.06f)
+                        : e.maxHp * (0.60f + rnd.nextFloat() * 0.15f) * decay;
                 e.hp -= dmg;
                 e.hitFlash = 0.2f;
                 textPop(e.x, e.y - e.r * 0.5f, "-" + (int) dmg, 0xFFFF8A80);
@@ -2466,6 +2714,11 @@ public class GameWorld {
 
     private void gameOver() {
         state = ST_GAMEOVER;
+        if (level != null) {            // 闯关失败:不进排行榜,不动无尽模式的存档
+            flushCoins();
+            snd.play(SoundManager.GAMEOVER);
+            return;
+        }
         long best = Prefs.getBestScore(getContext());
         newRecord = score > best;
         Prefs.addScore(getContext(), score, wave);
@@ -2475,6 +2728,155 @@ public class GameWorld {
         snd.play(SoundManager.GAMEOVER);
         snd.vibrate(420);
         explosion(player.x, player.y, 0xFF4FC3F7, 50, 2.4f);
+    }
+
+    // ================= 闯关 =================
+
+    private void startLevel() {
+        giftsGiven = escaped = 0;
+        surviveT = level.seconds;
+        starsNow = starsNew = 0;
+        resultT = 0;
+        enterSquad(0);
+    }
+
+    /** 本关的第 i 波(从 0 开始)。 */
+    void enterSquad(int i) {
+        squad = i;
+        lootPulled = false;
+        wave = level.power;
+        bannerTimer = i == 0 ? INTRO_T : 2.2f;
+        bossBanner = false;
+        bossWave = level.goal == Levels.BOSS && i == level.squads.length - 1;
+        bossSpawned = false;
+        waveP = waveB = waveW = 0;
+        toSpawn = level.goal == Levels.SURVIVE ? Integer.MAX_VALUE : level.squads[i];
+        spawnInterval = level.interval;
+        spawnTimer = 0.4f;
+    }
+
+    /** 一波打完:进下一波;最后一波先把掉落吸过来再结算。 */
+    private void endSquad() {
+        if (squad + 1 < level.squads.length) {
+            enterSquad(squad + 1);
+        } else if (!lootPulled) {
+            lootPulled = true;
+            bulletsToSparks();      // 已经赢了:残留弹幕不能再把战机打下来
+            pullLoot();
+            postBossWait = 3f;
+        } else {
+            completeLevel();
+        }
+    }
+
+    /** 坚持到时间:场上敌机全部炸掉。 */
+    private void endSurvive() {
+        surviveT = 0;
+        toSpawn = 0;
+        bulletsToSparks();
+        flashTimer = 0.3f;
+        snd.play(SoundManager.BOMB);
+        for (int j = enemies.size() - 1; j >= 0; j--) killEnemy(j, enemies.get(j));
+    }
+
+    /** 必掉道具:按已经离场的敌机数(击坠的和飞走的都算)平均分布,漏掉再多敌机也拿得到。 */
+    private void dropGift(Enemy e) {
+        int n = level.gifts.length();
+        if (giftsGiven >= n || kills + escaped < level.expectedEnemies() * 0.85f * (giftsGiven + 1) / (n + 1)) return;
+        giveGift(e.x, e.y - 40 * S);
+    }
+
+    private void giveGift(float x, float y) {
+        dropPowerUpKind(x, y, "PBHWSD".indexOf(level.gifts.charAt(giftsGiven++)));   // 顺序与 PU_ 常量一致
+    }
+
+    /** 过关:星星和奖励立刻入账(演出中途退出也不会丢),然后播放胜利演出,最后才是结算。 */
+    private void completeLevel() {
+        Context ctx = getContext();
+        bankCoins();
+        starsNow = Levels.STAR_CLEAR | (revivesUsed == 0 ? Levels.STAR_SAFE : 0)
+                | (hp >= hpMax * 0.5f ? Levels.STAR_HP : 0);
+        starsNew = Prefs.addLevelStars(ctx, level.index, starsNow);
+        int bonus = Integer.bitCount(starsNew) * Levels.STAR_DIAMONDS;
+        Prefs.addDiamonds(ctx, bonus);
+        runDiamonds += bonus;
+        flushCoins();
+        state = ST_CLEAR;
+        winT = resultT = 0;
+        winY = player.y;
+        movePid = -1;
+        pendingBomb = false;
+        bannerTimer = 0;
+        bulletsToSparks();
+        powerUps.clear();
+        skillActiveT = overdriveT = shieldT = 0;
+        player.invincible = player.muzzle = 0;
+        snd.play(SoundManager.POWERUP);
+        snd.vibrate(120);
+    }
+
+    /** 胜利演出:战机稍微后退蓄力,再加速飞出屏幕上方;飞走后才显示结算,星空一直在动。 */
+    private void updateClear(float dt) {
+        gameTime += dt;
+        updateEffects(dt);
+        updateParticles(dt);
+        if (winT >= WIN_T) {
+            updateBackground(dt);
+            resultT += dt;
+            return;
+        }
+        float before = winT - LAUNCH_T;
+        winT += dt;
+        float fly = Math.max(0, winT - LAUNCH_T), back = Math.min(1, winT / LAUNCH_T);
+        updateBackground(dt * (1 + 4 * clampF(Math.min(fly, (WIN_T - winT) / 0.4f), 0, 1)));
+        float from = player.y;
+        player.y = winY + 26 * S * back * (2 - back) - 1.3f * H * fly * fly;
+        player.bank -= player.bank * Math.min(1f, dt * 10);
+        for (int i = 0; i < wings.size(); i++) {
+            Wing w = wings.get(i);
+            w.y += player.y - from;     // 和战机同速,编队不散;update 只负责归位
+            w.update(dt);
+        }
+        if (before <= 0 && fly > 0) snd.play(SoundManager.MISSILE);
+        if (fly > 0 && player.y > -60 * S) exhaust();
+
+        // 已经打出去的子弹继续飞走
+        for (int i = pBullets.size() - 1; i >= 0; i--) {
+            Bullet b = pBullets.get(i);
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            if (b.y < -40 * S || winT >= WIN_T) pBullets.remove(i);
+        }
+        for (int i = missiles.size() - 1; i >= 0; i--) {
+            Missile m = missiles.get(i);
+            m.update(dt);
+            if (m.y < -60 * S || winT >= WIN_T) missiles.remove(i);
+        }
+    }
+
+    /** 加速时尾焰甩出的光点。 */
+    private void exhaust() {
+        Particle p = new Particle();
+        p.kind = P_STREAK;
+        p.x = player.x + (rnd.nextFloat() - 0.5f) * 44 * S * shipScale;
+        p.y = player.y + 60 * S * shipScale;
+        p.vy = (420 + rnd.nextFloat() * 380) * S;
+        p.maxLife = p.life = 0.35f + rnd.nextFloat() * 0.25f;
+        p.size = (2 + rnd.nextFloat() * 2.5f) * S;
+        p.color = rnd.nextFloat() < 0.4f ? 0xFFFFF176 : 0xFFFFA726;
+        particles.add(p);
+    }
+
+    /** 过关演出时尾焰加长的倍率,平时为 0。 */
+    private float thrust() {
+        return state == ST_CLEAR ? 1.6f * clampF((winT - LAUNCH_T * 0.6f) / 0.4f, 0, 1) : 0;
+    }
+
+    /** 战斗画面和暂停菜单里的进度:无尽是第几波,闯关是本关第几波或剩余秒数。 */
+    private String progressText() {
+        if (level == null) return t(R.string.hud_wave, wave);
+        if (level.goal == Levels.SURVIVE) return t(R.string.hud_seconds, (int) Math.ceil(surviveT));
+        return t(R.string.hud_wave, squad + 1);
     }
 
     // ---- 粒子 ----
@@ -2606,19 +3008,25 @@ public class GameWorld {
     private class Bullet {
         float x, y, vx, vy, r;
         int kind;        // 敌弹:1红 2品红 3青 4地雷;我方:0
-        int dmg = 1;
-        float dmgMul = 1f;   // 伤害倍率(大招 2x / 暴走 1.5x)
+        float dmg = 1;
         int pierce;      // 贯穿次数(湮灭者波动炮);FULL_PIERCE 表示完全贯穿
+        ArrayList<Enemy> hits;   // 贯穿弹已经打过的敌机
         int tint;        // 我方子弹专属配色(0=用战机配色,非 0=僚机自身配色)
-        float life;      // 地雷引信
+        float life;      // 地雷引信 / 特殊飞法的剩余时间
+        int move;        // 敌弹特殊飞法 MV_*
+        float turn;      // 拐弯:每秒转多少弧度;会炸开的弹:起始角
+        float speed2;    // 悬停 / 铺开 / 炸开之后的速度
         boolean fromBoss;
         boolean bounce;  // 弹球:碰屏幕边缘反弹
         int bounceLeft;  // 剩余反弹次数
-        boolean orb;     // 我方:true=圆形弹体(雷霆/轰炸机),false=矩形长条
-        Enemy lastHit;
         boolean homing;  // 苍隼羽刃大招:自动追踪敌机
         boolean dart;    // 羽刃外形(自定义绘制)
         Enemy homeTarget;
+
+        boolean touches(Enemy e) {
+            float rr = e.r * 0.8f + r;
+            return dist2(x, y, e.x, e.y) < rr * rr;
+        }
     }
 
     private class Missile {
@@ -2717,18 +3125,13 @@ public class GameWorld {
         String text;
     }
 
-    private class Nebula {
-        float x, y, r, vy;
-        RadialGradient shader;
-    }
-
     private class Planet {
         float x, y, r, vy;
         RadialGradient shader;
         int ringColor;
     }
 
-    private class Enemy {
+    class Enemy {
         int type;
         float x, y, vy, r;
         float baseX, baseY, swayAmp, swayW, t;
@@ -2747,6 +3150,10 @@ public class GameWorld {
         int pattern;
         float patternTimer;
         float spiralA;
+        int salvo;          // 重炮:这一轮还剩几发;蛛网:已发几排
+        int gunSide = 1;    // 重炮:左右炮管轮流
+        float aimA;         // 重炮:这一轮锁定的角度
+        float gapX = 0.5f;  // 缺口旋环 / 舷炮:缺口位置(0 最左,1 最右)
         float moveT;        // 入场完成后从 0 开始计,保证从屏幕中间平滑起步
         float ultTimer;     // 距下次必杀
         int ultPhase;       // 0 无 1 蓄力警示 2 激光发射
@@ -2766,6 +3173,27 @@ public class GameWorld {
         int mode;
         float aimTimer;
         float dashVx, dashVy;
+
+        /** 机头朝向:偏离正下方多少度。只影响画面,碰撞一直按圆算。 */
+        float heading() {
+            if (type == E_SWOOP) {              // 沿弧线的切线方向
+                float k = Math.max(0, Math.min(1, t / swoopDur));
+                return turnTo((1 - k) * (p1x - p0x) + k * (p2x - p1x), (1 - k) * (p1y - p0y) + k * (p2y - p1y));
+            }
+            if (type == E_DIVER && mode == 1) {  // 锁定时很快转向战机
+                return turnTo(player.x - x, player.y - y) * Math.min(1f, (0.5f - aimTimer) / 0.2f);
+            }
+            if (type == E_DIVER && mode == 2) return turnTo(dashVx, dashVy);
+            if (type == E_SMALL && swayAmp > 0) {  // 左右摆动时顺势侧倾
+                return 0.6f * turnTo((float) Math.cos(t * swayW) * swayW * swayAmp, vy);
+            }
+            return 0;
+        }
+
+        private float turnTo(float dx, float dy) {
+            float a = (float) Math.toDegrees(Math.atan2(dy, dx)) - 90;
+            return a < -180 ? a + 360 : a;
+        }
 
         boolean gone() {
             if (type == E_SWOOP) return t > swoopDur;
@@ -2890,6 +3318,124 @@ public class GameWorld {
                     (float) Math.cos(a) * speed, (float) Math.sin(a) * speed, kind);
         }
 
+        /** 缺口换个位置:每次只挪一小段,来得及飞过去。 */
+        void moveGap(float most) {
+            float d = (0.3f + rnd.nextFloat() * 0.7f) * most * (rnd.nextBoolean() ? 1 : -1);
+            if (gapX + d < 0 || gapX + d > 1) d = -d;
+            gapX = clampF(gapX + d, 0, 1);
+        }
+
+        /** 各外形的专属招式;二阶段(enraged)更密更快。 */
+        void signature(int pat, float bv) {
+            double down = Math.PI / 2;
+            switch (pat) {
+                case 7: {       // 魔翼·羽翼合拢:两翼撒出羽毛,先张开再向中间收拢
+                    fireTimer = (enraged ? 0.85f : 1.15f) / rateMult;
+                    int n = enraged ? 6 : 5;
+                    for (int side = -1; side <= 1; side += 2) {
+                        for (int k = 0; k < n; k++) {
+                            Bullet b = bossShot(x + side * r * 0.85f, y, down - side * (0.15 + k * 0.22), bv * (1.1f - k * 0.04f), 1);
+                            b.move = MV_CURVE;
+                            b.turn = side * 0.75f;
+                            b.life = 1.3f;
+                        }
+                    }
+                    break;
+                }
+                case 8: {       // 蝠翼·蝠群俯冲:四散悬停,再一只接一只扑向战机
+                    fireTimer = (enraged ? 1.5f : 1.8f) / rateMult;
+                    int n = enraged ? 14 : 11;
+                    for (int i = 0; i < n; i++) {
+                        double a = Math.PI * 2 * i / n + rnd.nextFloat() * 0.5;
+                        Bullet b = bossShot(x + (i % 2 == 0 ? r : -r) * 0.7f, y, a, bv * (1.1f + rnd.nextFloat()), 3);
+                        b.move = MV_DIVE;
+                        b.life = 0.8f + i * 0.1f;
+                        b.speed2 = bv * 1.3f;
+                    }
+                    break;
+                }
+                case 9: {       // 甲虫·虫卵炸裂:抛下几颗大子弹,半空炸成一圈
+                    fireTimer = (enraged ? 0.85f : 1.05f) / rateMult;
+                    int n = enraged ? 4 : 3;
+                    for (int k = 0; k < n; k++) {
+                        float o = k - (n - 1) / 2f;
+                        Bullet b = bossShot(x + o * r * 1.2f, y + r * 0.3f, down - o * 0.6 + (rnd.nextFloat() - 0.5f) * 0.3, bv * 0.95f, 2);
+                        b.r = 15 * S;
+                        b.move = MV_BURST;
+                        b.life = 0.7f + rnd.nextFloat() * 0.5f;
+                        b.turn = rnd.nextFloat();
+                        b.speed2 = bv * 0.8f;
+                    }
+                    break;
+                }
+                case 10: {      // 六角晶体·晶格:一圈圈扩大的六边形,每圈转一个角度
+                    fireTimer = (enraged ? 0.85f : 1.05f) / rateMult;
+                    spiralA += Math.PI / 12;
+                    for (int side = 0; side < 6; side++) {
+                        for (int j = 0; j < 6; j++) {
+                            double f = (j / 6.0 - 0.5) * Math.PI / 3, a = spiralA + side * Math.PI / 3 + f;
+                            bossShot(x, y, a, (float) (bv * 0.95 * Math.cos(Math.PI / 6) / Math.cos(f)), 3);
+                            if (enraged && j % 2 == 0) bossShot(x, y, a, (float) (bv * 0.7 * Math.cos(Math.PI / 6) / Math.cos(f)), 2);
+                        }
+                    }
+                    break;
+                }
+                case 11: {      // 飞碟·缺口旋环:密密一圈只留一个缺口,缺口每次挪位,整圈还在旋转
+                    fireTimer = (enraged ? 0.8f : 0.95f) / rateMult;
+                    moveGap(0.45f);
+                    float turn = (rnd.nextBoolean() ? 1 : -1) * 0.12f;
+                    // 缺口对准屏幕内的一点(扣掉途中拐弯的偏差),不会转到屏幕外面去
+                    double gap = Math.atan2(H * 0.8f - y, W * (0.12f + 0.76f * gapX) - x) - turn * 1.1;
+                    double half = enraged ? 0.17 : 0.2;
+                    for (int i = -17; i <= 17; i++) {
+                        double a = down + i * 0.1;
+                        if (Math.abs(a - gap) < half) continue;
+                        Bullet b = bossShot(x, y, a, bv, 1);
+                        b.move = MV_CURVE;
+                        b.turn = turn;
+                        b.life = 1.5f;
+                    }
+                    break;
+                }
+                case 12: {      // 巨蛛·蛛网:八条蛛丝来回摆动,隔一会儿结一圈横丝
+                    fireTimer = 0.19f;
+                    salvo++;
+                    spiralA += salvo / 9 % 2 == 0 ? 0.055f : -0.055f;
+                    int n = enraged ? 9 : 8;
+                    for (int i = 0; i < n; i++) bossShot(x, y, spiralA + Math.PI * 2 * i / n, bv * 0.95f, 3);
+                    if (salvo % 7 == 0) {
+                        for (int i = 0; i < 20; i++) bossShot(x, y, Math.PI * 2 * i / 20, bv * 0.75f, 1);
+                    }
+                    break;
+                }
+                case 13: {      // 棱形战舰·舷炮齐射:向两舷铺开一整排,留一个缺口整排落下
+                    fireTimer = (enraged ? 1.15f : 1.35f) / rateMult;
+                    moveGap(0.3f);
+                    int n = 13, hole = 4, first = Math.round(gapX * (n - hole));
+                    for (int i = 0; i < n; i++) {
+                        if (i >= first && i < first + hole) continue;
+                        float tx = W * (0.04f + 0.92f * i / (n - 1));
+                        Bullet b = addEBullet(x, y + r * 0.2f, (tx - x) / 0.5f, 10 * S, 2, true);
+                        b.move = MV_DROP;
+                        b.life = 0.5f;
+                        b.speed2 = bv * 0.95f;
+                    }
+                    break;
+                }
+                default: {      // 巨炮台·重炮连射:左右炮管轮流锁定,几排快弹连成直线
+                    if (salvo <= 0) {
+                        gunSide = -gunSide;
+                        aimA = (float) Math.atan2(player.y - y, player.x - x - gunSide * r * 0.7f);
+                        salvo = 6;
+                    }
+                    int lines = enraged ? 2 : 1;        // 正中一排,两边各 1 或 2 排
+                    for (int k = -lines; k <= lines; k++) bossShot(x + gunSide * r * 0.7f, y + r * 0.5f, aimA + k * 0.24, bv * 1.45f, 2);
+                    fireTimer = --salvo > 0 ? 0.07f : (enraged ? 0.4f : 0.55f) / rateMult;
+                    break;
+                }
+            }
+        }
+
         void updateBoss(float dt) {
             // 入场第二声警告(独立计时,第一声后 1.65s);响完即启动 0.8s 开打倒计时
             if (enterWarnT > 0) {
@@ -2926,6 +3472,7 @@ public class GameWorld {
                         entering = false;                  // 开始攻击
                         patternTimer = 0;
                         pattern = 0;
+                        fireTimer = 0.5f;
                         moveT = 0;          // 从中间平滑起步,不瞬移
                         ultTimer = 12f + rnd.nextFloat() * 6f;   // 开打前 12 秒绝不放大招
                     }
@@ -2966,6 +3513,8 @@ public class GameWorld {
                     morphing = false;
                     morphScale = 1f;
                     patternTimer = 0;
+                    pattern = 0;            // 二阶段从强化后的专属招式打起
+                    salvo = 0;
                     moveT = 0;              // 从中央重新开始游弋
                     fireTimer = 0.4f;
                 }
@@ -3005,16 +3554,18 @@ public class GameWorld {
             x = baseX + (float) Math.sin(moveT * 0.55 * spd) * W * 0.28f;
             y = bossY() + (float) Math.sin(moveT * 0.9 * spd) * 55 * S;
 
-            // 每个 Boss 用各自外形的专属弹幕组合(轮换)
+            // 每个 Boss 用各自外形的招式轮换;换招要快,否则 Boss 被打死前只来得及出一招
             int[] rot = BOSS_PATTERNS[variant];
+            int moves = rot.length + (enraged ? 1 : 0);
             patternTimer += dt;
-            float cycle = miniBoss ? 7f : (enraged ? 4.6f : 6.5f);
+            float cycle = enraged ? 3.4f : 3.8f;
             if (patternTimer > cycle) {
                 patternTimer = 0;
-                pattern = (pattern + 1) % rot.length;
-                fireTimer = 0.5f;
+                pattern = (pattern + 1) % moves;
+                fireTimer = 0.4f;
+                salvo = 0;
             }
-            int pat = rot[pattern % rot.length];
+            int pat = pattern < rot.length ? rot[pattern] : BOSS_RAGE[variant];
 
             fireTimer -= dt;
             float bv = 270 * S * spdMult * (enraged ? 1.12f : 1f) * waveBvMul()
@@ -3092,7 +3643,10 @@ public class GameWorld {
                         }
                     }
                     break;
-                default: // 狂暴专属:正反双螺旋
+                case 7: case 8: case 9: case 10: case 11: case 12: case 13: case 14:
+                    if (fireTimer <= 0) signature(pat, bv);
+                    break;
+                default: // 正反双螺旋
                     if (fireTimer <= 0) {
                         fireTimer = 0.08f;
                         spiralA += 0.3f;
@@ -3122,8 +3676,8 @@ public class GameWorld {
                 } else if (bombBtn.contains(x, y)) {
                     pendingBomb = true;
                 } else if (skillBtn.contains(x, y)) {
-                    if ((cheat() || skillStock > 0) && skillActiveT <= 0 && !holdFire()) {
-                        if (!cheat()) skillStock--;   // 作弊版:S 无限,不扣库存
+                    if (hasSkill() && skillActiveT <= 0 && !holdFire()) {
+                        useSkill();
                         skillActiveT = skillDur;
                         snd.play(SoundManager.POWERUP);
                         snd.vibrate(60);
@@ -3145,6 +3699,8 @@ public class GameWorld {
                     lastTx = x;
                     lastTy = y;
                 }
+            } else if (level != null) {
+                handleLevelResultTap(x, y);
             } else {
                 handleGameOverTap(x, y);
             }
@@ -3198,8 +3754,8 @@ public class GameWorld {
         if (player.y > H - 60 * S) player.y = H - 60 * S;
     }
 
-    private void handlePauseMenuTap(float x, float y) {
-        if (hit(pauseRects[0], x, y)) {               // 继续
+    void handlePauseMenuTap(float x, float y) {
+        if (hit(pauseRects[0], x, y)) {        // 继续
             snd.play(SoundManager.CLICK);
             state = ST_PLAYING;
             movePid = -1;
@@ -3235,6 +3791,12 @@ public class GameWorld {
      * 暂停中重开会先存档,点「出战」才会覆盖它;误触可返回主菜单继续原来那局。
      */
     private void restartRun() {
+        if (level != null) {            // 闯关:直接重打本关
+            flushCoins();
+            movePid = -1;
+            startGame(null);
+            return;
+        }
         saveIfActive();
         runClosed = true;
         if (context instanceof Activity) {
@@ -3254,6 +3816,26 @@ public class GameWorld {
         }
     }
 
+    private void handleLevelResultTap(float x, float y) {
+        boolean win = state == ST_CLEAR;
+        if (win && resultT < 0.6f) return;        // 画面刚弹出时还在拖战机,避免误触
+        if (hit(overRects[0], x, y)) {            // 过关:下一关;失败:重打
+            snd.play(SoundManager.CLICK);
+            if (!win) {
+                restartRun();
+                return;
+            }
+            if (level.index + 1 < Levels.ALL.length) Prefs.setLevelView(getContext(), level.index + 1);
+            finishActivity();                     // 回到选关页看下一关的简报
+        } else if (hit(overRects[1], x, y)) {     // 返回选关
+            snd.play(SoundManager.CLICK);
+            finishActivity();
+        } else if (win && hit(overRects[2], x, y)) {
+            snd.play(SoundManager.CLICK);
+            restartRun();
+        }
+    }
+
     /** 引擎输入在 GL 线程执行,Android 页面切换交回主线程。 */
     private void openActivity(final android.content.Intent intent) {
         if (context instanceof Activity) {
@@ -3264,9 +3846,6 @@ public class GameWorld {
     // ================= 背景 =================
 
     private void initBackground() {
-        bgShader = new LinearGradient(0, 0, 0, H,
-                0xFF0A1026, 0xFF05060C, Shader.TileMode.CLAMP);
-
         int n = 90;
         starX = new float[n];
         starY = new float[n];
@@ -3280,18 +3859,8 @@ public class GameWorld {
             starV[i] = (layer == 0 ? 90 : layer == 1 ? 170 : 280) * S;
         }
 
-        int[] colors = {0x2E7C4DFF, 0x2E4DD0E1, 0x2EAB47BC, 0x265C6BC0, 0x2C26A69A};
-        for (int i = 0; i < nebulas.length; i++) {
-            Nebula nb = new Nebula();
-            nb.r = (240 + rnd.nextFloat() * 220) * S;
-            nb.x = rnd.nextFloat() * W;
-            nb.y = rnd.nextFloat() * H;
-            nb.vy = (16 + rnd.nextFloat() * 14) * S;
-            int col = colors[i % colors.length];
-            nb.shader = new RadialGradient(0, 0, nb.r,
-                    col, col & 0x00FFFFFF, Shader.TileMode.CLAMP);
-            nebulas[i] = nb;
-        }
+        if (backdrop != null) backdrop.release();
+        backdrop = new Backdrop(W, H, S, rnd);
 
         planet = new Planet();
         resetPlanet(true);
@@ -3320,13 +3889,7 @@ public class GameWorld {
                 starX[i] = rnd.nextFloat() * W;
             }
         }
-        for (Nebula nb : nebulas) {
-            nb.y += nb.vy * dt;
-            if (nb.y - nb.r > H) {
-                nb.y = -nb.r;
-                nb.x = rnd.nextFloat() * W;
-            }
-        }
+        backdrop.update(dt, rnd);
         planet.y += planet.vy * dt;
         if (planet.y - planet.r * 1.4f > H) {
             resetPlanet(false);
@@ -3349,20 +3912,9 @@ public class GameWorld {
     }
 
     private void drawBackground(Canvas c) {
+        paint.setAlpha(255);          // 上一帧最后画的可能是半透明文字,不还原的话背景会跟着变暗
         paint.setStyle(Paint.Style.FILL);
-        paint.setShader(bgShader);
-        c.drawRect(0, 0, W, H, paint);
-        paint.setShader(null);
-
-        // 星云
-        for (Nebula nb : nebulas) {
-            c.save();
-            c.translate(nb.x, nb.y);
-            paint.setShader(nb.shader);
-            c.drawCircle(0, 0, nb.r, paint);
-            paint.setShader(null);
-            c.restore();
-        }
+        backdrop.draw(c);       // 深空渐变和星云
 
         // 行星
         c.save();
@@ -3431,7 +3983,13 @@ public class GameWorld {
 
         c.restore();
 
-        drawHud(c);
+        if (state != ST_CLEAR) {
+            drawHud(c);
+        } else if (winT < 0.3f) {      // 过关:战斗界面淡出
+            int layer = c.saveLayerAlpha(0, 0, W, H, (int) (255 * (1 - winT / 0.3f)));
+            drawHud(c);
+            c.restoreToCount(layer);
+        }
         drawBanner(c);
 
         if (flashTimer > 0) {
@@ -3444,20 +4002,25 @@ public class GameWorld {
         }
 
         if (state == ST_PAUSED) drawPauseMenu(c);
+        else if (state == ST_CLEAR && winT < WIN_T) drawVictory(c);
+        else if (state == ST_CLEAR) {
+            int layer = c.saveLayerAlpha(0, 0, W, H, (int) (255 * clampF(resultT / 0.35f, 0, 1)));
+            drawLevelClear(c);
+            c.restoreToCount(layer);
+        }
+        else if (state == ST_GAMEOVER && level != null) drawLevelFailed(c);
         else if (state == ST_GAMEOVER) drawGameOver(c);
         else if (state == ST_REVIVE) drawRevive(c);
         else if (state == ST_SHOP) drawShop(c);
     }
 
-    /** 僚机绘制(小三角战机,光束僚机额外画激光柱)。 */
+    /** 僚机绘制(光束僚机发射前镜头会亮起来)。 */
     private void drawWingmen(Canvas c) {
         for (int i = 0; i < wings.size(); i++) {
             Wing w = wings.get(i);
-            int color = Ships.WING_COLORS[w.type];
-
             // 护盾:护住整个编队,给每架僚机也画上蓝色护罩
             if (shieldT > 0) {
-                float br = 34 * S * (0.9f + 0.1f * (float) Math.sin(gameTime * 8));
+                float br = 38 * S * (0.9f + 0.1f * (float) Math.sin(gameTime * 8));
                 paint.setStyle(Paint.Style.FILL);
                 paint.setColor(0x2240C4FF);
                 c.drawCircle(w.x, w.y, br, paint);
@@ -3468,58 +4031,47 @@ public class GameWorld {
                 paint.setStyle(Paint.Style.FILL);
             }
 
-            // 光束(发射窗口才显示;临发射前有蓄能光点)
-            if (w.type == 3) {
+            if (w.beamT > 0) drawBeam(c, w);
+            // 光束:临发射前有蓄能光点
+            else if (w.type == 3 && beamTimer < BEAM_CHARGE) {
+                float chg = 1 - beamTimer / BEAM_CHARGE;
                 paint.setStyle(Paint.Style.FILL);
-                if (w.beamFiring) {
-                    float pulse = 0.8f + 0.2f * (float) Math.sin(gameTime * 30);
-                    paint.setColor(0x331DE9B6);
-                    c.drawRect(w.x - 10 * S * pulse, 0, w.x + 10 * S * pulse, w.y - 16 * S, paint);
-                    paint.setColor(0xAA1DE9B6);
-                    c.drawRect(w.x - 4 * S * pulse, 0, w.x + 4 * S * pulse, w.y - 16 * S, paint);
-                } else if (w.fireTimer <= 2.1f) {
-                    float chg = (2.1f - w.fireTimer) / 0.6f;
-                    if (chg > 1) chg = 1;
-                    paint.setColor(Color.argb((int) (180 * chg), 29, 233, 182));
-                    c.drawCircle(w.x, w.y - 26 * S, (3 + 5 * chg) * S, paint);
-                }
+                paint.setColor(Color.argb((int) (180 * chg), 29, 233, 182));
+                c.drawCircle(w.x, w.y - 26 * S, (3 + 5 * chg) * S, paint);
             }
 
-            float r = 24 * S;
-            paint.setStyle(Paint.Style.FILL);
-            // 尾焰
-            paint.setColor(0x88FFA726);
-            path.reset();
-            path.moveTo(w.x - r * 0.18f, w.y + r * 0.5f);
-            path.lineTo(w.x, w.y + r * (0.9f + 0.2f * (float) Math.sin(gameTime * 35 + i)));
-            path.lineTo(w.x + r * 0.18f, w.y + r * 0.5f);
-            path.close();
-            c.drawPath(path, paint);
-            art.wing(c, w.x, w.y, r, color);
+            float r = 29 * S;
+            art.wingFlame(c, w.type, w.x, w.y, r, 0.5f + 0.5f * (float) Math.sin(gameTime * 35 + i) + thrust());
+            art.wing(c, w.type, w.x, w.y, r);
         }
     }
 
-    /** 电弧闪电:抖动折线,每帧随机偏移更有电感。 */
+    /** 电弧闪电:抖动折线,每帧随机偏移更有电感;数值依次为外圈 / 芯的粗细、外圈 / 芯的不透明度、抖动幅度。 */
+    private static final float[] ZAP_SKILL = {7, 2.5f, 90, 235, 24};
+    private static final float[] ZAP_WING = {3, 1.3f, 28, 95, 14};
+
     private void drawZaps(Canvas c) {
         if (zaps.isEmpty()) return;
         paint.setStyle(Paint.Style.STROKE);
         for (int i = 0; i < zaps.size(); i++) {
             float[] z = zaps.get(i);
             float k = z[4] / 0.12f;
-            float mx1 = (z[0] * 2 + z[2]) / 3 + (rnd.nextFloat() - 0.5f) * 24 * S;
-            float my1 = (z[1] * 2 + z[3]) / 3 + (rnd.nextFloat() - 0.5f) * 24 * S;
-            float mx2 = (z[0] + z[2] * 2) / 3 + (rnd.nextFloat() - 0.5f) * 24 * S;
-            float my2 = (z[1] + z[3] * 2) / 3 + (rnd.nextFloat() - 0.5f) * 24 * S;
+            float[] look = z[5] > 0 ? ZAP_WING : ZAP_SKILL;
+            float j = look[4] * S;
+            float mx1 = (z[0] * 2 + z[2]) / 3 + (rnd.nextFloat() - 0.5f) * j;
+            float my1 = (z[1] * 2 + z[3]) / 3 + (rnd.nextFloat() - 0.5f) * j;
+            float mx2 = (z[0] + z[2] * 2) / 3 + (rnd.nextFloat() - 0.5f) * j;
+            float my2 = (z[1] + z[3] * 2) / 3 + (rnd.nextFloat() - 0.5f) * j;
             path.reset();
             path.moveTo(z[0], z[1]);
             path.lineTo(mx1, my1);
             path.lineTo(mx2, my2);
             path.lineTo(z[2], z[3]);
-            paint.setStrokeWidth(7 * S);
-            paint.setColor(Color.argb((int) (90 * k), 255, 238, 88));
+            paint.setStrokeWidth(look[0] * S);
+            paint.setColor(Color.argb((int) (look[2] * k), 255, 238, 88));
             c.drawPath(path, paint);
-            paint.setStrokeWidth(2.5f * S);
-            paint.setColor(Color.argb((int) (235 * k), 255, 255, 214));
+            paint.setStrokeWidth(look[1] * S);
+            paint.setColor(Color.argb((int) (look[3] * k), 255, 255, 214));
             c.drawPath(path, paint);
         }
         paint.setStyle(Paint.Style.FILL);
@@ -3532,7 +4084,7 @@ public class GameWorld {
         c.rotate(player.bank * 9, x, y);
         c.scale(1 - 0.22f * Math.abs(player.bank), 1, x, y);
 
-        art.flame(c, shipIdx, x, y, size, 0.5f + 0.5f * (float) Math.sin(gameTime * 40));
+        art.flame(c, shipIdx, x, y, size, 0.5f + 0.5f * (float) Math.sin(gameTime * 40) + thrust());
         art.ship(c, shipIdx, x, y, size, false);
 
         // 翼灯
@@ -3575,6 +4127,7 @@ public class GameWorld {
             paint.setColor(Color.argb(a / 5, 0, 229, 255));
             c.drawCircle(x, y, 62 * S, paint);
         }
+        if (state == ST_CLEAR) return;
         // 机身下方的生命弧,不用抬头看左上角
         float arc = size + 32 * S;
         paint.setStyle(Paint.Style.STROKE);
@@ -3764,93 +4317,17 @@ public class GameWorld {
             paint.setStyle(Paint.Style.FILL);
             boolean flash = e.hitFlash > 0;
 
-            if (e.type == E_SMALL) {
-                path.reset();
-                path.moveTo(x, y + r);
-                path.lineTo(x + r * 0.85f, y - r * 0.45f);
-                path.lineTo(x + r * 0.25f, y - r * 0.3f);
-                path.lineTo(x, y - r * 0.6f);
-                path.lineTo(x - r * 0.25f, y - r * 0.3f);
-                path.lineTo(x - r * 0.85f, y - r * 0.45f);
-                path.close();
-                paint.setColor(flash ? 0xFFFFFFFF : 0xFFEF5350);
-                c.drawPath(path, paint);
-                paint.setColor(0xFFFFCDD2);
-                c.drawCircle(x, y + r * 0.3f, r * 0.16f, paint);
-                // 引擎光
-                paint.setColor(0x88FF8A65);
-                c.drawCircle(x, y - r * 0.55f, r * 0.18f, paint);
-
-            } else if (e.type == E_SWOOP) {
-                path.reset();
-                path.moveTo(x, y + r);
-                path.lineTo(x + r * 0.95f, y - r * 0.2f);
-                path.lineTo(x + r * 0.3f, y - r * 0.45f);
-                path.lineTo(x, y - r * 0.25f);
-                path.lineTo(x - r * 0.3f, y - r * 0.45f);
-                path.lineTo(x - r * 0.95f, y - r * 0.2f);
-                path.close();
-                paint.setColor(flash ? 0xFFFFFFFF : 0xFF26C6DA);
-                c.drawPath(path, paint);
-                paint.setColor(0xFFB2EBF2);
-                c.drawCircle(x, y + r * 0.25f, r * 0.15f, paint);
-
-            } else if (e.type == E_DIVER) {
-                // 瞄准阶段闪红
-                int body = flash ? 0xFFFFFFFF : (e.mode == 1
-                        ? (((int) (e.t * 10)) % 2 == 0 ? 0xFFFFEE58 : 0xFFFF7043)
-                        : 0xFFFFEE58);
-                path.reset();
-                path.moveTo(x, y + r * 1.1f);
-                path.lineTo(x + r * 0.5f, y - r * 0.4f);
-                path.lineTo(x, y - r * 0.8f);
-                path.lineTo(x - r * 0.5f, y - r * 0.4f);
-                path.close();
-                paint.setColor(body);
-                c.drawPath(path, paint);
-                if (e.mode == 1) {
+            if (e.type != E_BOSS) {
+                enemyArt.draw(c, paint, e.type, x, y, r, e.heading(), e.t, flash, e.type == E_DIVER && e.mode == 1,
+                        e.type == E_SHIELD ? e.shield : e.type == E_MINER ? e.hvx : 0);
+                if (e.type == E_DIVER && e.mode == 1) {
                     // 锁定警示线
                     paint.setStyle(Paint.Style.STROKE);
                     paint.setStrokeWidth(2 * S);
                     paint.setColor(0x55FF5252);
                     c.drawLine(x, y, player.x, player.y, paint);
                     paint.setStyle(Paint.Style.FILL);
-                }
-
-            } else if (e.type == E_MINER) {
-                // 布雷机:橄榄色宽体 + 底部警示灯
-                path.reset();
-                path.moveTo(x - r, y);
-                path.lineTo(x - r * 0.55f, y - r * 0.5f);
-                path.lineTo(x + r * 0.55f, y - r * 0.5f);
-                path.lineTo(x + r, y);
-                path.lineTo(x + r * 0.55f, y + r * 0.45f);
-                path.lineTo(x - r * 0.55f, y + r * 0.45f);
-                path.close();
-                paint.setColor(flash ? 0xFFFFFFFF : 0xFFAFB42B);
-                c.drawPath(path, paint);
-                paint.setColor(0xFFE6EE9C);
-                c.drawCircle(x, y - r * 0.1f, r * 0.2f, paint);
-                int blink = (int) (110 + 120 * Math.sin(e.t * 9));
-                paint.setColor(Color.argb(Math.max(40, blink), 255, 82, 82));
-                c.drawCircle(x, y + r * 0.5f, r * 0.14f, paint);
-
-            } else if (e.type == E_SHIELD) {
-                // 护盾机:六边形机体 + 能量护盾罩
-                path.reset();
-                for (int k = 0; k < 6; k++) {
-                    double a = Math.PI / 3 * k + Math.PI / 6;
-                    float px = x + (float) Math.cos(a) * r * 0.75f;
-                    float py = y + (float) Math.sin(a) * r * 0.75f;
-                    if (k == 0) path.moveTo(px, py);
-                    else path.lineTo(px, py);
-                }
-                path.close();
-                paint.setColor(flash ? 0xFFFFFFFF : 0xFF00897B);
-                c.drawPath(path, paint);
-                paint.setColor(0xFFB2DFDB);
-                c.drawCircle(x, y, r * 0.22f, paint);
-                if (e.shield > 0) {
+                } else if (e.type == E_SHIELD && e.shield > 0) {
                     float ratio = e.shield / e.maxShield;
                     int a2 = (int) (70 + 110 * ratio + 30 * Math.sin(e.t * 6));
                     paint.setStyle(Paint.Style.STROKE);
@@ -3860,184 +4337,15 @@ public class GameWorld {
                     paint.setStyle(Paint.Style.FILL);
                     paint.setColor(Color.argb(28, 100, 255, 218));
                     c.drawCircle(x, y, r * 1.12f, paint);
+                } else if (e.type == E_LARGE) {
+                    drawHpBar(c, x, y - r * 1.15f, r * 1.4f, e.hp / e.maxHp);
                 }
 
-            } else if (e.type == E_MED) {
-                path.reset();
-                path.moveTo(x, y + r);
-                path.lineTo(x + r * 0.55f, y + r * 0.3f);
-                path.lineTo(x + r * 0.95f, y - r * 0.15f);
-                path.lineTo(x + r * 0.4f, y - r * 0.65f);
-                path.lineTo(x - r * 0.4f, y - r * 0.65f);
-                path.lineTo(x - r * 0.95f, y - r * 0.15f);
-                path.lineTo(x - r * 0.55f, y + r * 0.3f);
-                path.close();
-                paint.setColor(flash ? 0xFFFFFFFF : 0xFFFF9800);
-                c.drawPath(path, paint);
-                paint.setColor(0xFFFFE0B2);
-                c.drawCircle(x, y + r * 0.35f, r * 0.2f, paint);
-                paint.setColor(0x88FF8A65);
-                c.drawCircle(x - r * 0.5f, y - r * 0.5f, r * 0.13f, paint);
-                c.drawCircle(x + r * 0.5f, y - r * 0.5f, r * 0.13f, paint);
-
-            } else if (e.type == E_LARGE) {
-                path.reset();
-                path.moveTo(x, y + r * 0.95f);
-                path.lineTo(x + r * 0.5f, y + r * 0.55f);
-                path.lineTo(x + r * 0.98f, y + r * 0.1f);
-                path.lineTo(x + r * 0.75f, y - r * 0.7f);
-                path.lineTo(x + r * 0.25f, y - r * 0.9f);
-                path.lineTo(x - r * 0.25f, y - r * 0.9f);
-                path.lineTo(x - r * 0.75f, y - r * 0.7f);
-                path.lineTo(x - r * 0.98f, y + r * 0.1f);
-                path.lineTo(x - r * 0.5f, y + r * 0.55f);
-                path.close();
-                paint.setColor(flash ? 0xFFFFFFFF : 0xFF7E57C2);
-                c.drawPath(path, paint);
-                paint.setColor(0xFFD1C4E9);
-                c.drawCircle(x, y + r * 0.25f, r * 0.22f, paint);
-                paint.setColor(0x666A1B9A);
-                c.drawCircle(x - r * 0.55f, y - r * 0.2f, r * 0.2f, paint);
-                c.drawCircle(x + r * 0.55f, y - r * 0.2f, r * 0.2f, paint);
-                drawHpBar(c, x, y - r * 1.15f, r * 1.4f, e.hp / e.maxHp);
-
-            } else { // BOSS(三种外形轮换)
+            } else { // BOSS(形象见 BossArt)
                 r = r * e.morphScale;   // 变身期间体型脉冲
-                path.reset();
-                if (e.variant == 1) {
-                    // 锐角蝠翼
-                    path.moveTo(x, y + r * 0.95f);
-                    path.lineTo(x + r * 0.4f, y + r * 0.3f);
-                    path.lineTo(x + r * 1.15f, y + r * 0.6f);
-                    path.lineTo(x + r * 0.9f, y - r * 0.2f);
-                    path.lineTo(x + r * 0.45f, y - r * 0.55f);
-                    path.lineTo(x + r * 0.2f, y - r * 0.95f);
-                    path.lineTo(x - r * 0.2f, y - r * 0.95f);
-                    path.lineTo(x - r * 0.45f, y - r * 0.55f);
-                    path.lineTo(x - r * 0.9f, y - r * 0.2f);
-                    path.lineTo(x - r * 1.15f, y + r * 0.6f);
-                    path.lineTo(x - r * 0.4f, y + r * 0.3f);
-                    path.close();
-                } else if (e.variant == 2) {
-                    // 圆顶甲虫 + 侧舱 + 尾刺
-                    tmpRect.set(x - r, y - r * 0.75f, x + r, y + r * 0.65f);
-                    path.addOval(tmpRect, Path.Direction.CW);
-                    path.addCircle(x - r * 0.92f, y + r * 0.08f, r * 0.32f, Path.Direction.CW);
-                    path.addCircle(x + r * 0.92f, y + r * 0.08f, r * 0.32f, Path.Direction.CW);
-                    path.moveTo(x - r * 0.18f, y + r * 0.55f);
-                    path.lineTo(x, y + r * 1.05f);
-                    path.lineTo(x + r * 0.18f, y + r * 0.55f);
-                    path.close();
-                } else if (e.variant == 3) {
-                    // 六角晶体
-                    for (int k = 0; k < 6; k++) {
-                        double a = Math.PI / 3 * k - Math.PI / 2;
-                        float px = x + (float) Math.cos(a) * r;
-                        float py = y + (float) Math.sin(a) * r;
-                        if (k == 0) path.moveTo(px, py);
-                        else path.lineTo(px, py);
-                    }
-                    path.close();
-                } else if (e.variant == 4) {
-                    // 环形飞碟(扁椭圆 + 顶舱)
-                    tmpRect.set(x - r * 1.15f, y - r * 0.45f, x + r * 1.15f, y + r * 0.45f);
-                    path.addOval(tmpRect, Path.Direction.CW);
-                    path.addCircle(x, y - r * 0.25f, r * 0.4f, Path.Direction.CW);
-                } else if (e.variant == 5) {
-                    // 毒刺巨蛛(圆身 + 八条腿)
-                    path.addCircle(x, y, r * 0.6f, Path.Direction.CW);
-                    for (int k = 0; k < 4; k++) {
-                        double a = Math.PI / 5 * (k + 1);
-                        float c1 = (float) Math.cos(a), s1 = (float) Math.sin(a);
-                        path.moveTo(x, y);
-                        path.lineTo(x + c1 * r * 1.2f, y + s1 * r * 1.2f);
-                        path.lineTo(x + c1 * r * 1.1f, y + s1 * r * 1.2f + r * 0.1f);
-                        path.close();
-                        path.moveTo(x, y);
-                        path.lineTo(x - c1 * r * 1.2f, y + s1 * r * 1.2f);
-                        path.lineTo(x - c1 * r * 1.1f, y + s1 * r * 1.2f + r * 0.1f);
-                        path.close();
-                    }
-                    path.addCircle(x, y, r * 0.6f, Path.Direction.CW);
-                } else if (e.variant == 6) {
-                    // 棱形战舰(菱形 + 横翼)
-                    path.moveTo(x, y - r);
-                    path.lineTo(x + r * 0.45f, y);
-                    path.lineTo(x + r * 1.2f, y + r * 0.12f);
-                    path.lineTo(x + r * 0.45f, y + r * 0.25f);
-                    path.lineTo(x, y + r);
-                    path.lineTo(x - r * 0.45f, y + r * 0.25f);
-                    path.lineTo(x - r * 1.2f, y + r * 0.12f);
-                    path.lineTo(x - r * 0.45f, y);
-                    path.close();
-                } else if (e.variant == 7) {
-                    // 巨炮台(梯形要塞 + 中央炮口)
-                    path.moveTo(x - r * 1.1f, y + r * 0.6f);
-                    path.lineTo(x - r * 0.7f, y - r * 0.7f);
-                    path.lineTo(x + r * 0.7f, y - r * 0.7f);
-                    path.lineTo(x + r * 1.1f, y + r * 0.6f);
-                    path.close();
-                    path.addRect(x - r * 0.18f, y - r * 1.0f, x + r * 0.18f, y - r * 0.4f, Path.Direction.CW);
-                } else {
-                    // 魔翼(初代)
-                    path.moveTo(x, y + r * 0.9f);
-                    path.lineTo(x + r * 0.65f, y + r * 0.45f);
-                    path.lineTo(x + r * 1.05f, y - r * 0.1f);
-                    path.lineTo(x + r * 0.8f, y - r * 0.75f);
-                    path.lineTo(x + r * 0.3f, y - r * 0.95f);
-                    path.lineTo(x - r * 0.3f, y - r * 0.95f);
-                    path.lineTo(x - r * 0.8f, y - r * 0.75f);
-                    path.lineTo(x - r * 1.05f, y - r * 0.1f);
-                    path.lineTo(x - r * 0.65f, y + r * 0.45f);
-                    path.close();
-                }
-                int topCol, botCol;
+                bossArt.draw(c, paint, e.variant, x, y, r, e.t, e.enraged, flash);
                 if (e.enraged) {
-                    topCol = 0xFFD32F2F;
-                    botCol = 0xFF7F0000;
-                } else {
-                    switch (e.variant) {
-                        case 1: topCol = 0xFF00BCD4; botCol = 0xFF283593; break;
-                        case 2: topCol = 0xFFFFB300; botCol = 0xFFBF360F; break;
-                        case 3: topCol = 0xFF69F0AE; botCol = 0xFF00695C; break;  // 六角晶体 绿松
-                        case 4: topCol = 0xFFE0E0E0; botCol = 0xFF455A64; break;  // 飞碟 银灰
-                        case 5: topCol = 0xFF9CCC65; botCol = 0xFF33691E; break;  // 巨蛛 毒绿
-                        case 6: topCol = 0xFF4FC3F7; botCol = 0xFF01579B; break;  // 棱形战舰 蓝
-                        case 7: topCol = 0xFFFF8A65; botCol = 0xFF4E342E; break;  // 炮台 橙褐
-                        default: topCol = 0xFF8E24AA; botCol = 0xFFB71C1C; break; // 魔翼 紫红
-                    }
-                }
-                paint.setShader(new LinearGradient(x, y - r, x, y + r, topCol, botCol, Shader.TileMode.CLAMP));
-                if (flash) {
-                    paint.setShader(null);
-                    paint.setColor(0xFFFFFFFF);
-                }
-                c.drawPath(path, paint);
-                paint.setShader(null);
-
-                // 弱点核心(各代配色不同)
-                int coreGlow, coreMid, coreIn;
-                if (e.variant == 1) {
-                    coreGlow = 0x5500E5FF;
-                    coreMid = 0xFF18FFFF;
-                    coreIn = 0xFFE0F7FA;
-                } else if (e.variant == 2) {
-                    coreGlow = 0x55FFC400;
-                    coreMid = 0xFFFFD740;
-                    coreIn = 0xFFFFF8E1;
-                } else {
-                    coreGlow = 0x55FF1744;
-                    coreMid = 0xFFFF5252;
-                    coreIn = 0xFFFFCDD2;
-                }
-                float pulse = 0.8f + 0.2f * (float) Math.sin(e.t * (e.enraged ? 9 : 5));
-                paint.setColor(coreGlow);
-                c.drawCircle(x, y + r * 0.15f, r * 0.5f * pulse, paint);
-                paint.setColor(coreMid);
-                c.drawCircle(x, y + r * 0.15f, r * 0.28f * pulse, paint);
-                paint.setColor(coreIn);
-                c.drawCircle(x, y + r * 0.15f, r * 0.12f, paint);
-                if (e.enraged) {
+                    float pulse = 0.8f + 0.2f * (float) Math.sin(e.t * 9);
                     // 二阶段形态:外环尖刺 + 红色脉冲环
                     paint.setStyle(Paint.Style.FILL);
                     paint.setColor(0xFF8E0000);
@@ -4131,25 +4439,15 @@ public class GameWorld {
                 c.drawCircle(b.x + ux * len * 0.2f, b.y + uy * len * 0.2f, b.r * 0.42f, paint);
                 continue;
             }
-            if (b.orb) {
-                // 圆形弹体(雷霆磁轨弹 / 轰炸机大圆炸弹):发光圆 + 高光
-                paint.setColor(pbGlow);
-                c.drawCircle(b.x, b.y, b.r * 1.7f, paint);
-                paint.setColor(pbBody);
-                c.drawCircle(b.x, b.y, b.r * 1.25f, paint);
-                paint.setColor(pbCore);
-                c.drawCircle(b.x - b.r * 0.3f, b.y - b.r * 0.3f, b.r * 0.5f, paint);
-            } else {
-                float hw = b.r * 0.45f;   // 矩形长条弹体
-                paint.setColor(pbGlow & 0x33FFFFFF | (pbGlow & 0x00FFFFFF));
-                c.drawCircle(b.x - b.vx * 0.018f, b.y - b.vy * 0.018f, b.r * 1.5f, paint);
-                paint.setColor(pbGlow);
-                c.drawCircle(b.x, b.y, b.r * 1.8f, paint);
-                paint.setColor(pbBody);
-                c.drawRect(b.x - hw, b.y - b.r * 2f, b.x + hw, b.y + b.r * 1.4f, paint);
-                paint.setColor(pbCore);
-                c.drawRect(b.x - hw * 0.4f, b.y - b.r * 1.7f, b.x + hw * 0.4f, b.y + b.r * 0.85f, paint);
-            }
+            float hw = b.r * 0.45f;   // 矩形长条弹体
+            paint.setColor(pbGlow & 0x33FFFFFF | (pbGlow & 0x00FFFFFF));
+            c.drawCircle(b.x - b.vx * 0.018f, b.y - b.vy * 0.018f, b.r * 1.5f, paint);
+            paint.setColor(pbGlow);
+            c.drawCircle(b.x, b.y, b.r * 1.8f, paint);
+            paint.setColor(pbBody);
+            c.drawRect(b.x - hw, b.y - b.r * 2f, b.x + hw, b.y + b.r * 1.4f, paint);
+            paint.setColor(pbCore);
+            c.drawRect(b.x - hw * 0.4f, b.y - b.r * 1.7f, b.x + hw * 0.4f, b.y + b.r * 0.85f, paint);
         }
         // 敌方弹幕:菱形飞镖(尖端朝飞行方向),与圆形钱币明确区分
         for (int i = 0; i < eBullets.size(); i++) {
@@ -4223,6 +4521,17 @@ public class GameWorld {
             paint.setColor(inner);
             c.drawPath(path, paint);
         }
+    }
+
+    /** 光束:从机头伸出去的一条。颜色、透明度和粗细是最初的样子(两层半透明绿色,没有白芯);收束时变细。 */
+    private void drawBeam(Canvas c, Wing g) {
+        float bottom = g.y - 16 * S, top = bottom - g.beamLen;
+        float w = S * Math.min(1f, g.beamT / 0.12f) * (0.8f + 0.2f * (float) Math.sin(gameTime * 30));
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(0x331DE9B6);
+        c.drawRoundRect(g.x - 10 * w, top, g.x + 10 * w, bottom, 10 * w, 10 * w, paint);
+        paint.setColor(0xAA1DE9B6);
+        c.drawRoundRect(g.x - 4 * w, top, g.x + 4 * w, bottom, 4 * w, 4 * w, paint);
     }
 
     private void drawMissiles(Canvas c) {
@@ -4402,19 +4711,24 @@ public class GameWorld {
         art.fillBar(c, 27 * S, top + 21 * S, 208 * S, 24 * S, hpRatio, hpColor(), 6 * S);
         art.outlined(c, (int) hp + " / " + (int) hpMax, 131 * S, top + 40 * S, 20 * S, 200 * S);
 
-        // 金币(显示总库存持有量)+ 钻石
+        // 分数 + 波数(正中):同一块底板,上下两行共用一条中线
+        float plateW = 204 * S, plateX = (W - plateW) / 2f, mid = W / 2f;
+        art.panel(c, plateX, top + 18 * S, plateW, 80 * S, 0xD90F161D, Art.LINE, 12 * S, 2 * S);
+        art.text(c, Lang.number(score), mid, top + 58 * S, 44 * S, Color.WHITE, Art.CENTER, Art.NUM, plateW - 24 * S);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setColor(Art.LINE);
+        c.drawRect(mid - 78 * S, top + 66 * S, mid + 78 * S, top + 68 * S, paint);
+        art.text(c, progressText(), mid, top + 90 * S, 22 * S, Art.SUB, Art.CENTER, Art.BOLD, plateW - 24 * S);
+
+        // 金币(显示总库存持有量)+ 钻石,数字再大也不碰到中间的底板
         float moneyY = top + 74 * S;
         art.icon(c, Art.I_COIN, 35 * S, moneyY, 10 * S, Art.COIN);
         float cw = art.text(c, Lang.number(Prefs.getCoins(getContext()) + pendingBank),
-                52 * S, moneyY + 8 * S, 24 * S, Art.COIN, Art.LEFT, Art.NUM, 130 * S);
+                52 * S, moneyY + 8 * S, 24 * S, Art.COIN, Art.LEFT, Art.NUM, 104 * S);
         float dx = 52 * S + cw + 26 * S;
         art.icon(c, Art.I_DIAMOND, dx, moneyY, 11 * S, Art.DIAMOND);
         art.text(c, Lang.number(Prefs.getDiamonds(getContext())),
-                dx + 17 * S, moneyY + 8 * S, 24 * S, Art.DIAMOND, Art.LEFT, Art.NUM, 90 * S);
-
-        // 分数 + 波数(正中)
-        art.text(c, Lang.number(score), W / 2f, top + 54 * S, 50 * S, Color.WHITE, Art.CENTER, Art.NUM, 230 * S);
-        art.text(c, t(R.string.hud_wave, wave), 380 * S, top + 84 * S, 23 * S, Art.SUB, Art.CENTER, Art.BOLD, 180 * S);
+                dx + 17 * S, moneyY + 8 * S, 24 * S, Art.DIAMOND, Art.LEFT, Art.NUM, plateX - 10 * S - dx - 17 * S);
 
         // 暂停(右上)
         art.panel(c, pauseBtn, 0xBF1D2A35, Art.LINE, 16 * S, 2 * S);
@@ -4428,8 +4742,8 @@ public class GameWorld {
         drawCombo(c);
 
         // 炸弹按钮(冷却中显示进度环 + 剩余秒数);Boss 进场/变身期间禁用变灰
-        boolean bombReady = bombs > 0 && bombCooldown <= 0 && !(boss != null && (boss.entering || boss.morphing));
-        drawRoundButton(c, bombBtn, Art.I_BOMB, Art.DIAMOND, bombReady, bombCooldown > 0, "×" + bombs);
+        boolean bombReady = hasBomb() && bombCooldown <= 0 && !(boss != null && (boss.entering || boss.morphing));
+        drawRoundButton(c, bombBtn, Art.I_BOMB, Art.DIAMOND, bombReady, bombCooldown > 0, bombCount());
         if (bombCooldown > 0) {
             ring(c, bombBtn, 1 - bombCooldown / BOMB_COOLDOWN, Art.DIAMOND);
             art.text(c, String.valueOf((int) Math.ceil(bombCooldown)), bombBtn.centerX(), bombBtn.centerY() + 18 * S,
@@ -4438,8 +4752,7 @@ public class GameWorld {
 
         // 技能按钮(激活中显示倒计时环与技能名)
         boolean active = skillActiveT > 0;
-        drawRoundButton(c, skillBtn, Art.I_SKILL, Art.SKILL, active || cheat() || skillStock > 0, false,
-                cheat() ? "∞" : "×" + skillStock);
+        drawRoundButton(c, skillBtn, Art.I_SKILL, Art.SKILL, active || hasSkill(), false, skillCount());
         if (active) {
             ring(c, skillBtn, skillActiveT / Math.max(1f, skillDur), Art.SKILL);
             paint.setColor(Art.SKILL);
@@ -4451,7 +4764,7 @@ public class GameWorld {
         // 僚机库存(底部两个按钮之间)
         String stock = t(R.string.hud_wings, wingStock);
         float sw = Math.min(300 * S, art.width(stock, 23 * S, Art.BOLD)), sx = (W - sw - 34 * S) / 2f;
-        art.wing(c, sx + 13 * S, H - 34 * S, 17 * S, Ships.WING_COLORS[wingType]);
+        art.wing(c, wingType, sx + 11 * S, H - 36 * S, 19 * S);
         art.text(c, stock, sx + 34 * S, H - 28 * S, 23 * S, 0xCC9DB0BD, Art.LEFT, Art.BOLD, sw + 1);
     }
 
@@ -4535,7 +4848,8 @@ public class GameWorld {
 
     private void drawBanner(Canvas c) {
         if (bannerTimer <= 0 || state == ST_GAMEOVER) return;
-        float total = bossBanner ? 1.8f : 2.2f;
+        boolean intro = level != null && squad == 0 && !bossBanner;     // 闯关开场
+        float total = bossBanner ? 1.8f : intro ? INTRO_T : 2.2f;
         float t = total - bannerTimer;
         int a = (int) (255 * clampF(Math.min(t / 0.25f, bannerTimer / 0.4f), 0, 1)) << 24;
         float y = H * 0.42f;
@@ -4553,16 +4867,42 @@ public class GameWorld {
             drawFitted(c, t(R.string.hud_warning), W / 2f, topY + 82 * S, 66 * S, W - 48 * S);
             paint.setTypeface(Typeface.DEFAULT_BOLD);
             paint.setColor(a | Art.INK & 0xFFFFFF);
-            drawFitted(c, (wave % 10 == 0 ? dir("BOSS") : t(R.string.hud_mini_boss)) + "  " + bossNameForWave(wave),
+            drawFitted(c, (bigBoss() ? dir("BOSS") : t(R.string.hud_mini_boss)) + "  " + bossNameForWave(wave),
                     W / 2f, topY + 150 * S, 44 * S, W - 48 * S);
         } else {
             paint.setTypeface(Art.HEAD);
             paint.setColor(a | Art.INK & 0xFFFFFF);
-            drawFitted(c, t(R.string.hud_wave, wave), W / 2f, y, 68 * S, W - 48 * S);
+            drawFitted(c, intro ? dir(level.name(context)) : progressText(), W / 2f, y, 68 * S, W - 48 * S);
+            if (intro) {
+                paint.setTypeface(Typeface.DEFAULT_BOLD);
+                paint.setColor(a | Art.COIN & 0xFFFFFF);
+                drawFitted(c, dir(level.goalText(context)), W / 2f, y + 86 * S, 36 * S, W - 48 * S);
+                paint.setTypeface(Typeface.DEFAULT);
+                paint.setColor(a | Art.INK & 0xFFFFFF);
+                drawHint(c, t(level.tip), y + 142 * S, 27);
+            }
             float grow = clampF(t / 0.35f, 0, 1) * 130 * S;
             paint.setColor(a | Art.YELLOW & 0xFFFFFF);
             c.drawRect(W / 2f - grow, y + 28 * S, W / 2f + grow, y + 34 * S, paint);
         }
+    }
+
+    /** 过关演出的大字「胜利」,和波次横幅同一位置。 */
+    private void drawVictory(Canvas c) {
+        float y = H * 0.42f, pop = clampF(winT / 0.25f, 0, 1);
+        int a = (int) (255 * Math.min(pop, clampF((WIN_T - winT) / 0.3f, 0, 1))) << 24;
+        c.save();
+        float k = 1 + 0.6f * (1 - pop) * (1 - pop);
+        c.scale(k, k, W / 2f, y);
+        paint.setStyle(Paint.Style.FILL);
+        paint.setTextAlign(Paint.Align.CENTER);
+        paint.setTypeface(Art.HEAD);
+        paint.setColor(a | Art.YELLOW & 0xFFFFFF);
+        drawFitted(c, t(R.string.level_victory), W / 2f, y, 120 * S, W - 96 * S);
+        c.restore();
+        float grow = clampF((winT - 0.1f) / 0.35f, 0, 1) * 170 * S;
+        paint.setColor(a | Art.INK & 0xFFFFFF);
+        c.drawRect(W / 2f - grow, y + 38 * S, W / 2f + grow, y + 45 * S, paint);
     }
 
     /** 黄黑斜纹警戒带。a 为已移到最高位的透明度。 */
@@ -4589,9 +4929,9 @@ public class GameWorld {
     // ================= 覆盖层(暂停 / 补给站 / 复活 / 结算)=================
     // 覆盖层用 720 宽的设计坐标绘制,屏幕太矮时整体缩小;按钮区域也存设计坐标,点击时用 hit() 换算。
 
-    private float ovX, ovY, ovScale = 1, ovH;
+    float ovX, ovY, ovScale = 1, ovH;
 
-    private void beginOverlay(Canvas c, float minHeight) {
+    void beginOverlay(Canvas c, float minHeight) {
         float room = H - hudTop;
         ovScale = Math.min(S, room / minHeight);
         ovH = room / ovScale;
@@ -4603,23 +4943,23 @@ public class GameWorld {
         art.mirror = rtl ? 720 : 0;
     }
 
-    private void endOverlay(Canvas c) {
+    void endOverlay(Canvas c) {
         art.mirror = 0;
         c.restore();
     }
 
-    private boolean hit(RectF r, float x, float y) {
+    boolean hit(RectF r, float x, float y) {
         return r.contains((x - ovX) / ovScale, (y - ovY) / ovScale);
     }
 
     /** 主操作按钮:黄底大字,可带一行小字。 */
-    private void drawPrimary(Canvas c, RectF r, float y, float h, String text, String sub) {
+    void drawPrimary(Canvas c, RectF r, float y, float h, String text, String sub) {
         art.panel(c, art.place(r, 40, y, 640, h), Art.YELLOW, 0, 26, 0);
         art.text(c, text, 360, y + h / 2 + (sub == null ? 17 : 1), 48, Art.ON_YELLOW, Art.CENTER, Art.HEAD, 580);
         if (sub != null) art.text(c, sub, 360, y + h / 2 + 41, 25, Art.ON_YELLOW_SUB, Art.CENTER, Art.BOLD, 580);
     }
 
-    private void drawSecondary(Canvas c, RectF r, float x, float y, float w, float h, String text, int color) {
+    void drawSecondary(Canvas c, RectF r, float x, float y, float w, float h, String text, int color) {
         art.panel(c, art.place(r, x, y, w, h), Art.PANEL, color, 18, 2.5f);
         art.text(c, text, x + w / 2, y + h / 2 + 11, 31, color, Art.CENTER, Art.BOLD, w - 40);
     }
@@ -4646,12 +4986,12 @@ public class GameWorld {
         return dir(ltr(from) + (rtl ? " ← " : " → ") + ltr(to));
     }
 
-    private void drawPauseMenu(Canvas c) {
+    void drawPauseMenu(Canvas c) {
         c.drawColor(0xF00F161D);
         beginOverlay(c, 1040);
         float y = Math.max(0, (ovH - 1000) * 0.42f);
         art.text(c, t(R.string.pause_title), 360, y + 80, 68, Art.INK, Art.CENTER, Art.HEAD, 640);
-        art.text(c, t(R.string.hud_wave, wave) + "  ·  " + t(R.string.scores_score) + " " + Lang.number(score),
+        art.text(c, (level != null ? dir(ltr(level.code()) + "  ·  ") : "") + progressText() + "  ·  " + t(R.string.scores_score) + " " + Lang.number(score),
                 360, y + 128, 28, Art.SUB, Art.CENTER, Art.BOLD, 640);
         drawRunStats(c, y + 172);
         drawPrimary(c, pauseRects[0], y + 312, 128, t(R.string.menu_continue), null);
@@ -4666,10 +5006,10 @@ public class GameWorld {
         }
         drawSecondary(c, pauseRects[4], 40, y + 580, 316, 92, t(R.string.help_title), Art.INK);
         drawSecondary(c, pauseRects[1], 364, y + 580, 316, 92, t(R.string.pause_restart), Art.INK);
-        drawSecondary(c, pauseRects[5], 40, y + 696, 640, 92, t(R.string.pause_save_exit), Art.INK);
+        drawSecondary(c, pauseRects[5], 40, y + 696, 640, 92, t(level != null ? R.string.level_list : R.string.pause_save_exit), Art.INK);
         paint.setColor(Art.MUTED);
         paint.setTypeface(Typeface.DEFAULT);
-        drawHint(c, t(R.string.pause_hint), y + 836, 23);
+        drawHint(c, t(level != null ? R.string.level_exit_hint : R.string.pause_hint), y + 836, 23);
         endOverlay(c);
     }
 
@@ -5061,6 +5401,70 @@ public class GameWorld {
         paint.setColor(Art.MUTED);
         paint.setTypeface(Typeface.DEFAULT);
         drawHint(c, t(R.string.revive_hint), y + 808, 24);
+        endOverlay(c);
+    }
+
+    /** 过关:三颗星、各目标是否达成、收获;一章打完再加一段剧情。 */
+    private void drawLevelClear(Canvas c) {
+        c.drawColor(0x990F161D);      // 半透明,后面的星空还在动
+        beginOverlay(c, 1040);
+        float y = Math.max(0, (ovH - 1000) * 0.42f);
+        art.text(c, t(R.string.level_complete), 360, y + 76, 66, Art.INK, Art.CENTER, Art.HEAD, 640);
+        art.text(c, dir(ltr(level.code()) + "  " + level.name(context)), 360, y + 122, 28, Art.SUB, Art.CENTER, Art.BOLD, 640);
+
+        for (int i = 0; i < 3; i++) {
+            float x = 360 + (i - 1) * 150, cy = y + (i == 1 ? 208 : 222);
+            art.icon(c, Art.I_STAR, x, cy, 60, 0xFF26343F);
+            float k = clampF((resultT - 0.2f - i * 0.25f) / 0.25f, 0, 1);      // 依次弹出
+            if ((starsNow & 1 << i) != 0 && k > 0) {
+                art.icon(c, Art.I_STAR, x, cy, 60 * (k + 0.5f * (float) Math.sin(k * Math.PI)), Art.YELLOW);
+            }
+        }
+        art.panel(c, 40, y + 300, 640, 192, Art.PANEL, Art.LINE, 16, 2);
+        for (int i = 0; i < 3; i++) {
+            boolean got = (starsNow & 1 << i) != 0, isNew = (starsNew & 1 << i) != 0;
+            float ry = y + 344 + i * 58;
+            art.icon(c, got ? Art.I_CHECK : Art.I_STAR, 78, ry - 9, 14, got ? Art.GREEN : 0xFF46596A);
+            art.text(c, t(Levels.STAR_TEXTS[i]), 110, ry + 1, 28, got ? Art.INK : Art.MUTED, Art.LEFT, Art.BOLD, 440);
+            if (isNew) {
+                float w = art.text(c, ltr("+" + Levels.STAR_DIAMONDS), 656, ry + 1, 28, Art.DIAMOND, Art.RIGHT, Art.NUM, 60);
+                art.icon(c, Art.I_DIAMOND, 656 - w - 20, ry - 9, 13, Art.DIAMOND);
+            }
+        }
+        String coinText = ltr("+" + Lang.number(runCoins));
+        float cw = art.width(coinText, 32, Art.NUM);
+        art.icon(c, Art.I_COIN, 360 - cw / 2 - 6, y + 531, 14, Art.COIN);
+        art.text(c, coinText, 360 + 18, y + 542, 32, Art.COIN, Art.CENTER, Art.NUM, 300);
+
+        if (level.chapterEnd()) {
+            art.text(c, t(R.string.level_brief), 360, y + 592, 24, Art.SUB, Art.CENTER, Art.BOLD, 640);
+            paint.setColor(Art.INK);
+            paint.setTypeface(Typeface.DEFAULT);
+            drawHint(c, t(Levels.CHAPTER_ENDS[level.chapter()]), y + 630, 26);
+        }
+        boolean more = level.index + 1 < Levels.ALL.length;
+        drawPrimary(c, overRects[0], y + 744, 124, t(more ? R.string.level_next : R.string.level_list), null);
+        if (more) {
+            drawSecondary(c, overRects[1], 40, y + 888, 316, 92, t(R.string.level_list), Art.INK);
+            drawSecondary(c, overRects[2], 364, y + 888, 316, 92, t(R.string.pause_restart), Art.INK);
+        } else {
+            overRects[1].setEmpty();
+            drawSecondary(c, overRects[2], 40, y + 888, 640, 92, t(R.string.pause_restart), Art.INK);
+        }
+        endOverlay(c);
+    }
+
+    private void drawLevelFailed(Canvas c) {
+        c.drawColor(0xF00F161D);
+        beginOverlay(c, 980);
+        float y = Math.max(0, (ovH - 860) * 0.42f);
+        art.text(c, t(R.string.level_failed), 360, y + 76, 66, Art.RED, Art.CENTER, Art.HEAD, 640);
+        art.text(c, dir(ltr(level.code()) + "  " + level.name(context)), 360, y + 122, 28, Art.SUB, Art.CENTER, Art.BOLD, 640);
+        art.ship(c, shipIdx, 360, y + 262, 104, true);
+        art.text(c, dir(level.goalText(context)), 360, y + 424, 32, Art.INK, Art.CENTER, Art.BOLD, 640);
+        drawRunStats(c, y + 464);
+        drawPrimary(c, overRects[0], y + 604, 128, t(R.string.pause_restart), null);
+        drawSecondary(c, overRects[1], 40, y + 752, 640, 96, t(R.string.level_list), Art.INK);
         endOverlay(c);
     }
 

@@ -71,12 +71,12 @@
     <string name="ship_annihilator">Annientatore</string>
     <string name="ship_fortress">Bombardiere Fortezza</string>
     <string name="ship_falcon_desc">Colpi dritti equilibrati e, ai livelli alti, anche in diagonale</string>
-    <string name="ship_flame_desc">Più cannoni ravvicinati con una cadenza di tiro altissima</string>
-    <string name="ship_thunder_desc">Cannone a rotaia pesante: pochi colpi, ma devastanti (danni x2 per colpo, non perfora)</string>
+    <string name="ship_flame_desc">Raffiche che ondeggiano a destra e a sinistra con una cadenza di tiro altissima</string>
+    <string name="ship_thunder_desc">Cannone a rotaia pesante: raffiche di tre colpi devastanti (danno x2 per colpo)</string>
     <string name="ship_phantom_desc">Fuoco a ventaglio molto ampio, perfetto per ripulire i gruppi</string>
     <string name="ship_flagship_desc">Largo muro di proiettili più colpi diagonali dai fianchi</string>
-    <string name="ship_annihilator_desc">Cannone a onde che trapassa tutti i nemici (danni x2)</string>
-    <string name="ship_fortress_desc">File di proiettili pesanti (danni x2) + diversi missili a ricerca (4 con la potenza al massimo) e 4 posti gregario</string>
+    <string name="ship_annihilator_desc">Arco di colpi pesanti che si allarga in volo e trapassa tutti i nemici (danno x2)</string>
+    <string name="ship_fortress_desc">Due file sfalsate di colpi pesanti + diversi missili a ricerca (4 con la potenza al massimo) e 4 posti gregario</string>
 
     <!-- 战机专属技能 -->
     <string name="skill_falcon">Aggancio Letale</string>
@@ -104,7 +104,7 @@
     <string name="wing_gun_desc">Colpi dritti, danni costanti</string>
     <string name="wing_spread_desc">Colpi in tre direzioni, maggiore copertura</string>
     <string name="wing_missile_desc">Missili a ricerca che agganciano da soli il bersaglio</string>
-    <string name="wing_beam_desc">Spara un laser di 1 s ogni 4 s circa; il laser blocca i proiettili nemici</string>
+    <string name="wing_beam_desc">Spara lunghi raggi che trapassano i nemici e bloccano i proiettili; più potenza, più rapidità</string>
     <string name="wing_arc_desc">Fulmine a catena che colpisce fino a 3 nemici</string>
     <string name="wing_piercer_desc">Cannone pesante che trapassa tutti i nemici (danni x2)</string>
 
@@ -224,17 +224,17 @@
 
     <!-- 帮助 -->
     <string name="help_controls_title">🕹 Comandi</string>
-    <string name="help_controls_body" formatted="false">Trascina il dito in un punto qualsiasi dello schermo per pilotare. La nave spara da sola.\n\nCi sono due modalità di controllo (puoi cambiarle quando vuoi nelle impostazioni o nel menu di pausa):\n· Trascinamento relativo — la nave copia il movimento del dito; la sensibilità è regolabile.\n· Segui il dito — la nave si posiziona appena sopra il dito e va dove punti.\n\nPulsante bomba (in basso a sinistra): elimina tutti i proiettili nemici, infligge gravi danni a tutti i nemici sullo schermo e toglie a un Boss dal 60% al 75% della vita massima! Poi si ricarica in 5 secondi (il pulsante mostra il conto alla rovescia). Non si può usare mentre un Boss entra in scena o si trasforma (il pulsante diventa grigio). La potenza delle bombe cala leggermente con il passare delle ondate, ma puoi aumentarla senza limiti con «Potenza bombe» alla stazione di rifornimento. Puoi accumulare tutte le bombe che vuoi.</string>
+    <string name="help_controls_body" formatted="false">Trascina il dito in un punto qualsiasi dello schermo per pilotare. La nave spara da sola.\n\nCi sono due modalità di controllo (puoi cambiarle quando vuoi nelle impostazioni o nel menu di pausa):\n· Trascinamento relativo — la nave copia il movimento del dito; la sensibilità è regolabile.\n· Segui il dito — la nave si posiziona appena sopra il dito e va dove punti.\n\nPulsante bomba (in basso a sinistra): elimina tutti i proiettili nemici, infligge gravi danni a tutti i nemici sullo schermo e toglie a un Boss dal 60% al 75% della vita massima! Poi si ricarica in 15 secondi (il pulsante mostra il conto alla rovescia). Non si può usare mentre un Boss entra in scena o si trasforma (il pulsante diventa grigio). La potenza delle bombe cala leggermente con il passare delle ondate, ma puoi aumentarla senza limiti con «Potenza bombe» alla stazione di rifornimento. Puoi accumulare tutte le bombe che vuoi.</string>
     <string name="help_items_title">🎁 Oggetti</string>
-    <string name="help_items_body" formatted="false">"I nemici abbattuti possono lasciare degli oggetti. Quando un oggetto entra nel tuo raggio di attrazione, ti raggiunge sempre:\n· P (blu) — aumenta la potenza di fuoco, fino al livello 5. Il livello 3 sblocca i missili a ricerca, il livello 5 li spara in coppia.\n  Raccogli un\'altra P con la potenza al massimo per entrare in Furia per 6 secondi e sparare molto più in fretta!\n· B (arancione) — bomba +1.\n· W (ciano) — gregari +2.\n· H (verde) — riparazione d\'emergenza: recupera il 40% della vita massima (garantita ogni 4-7 ondate).\n· D (blu) — scudo: appena lo tocchi, un campo di energia protegge tutta la formazione (nave + gregari) per 6 secondi e assorbe i proiettili nemici che lo colpiscono (garantito ogni 2-3 ondate).\n· S (viola) — abilità (vedi sotto).\n· Diamante (gemma ciano) — valuta premium (10-20 garantiti ogni 3-6 ondate; servono per i preparativi di battaglia e per rinascere).\n\nGli oggetti come P/W/B/S/D rimbalzano sui bordi dello schermo e non spariscono mai. Le monete vanno perse se escono dallo schermo.\nOgni colpo subito ti toglie vita, abbassa di 1 livello la potenza di fuoco ed elimina i proiettili vicini (2 secondi di invincibilità)."</string>
+    <string name="help_items_body" formatted="false">"I nemici abbattuti possono lasciare degli oggetti. Quando un oggetto entra nel tuo raggio di attrazione, ti raggiunge sempre:\n· P (blu) — aumenta la potenza di fuoco, fino al livello 5. Il livello 3 sblocca i missili a ricerca, il livello 5 li spara in coppia.\n  Raccogli un\'altra P con la potenza al massimo per entrare in Furia per 6 secondi e sparare molto più in fretta!\n· B (arancione) — bomba +1.\n· W (ciano) — gregari +2.\n· H (verde) — riparazione d\'emergenza: recupera il 40% della vita massima (garantita ogni 4-7 ondate).\n· D (blu) — scudo: appena lo tocchi, un campo di energia protegge tutta la formazione (nave + gregari) per 6 secondi e assorbe i proiettili nemici che lo colpiscono (garantito ogni 2-3 ondate).\n· S (viola) — abilità (vedi sotto).\n· Diamante (gemma ciano) — valuta premium (10-20 garantiti ogni 3-6 ondate; servono per i preparativi di battaglia e per rinascere).\n\nGli oggetti come P/W/B/S/D rimbalzano sui bordi dello schermo e non spariscono mai. Le monete vanno perse se escono dallo schermo.\nNella modalità infinita gli oggetti diventano più rari dopo la 15ª ondata. P, H e S calano più di tutti e quelli garantiti arrivano meno spesso: affidati di più alla stazione di rifornimento.\nOgni colpo subito ti toglie vita, abbassa di 1 livello la potenza di fuoco ed elimina i proiettili vicini (2 secondi di invincibilità)."</string>
     <string name="help_wingmen_title">✈️ Gregari</string>
-    <string name="help_wingmen_body">I nemici abbattuti possono lasciare oggetti W. Ognuno ti dà +2 gregari (la tua riserva è indicata in basso).\nI gregari occupano da soli i posti gregario della tua nave (2 sulle navi normali, 4 sul Bombardiere Fortezza: uno per lato, più uno in alto a sinistra e uno in alto a destra).\n\nOgni gregario ha una propria vita fissa, che dipende dal tipo: i migliori sono più resistenti. Non c\'è una barra della vita. Quando la vita arriva a zero, il gregario esplode e viene tolto dalla riserva; poco dopo un altro della riserva prende il suo posto. Se la tua nave viene abbattuta, perdi anche tutti i gregari in campo!\n\nCompra e cambia il tipo di gregario nell\'«Hangar»: Mitragliere (colpi dritti) / A ventaglio (tre direzioni) / Lanciamissili (aggancia da solo il bersaglio) / Laser (spara per 1 secondo ogni 4 secondi circa e blocca i proiettili nemici) / Elettrico (fulmine a catena, fino a 3 nemici) / Perforante (colpi pesanti che trapassano tutti i nemici).\nI proiettili dei gregari mantengono sempre il proprio colore, qualunque nave tu stia usando.</string>
+    <string name="help_wingmen_body">I nemici abbattuti possono lasciare oggetti W. Ognuno ti dà +2 gregari (la tua riserva è indicata in basso).\nI gregari occupano da soli i posti gregario della tua nave (2 sulle navi normali, 4 sul Bombardiere Fortezza: uno per lato, più uno in alto a sinistra e uno in alto a destra).\n\nOgni gregario ha una propria vita fissa, che dipende dal tipo: i migliori sono più resistenti. Non c\'è una barra della vita. Quando la vita arriva a zero, il gregario esplode e viene tolto dalla riserva; poco dopo un altro della riserva prende il suo posto. Se la tua nave viene abbattuta, perdi anche tutti i gregari in campo!\n\nCompra e cambia il tipo di gregario nell\'«Hangar»: Mitragliere (colpi dritti) / A ventaglio (tre direzioni) / Lanciamissili (aggancia da solo il bersaglio) / Laser (lunghi raggi che trapassano i nemici e bloccano i proiettili; con più potenza di fuoco spara più spesso) / Elettrico (fulmine a catena, fino a 3 nemici) / Perforante (colpi pesanti che trapassano tutti i nemici).\nI proiettili dei gregari mantengono sempre il proprio colore, qualunque nave tu stia usando.</string>
     <string name="help_hangar_title">🛩 Hangar</string>
-    <string name="help_hangar_body">Ci sono 7 navi da acquistare (le prime 4 costano monete, le ultime 3 diamanti). Più una nave è costosa, più è potente (cambia anche la vita massima), e ognuna ha il proprio schema di fuoco:\n· Falco (iniziale) — colpi dritti equilibrati e, ai livelli alti, anche in diagonale.\n· Fiamma Rossa — più cannoni ravvicinati con una cadenza di tiro altissima.\n· Tuono — cannone a rotaia pesante: pochi colpi, ma devastanti (danni x2 per colpo, non perfora).\n· Fantasma — fuoco a ventaglio molto ampio, perfetto per ripulire i gruppi.\n· Ammiraglia Stellare — largo muro di proiettili più colpi diagonali dai fianchi.\n· Bombardiere Fortezza — file di proiettili pesanti (danni x2) + diversi missili a ricerca (4 con la potenza al massimo) e 4 posti gregario.\n· Annientatore — cannone a onde che trapassa tutti i nemici (danni x2).\nI cambi di nave e di gregario valgono in una nuova partita o alla stazione di rifornimento. Quando cambi nave mantieni la stessa percentuale di vita. Se continui una partita salvata, riparti con la vita che avevi quando sei uscito.</string>
+    <string name="help_hangar_body">Ci sono 7 navi da acquistare (le prime 4 costano monete, le ultime 3 diamanti). Più una nave è costosa, più è potente (cambia anche la vita massima), e ognuna ha il proprio schema di fuoco:\n· Falco (iniziale) — colpi dritti equilibrati e, ai livelli alti, anche in diagonale.\n· Fiamma Rossa — raffiche che ondeggiano a destra e a sinistra con una cadenza di tiro altissima.\n· Tuono — cannone a rotaia pesante: raffiche di tre colpi devastanti (danno x2 per colpo).\n· Fantasma — fuoco a ventaglio molto ampio, perfetto per ripulire i gruppi.\n· Ammiraglia Stellare — largo muro di proiettili più colpi diagonali dai fianchi.\n· Bombardiere Fortezza — due file sfalsate di colpi pesanti + diversi missili a ricerca (4 con la potenza al massimo) e 4 posti gregario.\n· Annientatore — arco di colpi pesanti che si allarga in volo e trapassa tutti i nemici (danno x2).\nI cambi di nave e di gregario valgono in una nuova partita o alla stazione di rifornimento. Quando cambi nave mantieni la stessa percentuale di vita. Se continui una partita salvata, riparti con la vita che avevi quando sei uscito.</string>
     <string name="help_life_title">❤️ Vita e rinascita</string>
     <string name="help_life_body" formatted="false">La tua nave ha dei punti vita (la base dipende dalla nave, «Corazza rinforzata» aumenta il massimo):\n· Proiettili dei nemici normali: tolgono dal 10% al 25% della vita massima.\n· Proiettili di un Boss: tolgono dal 20% al 50% della vita massima.\n· Laser perforante di un Boss (attacco supremo): basta sfiorarlo per perdere tutta la vita!\n· Scontro con un nemico: circa dal 20% al 30% (50% con un Boss; i relitti in esplosione non fanno danni).\nQueste cifre valgono per la nave iniziale con 100 di vita. Più alta è la vita massima, minore è la percentuale che perdi: con la corazza al massimo resisti circa il 20% in più, con la nave più forte circa il 40% in più.\n\nQuando la tua nave viene abbattuta, vedi un\'esplosione di circa 1.5 secondi e poi compare la schermata di rinascita. Puoi rinascere pagando diamanti, fino a 4 volte per partita, a un costo crescente di 20 → 40 → 80 → 160 diamanti. Torni con la vita al massimo e 3 secondi di invincibilità. Oppure puoi arrenderti e passare subito ai risultati. Il numero di rinascite usate viene salvato con la partita. Se esci dalla schermata di rinascita, quando continui ti ritrovi lì.</string>
     <string name="help_money_title">💰 Monete, diamanti e potenziamenti</string>
-    <string name="help_money_body" formatted="false">I nemici abbattuti lasciano tre tipi di monete: bronzo = 1 (sempre) / argento = 10 (50%) / oro = 100 (30%). Un Boss lascia sempre un sacco di monete. Le monete che entrano nel raggio della calamita arrivano sempre a te.\n\nDIAMANTI — Valuta premium (10-20 garantiti ogni 3-6 ondate). Servono per:\n· I «Preparativi di battaglia», che compaiono quando tocchi «Nuova partita»: compra i potenziamenti Potenza di fuoco iniziale / Corazza rinforzata / Portabombe / Calamita per monete (da 30 diamanti in su, a prezzo crescente; si azzerano a ogni partita e anche «Ricomincia» ti riporta qui).\n· Far rinascere la nave.\n\nMONETE — Si spendono durante la partita, solo alla stazione di rifornimento (vedi sotto). La difficoltà cambia quante monete guadagni: Facile -20%, Difficile +30%.</string>
+    <string name="help_money_body" formatted="false">I nemici abbattuti lasciano tre tipi di monete: bronzo = 1 (sempre) / argento = 10 (50%) / oro = 100 (30%). I Boss non lasciano nulla quando muoiono. Le monete che entrano nel raggio della calamita arrivano sempre a te.\n\nDIAMANTI — Valuta premium (10-20 garantiti ogni 3-6 ondate). Servono per:\n· I «Preparativi di battaglia», che compaiono quando tocchi «Nuova partita»: compra i potenziamenti Potenza di fuoco iniziale / Corazza rinforzata / Portabombe / Calamita per monete (da 30 diamanti in su, a prezzo crescente; si azzerano a ogni partita e anche «Ricomincia» ti riporta qui).\n· Far rinascere la nave.\n\nMONETE — Si spendono durante la partita, solo alla stazione di rifornimento (vedi sotto). La difficoltà cambia quante monete guadagni: Facile -20%, Difficile +30%.</string>
     <string name="help_combo_title">🔥 Combo</string>
     <string name="help_combo_body">Abbatti nemici in serie per accumulare combo e aumentare il moltiplicatore dei punti:\n· Combo 8 → x1.5\n· Combo 20 → x2\n· Combo 40 → x3\nLa combo si azzera se passi 3 secondi senza abbattere nessuno o se vieni colpito.</string>
     <string name="help_enemies_title">👾 Guida ai nemici</string>
@@ -247,4 +247,63 @@
     <string name="help_difficulty_body">A ogni ondata i nemici e i Boss hanno un po\' più di vita e i loro proiettili diventano sempre più veloci (fino a un certo limite). Sfrutta bene potenziamenti, gregari e bombe per arrivare più lontano.</string>
     <string name="help_save_title">💾 Progressi e salvataggio</string>
     <string name="help_save_body">La partita si salva da sola all\'inizio di ogni ondata, e anche quando scegli «Salva ed esci» nel menu di pausa o passi a un\'altra app.\nSe c\'è una partita salvata, nel menu principale compare il pulsante «Continua», che riprende dall\'ondata salvata.\nQuando la partita finisce, il salvataggio viene cancellato e il tuo punteggio entra tra i migliori punteggi (i primi 10).</string>
+    <!-- 闯关 -->
+    <string name="menu_levels">Campagna</string>
+    <string name="menu_endless">Modalità infinita</string>
+    <string name="chapter_title">Capitolo %1$s · %2$s</string>
+    <string name="chapter1_name">Lo sfondamento</string>
+    <string name="chapter1_end">Ottimo lavoro. La portaerei ha rotto l’accerchiamento. Ma davanti a noi c’è lo spazio del Signore dell’Abisso. Riposati e aspetta il mio prossimo ordine.</string>
+    <string name="chapter2_name">Nell’abisso</string>
+    <string name="chapter2_end">Bella battaglia. Il Signore dell’Abisso è affondato e la rotta è aperta. Ma sul radar ci sono sciami di kamikaze: l’avanguardia del Re dell’Inferno. Riposati finché puoi, il peggio deve ancora venire.</string>
+    <string name="chapter_more">Altri capitoli in arrivo</string>
+    <string name="level_locked">Prima supera %1$s</string>
+    <string name="level_brief">Comandante</string>
+    <string name="level_list">Scelta livello</string>
+    <string name="level_exit_hint">Se esci, la prossima volta questo livello ricomincia da capo. Le monete raccolte restano tue.</string>
+    <string name="level_victory">Vittoria</string>
+    <string name="level_complete">Missione compiuta</string>
+    <string name="level_failed">Missione fallita</string>
+    <string name="level_next">Livello successivo</string>
+    <string name="hud_seconds">Ancora %1$s s</string>
+    <string name="goal_clear">Sconfiggi %1$s ondate di nemici</string>
+    <string name="goal_survive">Resisti per %1$s secondi</string>
+    <string name="goal_boss">Sconfiggi %1$s</string>
+    <string name="star_clear">Completa la missione</string>
+    <string name="star_safe">Non farti mai abbattere</string>
+    <string name="star_hp">Finisci con almeno metà della vita</string>
+    <string name="lv1_name">Decollo</string>
+    <string name="lv2_name">Inseguitori</string>
+    <string name="lv3_name">Coprire la ritirata</string>
+    <string name="lv4_name">Formazione pesante</string>
+    <string name="lv7_name">Squadriglie in picchiata</string>
+    <string name="lv8_name">Nella morsa</string>
+    <string name="lv9_name">Rifornimento</string>
+    <string name="lv10_name">Guardie dell’abisso</string>
+    <string name="lv1_brief">La flotta è dispersa e solo la tua squadriglia può ancora decollare. Prima elimina i ricognitori intorno alla portaerei.</string>
+    <string name="lv2_brief">Ci hanno trovati. Tra gli inseguitori ci sono caccia medi che mirano dritto a te. Ti mando dei gregari.</string>
+    <string name="lv3_brief">I trasporti stanno raggiungendo la portaerei e hanno bisogno di un po’ di tempo. Difendi questo spazio aereo.</string>
+    <string name="lv4_brief">Arrivano i caccia pesanti: corazza spessa e grande potenza di fuoco. Prima schiva i colpi a ventaglio, poi rispondi.</string>
+    <string name="lv5_brief">%1$s dà la caccia ai nostri piloti da tempo. Abbatti la scorta e costringilo a farsi vedere.</string>
+    <string name="lv6_brief">%1$s blocca l’unica via d’uscita. Se lo superi, tutta la flotta potrà fuggire. Attento: quando è molto danneggiato si infuria.</string>
+    <string name="lv7_brief">Il nostro avamposto è caduto. Le squadriglie nemiche entrano dai due lati, quattro alla volta, colpiscono e se ne vanno. Tienile lontane dalla portaerei.</string>
+    <string name="lv8_brief">Hanno scoperto la nostra rotta e premono da sinistra e da destra, mentre i caccia medi ti bloccano di fronte. Apri prima un lato.</string>
+    <string name="lv9_brief">La portaerei deve fare rifornimento qui e da ferma è molto vulnerabile. Proteggila finché i serbatoi non sono pieni.</string>
+    <string name="lv10_brief">Da qui in poi comanda il Signore dell’Abisso. Le sue guardie sono velivoli pesanti e le squadriglie si infilano in mezzo. Resta calmo ed eliminali strato dopo strato.</string>
+    <string name="lv11_brief">È apparso il loro asso: %1$s. Tutte le squadriglie seguono i suoi ordini. Abbattilo e si disperderanno.</string>
+    <string name="lv12_brief">%1$s è emerso dall’abisso. Se non lo batti, la flotta non va avanti. I suoi tentacoli tessono reti di proiettili: aspetta un varco e passa.</string>
+    <string name="lv1_tip">Tieni premuto e trascina in qualsiasi punto dello schermo per volare. La nave spara da sola.</string>
+    <string name="lv2_tip">Raccogli W per chiamare i gregari e P per aumentare la potenza di fuoco.</string>
+    <string name="lv3_tip">Raccogli H per riparare. Ogni colpo subito ti toglie un livello di potenza di fuoco.</string>
+    <string name="lv4_tip">La bomba in basso a sinistra cancella tutti i proiettili e danneggia gravemente ogni nemico.</string>
+    <string name="lv5_tip">Quando il boss si carica appare una linea di avviso. Spostati subito di lato: il suo laser ti abbatte con un colpo solo.</string>
+    <string name="lv6_tip">Dopo aver raccolto S, tocca il pulsante in basso a destra per usare l’abilità. Finché dura sei invincibile.</string>
+    <string name="lv7_tip">Le squadriglie ti passano davanti ad arco. Aspettale vicino al centro dello schermo e potrai colpirne diverse insieme.</string>
+    <string name="lv8_tip">Raccogli D per aprire uno scudo. Per 6 secondi ferma tutti i proiettili e protegge anche i tuoi gregari.</string>
+    <string name="lv9_tip">Qui non serve abbattere tutti. Schiva i proiettili e resisti fino allo scadere del tempo.</string>
+    <string name="lv10_tip">Punta prima ai velivoli grandi. Se ti sfugge una squadriglia non importa: se ne va da sola.</string>
+    <string name="lv11_tip">Alcuni proiettili si fermano a mezz’aria e poi ti piombano addosso uno alla volta. Non restare fermo, spostati piano verso un lato.</string>
+    <string name="lv12_tip">Un anello di proiettili lascia sempre un varco. Prima trova il varco, poi attraversalo.</string>
+    <string name="help_levels_title">🎯 Campagna</string>
+    <string name="help_levels_body">Fatti strada un livello alla volta. Superarne uno sblocca il successivo.\nOgni livello ha 3 stelle: completare la missione, non farsi mai abbattere e finire con almeno metà della vita. Puoi ottenerle in più tentativi e ogni nuova stella vale 5 diamanti.\nOgni livello inizia con potenza di fuoco 1 e 3 bombe; i preparativi di battaglia qui non contano. I Boss della campagna resistono meglio alle bombe: ognuna toglie circa un quarto della vita.\nLa campagna non tocca il salvataggio della modalità infinita. Se lasci un livello a metà, la prossima volta ricomincia da capo.</string>
+    <!-- 闯关结束 -->
 </resources>

@@ -71,12 +71,12 @@
     <string name="ship_annihilator">Vernichter</string>
     <string name="ship_fortress">Festungsbomber</string>
     <string name="ship_falcon_desc">Ausgewogene gerade und schräge Schüsse</string>
-    <string name="ship_flame_desc">Eng gebündelte Mehrfach-MGs mit sehr hoher Feuerrate</string>
-    <string name="ship_thunder_desc">Schwere Railgun: wenige Schüsse, die richtig wehtun (Schaden x2 pro Schuss, kein Durchschlag)</string>
+    <string name="ship_flame_desc">Schnelle Schussfolge, die nach links und rechts pendelt</string>
+    <string name="ship_thunder_desc">Schwere Railgun: harte Dreiersalven (Schaden x2 pro Schuss)</string>
     <string name="ship_phantom_desc">Breiter Fächerschuss, perfekt gegen Gegnerhorden</string>
     <string name="ship_flagship_desc">Breite Geschosswand + schräge Schüsse an den Flanken</string>
-    <string name="ship_annihilator_desc">Wellenkanone, die alle Gegner durchschlägt (Schaden x2)</string>
-    <string name="ship_fortress_desc">Schwere Geschossreihen (Schaden x2) + mehrere Lenkraketen (4 bei maximaler Feuerstufe), 4 Begleiterplätze</string>
+    <string name="ship_annihilator_desc">Bogen aus schweren Geschossen, der sich auffächert und alle Gegner durchschlägt (Schaden x2)</string>
+    <string name="ship_fortress_desc">Zwei versetzte Reihen schwerer Geschosse + mehrere Lenkraketen (4 bei maximaler Feuerstufe), 4 Begleiterplätze</string>
 
     <!-- 战机专属技能 -->
     <string name="skill_falcon">Lock-on-Jagd</string>
@@ -104,7 +104,7 @@
     <string name="wing_gun_desc">Schießt geradeaus, konstanter Schaden</string>
     <string name="wing_spread_desc">Dreifacher Streuschuss, größere Abdeckung</string>
     <string name="wing_missile_desc">Lenkraketen, die ihr Ziel automatisch erfassen</string>
-    <string name="wing_beam_desc">Feuert etwa alle 4 s einen Laser für 1 s ab, der Gegnerschüsse abblockt</string>
+    <string name="wing_beam_desc">Feuert lange Strahlen, die Gegner durchschlagen und Schüsse abblocken; mehr Feuerkraft, schnellere Schussfolge</string>
     <string name="wing_arc_desc">Kettenblitz, der auf bis zu 3 Gegner überspringt</string>
     <string name="wing_piercer_desc">Schweres Geschütz, das alle Gegner durchschlägt (Schaden x2)</string>
 
@@ -224,17 +224,17 @@
 
     <!-- 帮助 -->
     <string name="help_controls_title">🕹 Steuerung</string>
-    <string name="help_controls_body" formatted="false">Zieh den Finger irgendwo über den Bildschirm, um zu fliegen. Dein Schiff feuert automatisch.\n\nZwei Steuerungsarten (jederzeit in den Einstellungen oder im Pausenmenü umschaltbar):\n· Relatives Ziehen — das Schiff macht die Bewegung deines Fingers nach; Empfindlichkeit einstellbar.\n· Finger folgen — das Schiff bleibt direkt über deinem Finger und fliegt dorthin, wo du hinzeigst.\n\nBombenknopf (unten links): löscht alle Gegnerschüsse, richtet bei allen Gegnern auf dem Bildschirm schweren Schaden an und zieht einem Boss 60–75 % seiner max. LP ab! Danach ist der Knopf 5 Sekunden lang gesperrt (mit Countdown). Während ein Boss auftaucht oder sich für Phase 2 verwandelt, ist der Knopf ausgegraut. Die Bombenstärke lässt mit jeder Welle etwas nach, du kannst sie an der Versorgungsstation über „Bombenstärke“ aber unbegrenzt steigern. Bomben kannst du beliebig viele horten.</string>
+    <string name="help_controls_body" formatted="false">Zieh den Finger irgendwo über den Bildschirm, um zu fliegen. Dein Schiff feuert automatisch.\n\nZwei Steuerungsarten (jederzeit in den Einstellungen oder im Pausenmenü umschaltbar):\n· Relatives Ziehen — das Schiff macht die Bewegung deines Fingers nach; Empfindlichkeit einstellbar.\n· Finger folgen — das Schiff bleibt direkt über deinem Finger und fliegt dorthin, wo du hinzeigst.\n\nBombenknopf (unten links): löscht alle Gegnerschüsse, richtet bei allen Gegnern auf dem Bildschirm schweren Schaden an und zieht einem Boss 60–75 % seiner max. LP ab! Danach ist der Knopf 15 Sekunden lang gesperrt (mit Countdown). Während ein Boss auftaucht oder sich für Phase 2 verwandelt, ist der Knopf ausgegraut. Die Bombenstärke lässt mit jeder Welle etwas nach, du kannst sie an der Versorgungsstation über „Bombenstärke“ aber unbegrenzt steigern. Bomben kannst du beliebig viele horten.</string>
     <string name="help_items_title">🎁 Items</string>
-    <string name="help_items_body" formatted="false">"Abgeschossene Gegner lassen manchmal Items fallen. Sobald eins in Reichweite ist, fliegt es dir garantiert zu:\n· P (blau) — Feuerstufe +1, maximal Stufe 5. Ab Stufe 3 gibt es Lenkraketen, auf Stufe 5 im Doppelpack.\n  Sammelst du auf der Maximalstufe noch ein P ein, startet für 6 Sekunden der Overdrive mit extrem hoher Feuerrate!\n· B (orange) — Bombe +1.\n· W (cyan) — Begleiter +2.\n· H (grün) — Notreparatur, stellt 40 % der max. LP wieder her (garantiert alle 4–7 Wellen).\n· D (blau) — Schild: schützt sofort die ganze Formation (Schiff + Begleiter) für 6 Sekunden. Gegnerschüsse, die ihn treffen, werden absorbiert (garantiert alle 2–3 Wellen).\n· S (lila) — Skill (siehe unten).\n· Diamant (cyanfarbener Edelstein) — Premium-Währung (garantiert 10–20 Stück alle 3–6 Wellen, für Gefechtsvorbereitung und Wiederbelebung).\n\nItems wie P/W/B/S/D prallen vom Bildschirmrand ab und verschwinden nie. Münzen, die aus dem Bild fallen, sind weg.\nJeder Treffer kostet dich LP und 1 Feuerstufe, löscht aber die Schüsse in deiner Nähe (2 Sekunden unverwundbar)."</string>
+    <string name="help_items_body" formatted="false">"Abgeschossene Gegner lassen manchmal Items fallen. Sobald eins in Reichweite ist, fliegt es dir garantiert zu:\n· P (blau) — Feuerstufe +1, maximal Stufe 5. Ab Stufe 3 gibt es Lenkraketen, auf Stufe 5 im Doppelpack.\n  Sammelst du auf der Maximalstufe noch ein P ein, startet für 6 Sekunden der Overdrive mit extrem hoher Feuerrate!\n· B (orange) — Bombe +1.\n· W (cyan) — Begleiter +2.\n· H (grün) — Notreparatur, stellt 40 % der max. LP wieder her (garantiert alle 4–7 Wellen).\n· D (blau) — Schild: schützt sofort die ganze Formation (Schiff + Begleiter) für 6 Sekunden. Gegnerschüsse, die ihn treffen, werden absorbiert (garantiert alle 2–3 Wellen).\n· S (lila) — Skill (siehe unten).\n· Diamant (cyanfarbener Edelstein) — Premium-Währung (garantiert 10–20 Stück alle 3–6 Wellen, für Gefechtsvorbereitung und Wiederbelebung).\n\nItems wie P/W/B/S/D prallen vom Bildschirmrand ab und verschwinden nie. Münzen, die aus dem Bild fallen, sind weg.\nIm Endlosmodus werden Items nach Welle 15 seltener. Am stärksten betrifft das P, H und S, und auch garantierte Items kommen seltener. Nutze dann öfter die Versorgungsstation.\nJeder Treffer kostet dich LP und 1 Feuerstufe, löscht aber die Schüsse in deiner Nähe (2 Sekunden unverwundbar)."</string>
     <string name="help_wingmen_title">✈️ Begleiter</string>
-    <string name="help_wingmen_body">Abgeschossene Gegner lassen manchmal ein W fallen. Jedes bringt dir +2 Begleiter (dein Vorrat steht unten in der Mitte).\nBegleiter besetzen automatisch die Begleiterplätze deines Schiffs (2 bei normalen Schiffen, 4 beim Festungsbomber: je einer links und rechts sowie oben links und oben rechts).\n\nJeder Begleiter hat eigene, vom Typ abhängige LP; bessere Typen halten mehr aus. Eine LP-Leiste gibt es nicht. Bei null explodiert er und wird vom Vorrat abgezogen; kurz darauf rückt Ersatz aus dem Vorrat nach. Wird dein Schiff abgeschossen, gehen alle Begleiter im Einsatz mit ihm verloren!\n\nBegleitertypen kaufst und wechselst du im Hangar: MG-Begleiter (schießt geradeaus) / Streu-Begleiter (dreifach) / Raketen-Begleiter (automatische Zielerfassung) / Laser-Begleiter (feuert etwa alle 4 Sekunden 1 Sekunde lang und blockt Gegnerschüsse ab) / Blitz-Begleiter (Kettenblitz, bis zu 3 Gegner) / Panzerbrech-Begleiter (schwere Geschosse, die alle Gegner durchschlagen).\nDie Schüsse der Begleiter behalten immer ihre eigene Farbe, egal welches Schiff du fliegst.</string>
+    <string name="help_wingmen_body">Abgeschossene Gegner lassen manchmal ein W fallen. Jedes bringt dir +2 Begleiter (dein Vorrat steht unten in der Mitte).\nBegleiter besetzen automatisch die Begleiterplätze deines Schiffs (2 bei normalen Schiffen, 4 beim Festungsbomber: je einer links und rechts sowie oben links und oben rechts).\n\nJeder Begleiter hat eigene, vom Typ abhängige LP; bessere Typen halten mehr aus. Eine LP-Leiste gibt es nicht. Bei null explodiert er und wird vom Vorrat abgezogen; kurz darauf rückt Ersatz aus dem Vorrat nach. Wird dein Schiff abgeschossen, gehen alle Begleiter im Einsatz mit ihm verloren!\n\nBegleitertypen kaufst und wechselst du im Hangar: MG-Begleiter (schießt geradeaus) / Streu-Begleiter (dreifach) / Raketen-Begleiter (automatische Zielerfassung) / Laser-Begleiter (feuert lange Strahlen, die Gegner durchschlagen und Schüsse abblocken; mit mehr Feuerkraft schneller) / Blitz-Begleiter (Kettenblitz, bis zu 3 Gegner) / Panzerbrech-Begleiter (schwere Geschosse, die alle Gegner durchschlagen).\nDie Schüsse der Begleiter behalten immer ihre eigene Farbe, egal welches Schiff du fliegst.</string>
     <string name="help_hangar_title">🛩 Hangar</string>
-    <string name="help_hangar_body">Du kannst 7 Schiffe kaufen (die ersten 4 für Münzen, die letzten 3 für Diamanten). Je teurer, desto stärker (auch die max. LP unterscheiden sich), und jedes hat sein eigenes Schussmuster:\n· Falke (Startschiff) — ausgewogene gerade und schräge Schüsse.\n· Rote Flamme — eng gebündelte Mehrfach-MGs mit sehr hoher Feuerrate.\n· Donner — schwere Railgun: wenige Schüsse, die richtig wehtun (Schaden x2 pro Schuss, kein Durchschlag).\n· Phantom — breiter Fächerschuss, perfekt gegen Gegnerhorden.\n· Galaxie-Flaggschiff — breite Geschosswand + schräge Schüsse an den Flanken.\n· Festungsbomber — schwere Geschossreihen (Schaden x2) + mehrere Lenkraketen (4 bei maximaler Feuerstufe), 4 Begleiterplätze.\n· Vernichter — Wellenkanone, die alle Gegner durchschlägt (Schaden x2).\nEin Wechsel von Schiff oder Begleitertyp gilt ab einem neuen Spiel oder an der Versorgungsstation. Beim Schiffswechsel bleibt dein prozentualer LP-Stand erhalten. Setzt du ein Spiel fort, hast du die LP vom letzten Beenden.</string>
+    <string name="help_hangar_body">Du kannst 7 Schiffe kaufen (die ersten 4 für Münzen, die letzten 3 für Diamanten). Je teurer, desto stärker (auch die max. LP unterscheiden sich), und jedes hat sein eigenes Schussmuster:\n· Falke (Startschiff) — ausgewogene gerade und schräge Schüsse.\n· Rote Flamme — schnelle Schussfolge, die nach links und rechts pendelt.\n· Donner — schwere Railgun: harte Dreiersalven (Schaden x2 pro Schuss).\n· Phantom — breiter Fächerschuss, perfekt gegen Gegnerhorden.\n· Galaxie-Flaggschiff — breite Geschosswand + schräge Schüsse an den Flanken.\n· Festungsbomber — zwei versetzte Reihen schwerer Geschosse + mehrere Lenkraketen (4 bei maximaler Feuerstufe), 4 Begleiterplätze.\n· Vernichter — Bogen aus schweren Geschossen, der sich auffächert und alle Gegner durchschlägt (Schaden x2).\nEin Wechsel von Schiff oder Begleitertyp gilt ab einem neuen Spiel oder an der Versorgungsstation. Beim Schiffswechsel bleibt dein prozentualer LP-Stand erhalten. Setzt du ein Spiel fort, hast du die LP vom letzten Beenden.</string>
     <string name="help_life_title">❤️ LP &amp; Wiederbelebung</string>
     <string name="help_life_body" formatted="false">Dein Schiff hat LP (der Grundwert hängt vom Schiff ab, „Verstärkte Panzerung“ erhöht das Maximum):\n· Schüsse normaler Gegner: 10–25 % der max. LP.\n· Boss-Schüsse: 20–50 % der max. LP.\n· Durchschlagender Boss-Laser (Ultimate): Eine Berührung kostet dich alle LP!\n· Zusammenstoß mit Gegnern: etwa 20–30 % (50 % bei einem Boss; explodierende Wracks sind harmlos).\nDie Werte gelten für das Startschiff mit 100 LP. Je höher deine max. LP, desto kleiner der Anteil, den du verlierst: Mit voller Panzerung hältst du rund 20 % mehr aus, mit dem stärksten Schiff rund 40 %.\n\nWirst du abgeschossen, explodiert dein Schiff etwa 1,5 Sekunden lang. Hat sich der Rauch verzogen, erscheint der Wiederbelebungsbildschirm. Du kannst dich bis zu 4-mal pro Spiel für Diamanten wiederbeleben, die Kosten steigen dabei: 20 → 40 → 80 → 160 Diamanten. Du kehrst mit vollen LP zurück und bist 3 Sekunden unverwundbar. Oder du gibst auf und kommst direkt zum Ergebnis. Die Zahl der genutzten Wiederbelebungen wird mitgespeichert. Beendest du das Spiel auf dem Wiederbelebungsbildschirm, landest du beim Fortsetzen wieder dort.</string>
     <string name="help_money_title">💰 Münzen, Diamanten &amp; Upgrades</string>
-    <string name="help_money_body" formatted="false">Abgeschossene Gegner lassen drei Arten von Münzen fallen: Bronze = 1 (immer) / Silber = 10 (50 %) / Gold = 100 (30 %). Bosse lassen immer viele Münzen fallen. Münzen in Magnetreichweite bekommst du garantiert.\n\n[Diamanten] Premium-Währung (garantiert 10–20 Stück alle 3–6 Wellen) für:\n· die „Gefechtsvorbereitung“ nach dem Tippen auf „Neues Spiel“ — hier kaufst du Upgrades: Start-Feuerkraft / Verstärkte Panzerung / Bombenschacht / Münzmagnet (ab 30 Diamanten, steigend; bei jedem Spiel zurückgesetzt; auch „Neu starten“ führt hierher).\n· die Wiederbelebung deines Schiffs.\n\n[Münzen] Gibst du während des Spiels nur an der Versorgungsstation aus (siehe unten). Die Schwierigkeit beeinflusst deine Münzausbeute: Leicht -20 %, Schwer +30 %.</string>
+    <string name="help_money_body" formatted="false">Abgeschossene Gegner lassen drei Arten von Münzen fallen: Bronze = 1 (immer) / Silber = 10 (50 %) / Gold = 100 (30 %). Besiegte Bosse lassen nichts fallen. Münzen in Magnetreichweite bekommst du garantiert.\n\n[Diamanten] Premium-Währung (garantiert 10–20 Stück alle 3–6 Wellen) für:\n· die „Gefechtsvorbereitung“ nach dem Tippen auf „Neues Spiel“ — hier kaufst du Upgrades: Start-Feuerkraft / Verstärkte Panzerung / Bombenschacht / Münzmagnet (ab 30 Diamanten, steigend; bei jedem Spiel zurückgesetzt; auch „Neu starten“ führt hierher).\n· die Wiederbelebung deines Schiffs.\n\n[Münzen] Gibst du während des Spiels nur an der Versorgungsstation aus (siehe unten). Die Schwierigkeit beeinflusst deine Münzausbeute: Leicht -20 %, Schwer +30 %.</string>
     <string name="help_combo_title">🔥 Combo</string>
     <string name="help_combo_body">Schieß Gegner in Serie ab, um deine Combo und damit deinen Punktemultiplikator zu steigern:\n· 8er-Combo → x1.5\n· 20er-Combo → x2\n· 40er-Combo → x3\nNach 3 Sekunden ohne Abschuss oder wenn du getroffen wirst, ist die Combo weg.</string>
     <string name="help_enemies_title">👾 Gegnerübersicht</string>
@@ -247,4 +247,63 @@
     <string name="help_difficulty_body">Mit jeder Welle bekommen Gegner und Bosse etwas mehr LP, und ihre Schüsse werden schneller (bis zu einer Grenze). Setz Upgrades, Begleiter und Bomben klug ein, um weiter zu kommen.</string>
     <string name="help_save_title">💾 Fortschritt &amp; Spielstand</string>
     <string name="help_save_body">Zu Beginn jeder Welle wird automatisch gespeichert, ebenso bei „Speichern &amp; beenden“ im Pausenmenü und beim Wechsel in eine andere App.\nGibt es einen Spielstand, erscheint im Hauptmenü der Knopf „Fortsetzen“, mit dem du bei der gespeicherten Welle weiterspielst.\nIst das Spiel vorbei, wird der Spielstand gelöscht und dein Ergebnis kommt in die Bestenliste (Top 10).</string>
+    <!-- 闯关 -->
+    <string name="menu_levels">Kampagne</string>
+    <string name="menu_endless">Endlosmodus</string>
+    <string name="chapter_title">Kapitel %1$s · %2$s</string>
+    <string name="chapter1_name">Ausbruch</string>
+    <string name="chapter1_end">Hervorragend. Der Träger hat den Ring durchbrochen. Doch vor uns liegt das Gebiet des Herrn des Abgrunds. Ruh dich aus und warte auf meinen nächsten Befehl.</string>
+    <string name="chapter2_name">In den Abgrund</string>
+    <string name="chapter2_end">Stark gekämpft. Der Herr des Abgrunds ist versunken, der Weg ist frei. Doch auf dem Radar sind Schwärme von Rammjägern: die Vorhut des Höllenfürsten. Ruh dich aus, solange du kannst. Das Schwerste kommt noch.</string>
+    <string name="chapter_more">Weitere Kapitel sind in Arbeit</string>
+    <string name="level_locked">Erst %1$s schaffen</string>
+    <string name="level_brief">Kommandant</string>
+    <string name="level_list">Levelauswahl</string>
+    <string name="level_exit_hint">Wenn du gehst, beginnt dieses Level beim nächsten Mal von vorn. Gesammelte Münzen behältst du.</string>
+    <string name="level_victory">Sieg</string>
+    <string name="level_complete">Mission erfüllt</string>
+    <string name="level_failed">Mission gescheitert</string>
+    <string name="level_next">Nächstes Level</string>
+    <string name="hud_seconds">Noch %1$s s</string>
+    <string name="goal_clear">Besiege %1$s Gegnerwellen</string>
+    <string name="goal_survive">Halte %1$s Sekunden durch</string>
+    <string name="goal_boss">Besiege: %1$s</string>
+    <string name="star_clear">Mission erfüllen</string>
+    <string name="star_safe">Nie abgeschossen werden</string>
+    <string name="star_hp">Mindestens die Hälfte der LP übrig</string>
+    <string name="lv1_name">Start</string>
+    <string name="lv2_name">Verfolger</string>
+    <string name="lv3_name">Rückzug decken</string>
+    <string name="lv4_name">Schwere Formation</string>
+    <string name="lv7_name">Sturzflugstaffeln</string>
+    <string name="lv8_name">In der Zange</string>
+    <string name="lv9_name">Betankung</string>
+    <string name="lv10_name">Wächter des Abgrunds</string>
+    <string name="lv1_brief">Die Flotte ist zerstreut, nur deine Staffel kann noch starten. Räum zuerst die Späher rund um den Träger ab.</string>
+    <string name="lv2_brief">Sie haben uns entdeckt. Unter den Verfolgern sind mittlere Jäger, die gezielt auf dich feuern. Ich schicke dir Begleiter.</string>
+    <string name="lv3_brief">Die Transporter sind auf dem Weg zum Träger und brauchen noch etwas Zeit. Halte diesen Luftraum.</string>
+    <string name="lv4_brief">Schwere Jäger rücken an: dicke Panzerung, starkes Feuer. Weich erst dem Fächerschuss aus, dann schlag zurück.</string>
+    <string name="lv5_brief">%1$s jagt schon lange unsere Piloten. Schieß die Eskorte ab und zwing den Gegner, sich zu zeigen.</string>
+    <string name="lv6_brief">%1$s versperrt den einzigen Ausweg. Brich durch, dann kann die ganze Flotte entkommen. Vorsicht: Schwer beschädigt wird dieser Gegner noch wilder.</string>
+    <string name="lv7_brief">Unser Vorposten ist gefallen. Feindliche Staffeln stoßen zu viert von beiden Seiten herein, schlagen zu und verschwinden. Halt sie vom Träger fern.</string>
+    <string name="lv8_brief">Sie kennen unsere Route und drängen von links und rechts heran, während mittlere Jäger dich von vorn binden. Brich zuerst eine Seite auf.</string>
+    <string name="lv9_brief">Der Träger muss hier tanken, und im Stillstand ist er am verwundbarsten. Beschütze ihn, bis die Tanks voll sind.</string>
+    <string name="lv10_brief">Ab hier herrscht der Herr des Abgrunds. Seine Wächter sind schwere Maschinen, dazwischen schlängeln sich Staffeln hindurch. Bleib ruhig und schäl sie Schicht für Schicht ab.</string>
+    <string name="lv11_brief">Ihr Ass ist aufgetaucht: %1$s. Alle Staffeln hören auf sein Kommando. Hol ihn herunter, dann zerfällt der Verband.</string>
+    <string name="lv12_brief">Aus dem Abgrund steigt ein Gegner auf: %1$s. Ohne Sieg kommt die Flotte nicht weiter. Seine Tentakel weben Netze aus Kugeln. Warte auf eine Lücke, dann schlüpf hindurch.</string>
+    <string name="lv1_tip">Halte den Bildschirm an beliebiger Stelle gedrückt und ziehe, um zu fliegen. Gefeuert wird automatisch.</string>
+    <string name="lv2_tip">Sammle W für Begleiter und P für mehr Feuerkraft.</string>
+    <string name="lv3_tip">Sammle H für Reparaturen. Jeder Treffer kostet dich eine Stufe Feuerkraft.</string>
+    <string name="lv4_tip">Die Bombe unten links löscht alle Geschosse und trifft jeden Gegner schwer.</string>
+    <string name="lv5_tip">Lädt der Boss auf, erscheint eine Warnlinie. Weich sofort zur Seite aus: Sein Laser schießt dich mit einem Treffer ab.</string>
+    <string name="lv6_tip">Wenn du S hast, löst der Knopf unten rechts deine Fähigkeit aus. So lange bist du unverwundbar.</string>
+    <string name="lv7_tip">Die Staffeln ziehen im Bogen an dir vorbei. Warte nahe der Bildschirmmitte, dann triffst du mehrere auf einmal.</string>
+    <string name="lv8_tip">Sammle D ein, um einen Schild zu entfalten. 6 Sekunden lang hält er alle Kugeln ab, auch von deinen Begleitern.</string>
+    <string name="lv9_tip">Hier musst du nicht alles abschießen. Weich den Kugeln aus und halte durch, bis die Zeit um ist.</string>
+    <string name="lv10_tip">Nimm dir zuerst die großen Maschinen vor. Verpasste Staffeln sind egal, sie fliegen von selbst davon.</string>
+    <string name="lv11_tip">Manche Kugeln bleiben in der Luft stehen und stürzen sich dann einzeln auf dich. Bleib nicht stehen, zieh langsam zu einer Seite.</string>
+    <string name="lv12_tip">Ein Ring aus Kugeln hat immer eine Lücke. Such zuerst die Lücke, dann flieg hindurch.</string>
+    <string name="help_levels_title">🎯 Kampagne</string>
+    <string name="help_levels_body">Kämpf dich Level für Level zurück. Jedes geschaffte Level öffnet das nächste.\nJedes Level hat 3 Sterne: Mission erfüllen, nie abgeschossen werden und mindestens die Hälfte der LP übrig behalten. Du kannst sie auf mehrere Versuche verteilen, jeder neue Stern bringt 5 Diamanten.\nJedes Level beginnt mit Feuerstufe 1 und 3 Bomben, die Gefechtsvorbereitung zählt hier nicht. Bosse der Kampagne halten Bomben besser aus: Jede kostet sie etwa ein Viertel ihrer LP.\nDie Kampagne ändert nichts an deinem Spielstand im Endlosmodus. Verlässt du ein Level vorzeitig, beginnt es beim nächsten Mal von vorn.</string>
+    <!-- 闯关结束 -->
 </resources>

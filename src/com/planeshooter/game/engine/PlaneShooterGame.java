@@ -6,6 +6,7 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
+import com.planeshooter.game.Extras;
 import com.planeshooter.game.GameWorld;
 import com.planeshooter.game.Prefs;
 
@@ -20,9 +21,10 @@ public final class PlaneShooterGame extends ApplicationAdapter {
     private int appliedSafeTop = -1;
     private volatile long renderedFrames;
 
-    public PlaneShooterGame(Activity activity, Prefs.SaveData save, boolean startPaused) {
+    /** level 为闯关关卡序号,-1 表示无尽模式。 */
+    public PlaneShooterGame(Activity activity, Prefs.SaveData save, boolean startPaused, int level) {
         this.activity = activity;
-        world = new GameWorld(activity, save, startPaused);
+        world = Extras.get().newWorld(activity, save, startPaused, level);
     }
 
     @Override

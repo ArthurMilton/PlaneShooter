@@ -16,6 +16,9 @@ out/
 *.dex
 *.class
 
+# Stays on this computer
+local/
+
 # Android local files
 local.properties
 

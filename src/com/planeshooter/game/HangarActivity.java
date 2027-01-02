@@ -166,10 +166,11 @@ public class HangarActivity extends LocalizedActivity {
         int count = ships ? Ships.NAMES.length : Ships.WING_NAMES.length;
         int cols = ships ? SHIP_COLS : WING_COLS, owned = 0;
         LinearLayout row = null;
-        for (int i = 0; i < count; i++) {
-            if (i % cols == 0) grid.addView(row = UiUtil.box(this, LinearLayout.HORIZONTAL), UiUtil.rowLp(this, 7));
+        for (int k = 0; k < count; k++) {
+            int i = ships ? k : Ships.WING_ORDER[k];
+            if (k % cols == 0) grid.addView(row = UiUtil.box(this, LinearLayout.HORIZONTAL), UiUtil.rowLp(this, 7));
             if (owned(i)) owned++;
-            row.addView(thumb(i, i == idx, i == using), UiUtil.fillLp(this, i % cols == 0 ? 0 : 7));
+            row.addView(thumb(i, i == idx, i == using), UiUtil.fillLp(this, k % cols == 0 ? 0 : 7));
         }
         if (ships) {
             TextView total = UiUtil.makeText(this, t(R.string.owned_count, owned + "/" + count), 13, Art.SUB, true);
@@ -292,7 +293,7 @@ public class HangarActivity extends LocalizedActivity {
         public void draw(Canvas c) {
             float x = getBounds().exactCenterX(), y = getBounds().exactCenterY(), r = getBounds().height() * .48f;
             if (ship) UiUtil.art().ship(c, index, x, y, Math.min(r, getBounds().width() * .43f), false);
-            else UiUtil.art().wing(c, x, y + r * .1f, r * .85f, Ships.WING_COLORS[index]);
+            else UiUtil.art().wing(c, index, x, y + r * .06f, r * .9f);
         }
     }
 
@@ -307,7 +308,7 @@ public class HangarActivity extends LocalizedActivity {
 
         @Override
         public void draw(Canvas c) {
-            UiUtil.art().wing(c, getBounds().exactCenterX(), getBounds().exactCenterY(), r, color);
+            UiUtil.art().wingMark(c, getBounds().exactCenterX(), getBounds().exactCenterY(), r, color);
         }
     }
 
@@ -336,7 +337,10 @@ public class HangarActivity extends LocalizedActivity {
             float bottom = Math.min(w * .48f, 320 * u);
             art.deck(c, cx, 4 * u, h, bottom * .53f, bottom, u, t * 90 * u);
             if (ships) UiUtil.formation(c, art, ship, wing, cx, h * .5f, 150 * u, t);
-            else art.wing(c, cx, h * .5f, 100 * u, Ships.WING_COLORS[wing]);
+            else {
+                art.wingFlame(c, wing, cx, h * .5f, 110 * u, .5f + .5f * (float) Math.sin(t * 16));
+                art.wing(c, wing, cx, h * .5f, 110 * u);
+            }
             postInvalidateOnAnimation();
         }
     }

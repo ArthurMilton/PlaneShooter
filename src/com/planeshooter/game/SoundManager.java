@@ -100,7 +100,7 @@ public final class SoundManager {
                 tone(349, 349, 180, 0.32, false),
                 tone(294, 294, 180, 0.32, false),
                 tone(220, 110, 500, 0.34, false)));
-        ids[CLICK] = load(dir, "click", tone(1200, 900, 40, 0.22, true));
+        ids[CLICK] = load(dir, "click", tap());
         ids[WARNING] = load(dir, "warning", concat(
                 tone(700, 500, 160, 0.35, true),
                 silence(60),
@@ -196,6 +196,27 @@ public final class SoundManager {
             double env = 1.0 - t;                  // 线性衰减
             env *= Math.min(1.0, i / (SAMPLE_RATE * 0.003)); // 3ms 起音防爆音
             out[i] = (short) (s * env * vol * 32767);
+        }
+        return out;
+    }
+
+    /**
+     * 按钮声:清脆的一声“嗒”。用正弦波加一点泛音,而不是方波(方波的高频刺耳);
+     * 2.5ms 圆滑起音,音高从 1200Hz 滑到 840Hz,自然衰减到 0。
+     */
+    private static short[] tap() {
+        int n = SAMPLE_RATE * 75 / 1000;
+        short[] out = new short[n];
+        double phase = 0;
+        for (int i = 0; i < n; i++) {
+            double s = (double) i / SAMPLE_RATE, t = (double) i / n;
+            phase += 2 * Math.PI * (840 + 360 * Math.exp(-s / 0.009)) / SAMPLE_RATE;
+            double bright = Math.exp(-s / 0.008);      // 泛音只在开头出现,让起音清楚
+            double wave = Math.sin(phase) + bright * (0.35 * Math.sin(2 * phase) + 0.06 * Math.sin(3 * phase));
+            double env = Math.exp(-s / 0.015);
+            if (s < 0.0025) env *= 0.5 - 0.5 * Math.cos(Math.PI * s / 0.0025);
+            if (t > 0.8) env *= 0.5 + 0.5 * Math.cos(Math.PI * (t - 0.8) / 0.2);
+            out[i] = (short) (wave * env * 0.34 * 32767);
         }
         return out;
     }

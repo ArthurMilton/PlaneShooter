@@ -52,6 +52,10 @@ public final class Prefs {
     private static final String K_SV_WAVE = "sv_wave";
     private static final String K_SV_DIFF = "sv_difficulty";
 
+    // 闯关:每关已拿到的星星(位标志),以及选关页正在看的关卡
+    private static final String K_LEVEL_STARS = "levelStars_";
+    private static final String K_LEVEL_VIEW = "levelView";
+
     // 最高分(格式: score,wave,timeMillis;score,wave,timeMillis;...)
     private static final String K_SCORES = "highScores";
 
@@ -127,21 +131,21 @@ public final class Prefs {
     // ---------------- 金币与强化 ----------------
 
     public static long getCoins(Context c) {
-        return sp(c).getLong(K_COINS, 0);
+        return Extras.get().coins(c, sp(c).getLong(K_COINS, 0));
     }
 
     public static void addCoins(Context c, long delta) {
-        long v = getCoins(c) + delta;
+        long v = sp(c).getLong(K_COINS, 0) + delta;
         if (v < 0) v = 0;
         sp(c).edit().putLong(K_COINS, v).apply();
     }
 
     public static long getDiamonds(Context c) {
-        return sp(c).getLong(K_DIAMONDS, 0);
+        return Extras.get().diamonds(c, sp(c).getLong(K_DIAMONDS, 0));
     }
 
     public static void addDiamonds(Context c, long delta) {
-        long v = getDiamonds(c) + delta;
+        long v = sp(c).getLong(K_DIAMONDS, 0) + delta;
         if (v < 0) v = 0;
         sp(c).edit().putLong(K_DIAMONDS, v).apply();
     }
@@ -205,7 +209,7 @@ public final class Prefs {
     // ---------------- 机库 ----------------
 
     public static boolean isShipOwned(Context c, int idx) {
-        return idx == 0 || (sp(c).getInt(K_SHIPS_OWNED, 1) & (1 << idx)) != 0;
+        return Extras.get().open(c, idx == 0 || (sp(c).getInt(K_SHIPS_OWNED, 1) & (1 << idx)) != 0);
     }
 
     public static void ownShip(Context c, int idx) {
@@ -223,7 +227,7 @@ public final class Prefs {
     }
 
     public static boolean isWingOwned(Context c, int idx) {
-        return idx == 0 || (sp(c).getInt(K_WINGS_OWNED, 1) & (1 << idx)) != 0;
+        return Extras.get().open(c, idx == 0 || (sp(c).getInt(K_WINGS_OWNED, 1) & (1 << idx)) != 0);
     }
 
     public static void ownWing(Context c, int idx) {
@@ -331,6 +335,27 @@ public final class Prefs {
 
     public static void clearSave(Context c) {
         sp(c).edit().putBoolean(K_HAS_SAVE, false).apply();
+    }
+
+    // ---------------- 闯关 ----------------
+
+    public static int getLevelStars(Context c, int level) {
+        return sp(c).getInt(K_LEVEL_STARS + level, 0);
+    }
+
+    /** 记下这次拿到的星星(可分多次凑齐),返回其中第一次拿到的。 */
+    public static int addLevelStars(Context c, int level, int stars) {
+        int had = getLevelStars(c, level);
+        sp(c).edit().putInt(K_LEVEL_STARS + level, had | stars).apply();
+        return stars & ~had;
+    }
+
+    public static int getLevelView(Context c) {
+        return sp(c).getInt(K_LEVEL_VIEW, 0);
+    }
+
+    public static void setLevelView(Context c, int level) {
+        sp(c).edit().putInt(K_LEVEL_VIEW, level).apply();
     }
 
     // ---------------- 最高分 ----------------

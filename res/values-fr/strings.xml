@@ -71,12 +71,12 @@
     <string name="ship_annihilator">Annihilateur</string>
     <string name="ship_fortress">Bombardier forteresse</string>
     <string name="ship_falcon_desc">Tirs droits et obliques, équilibré</string>
-    <string name="ship_flame_desc">Canons multiples resserrés, cadence très élevée</string>
-    <string name="ship_thunder_desc">Canon électromagnétique lourd : peu de tirs, mais ils font mal (dégâts x2 par tir, non perforant)</string>
+    <string name="ship_flame_desc">Tirs en rafale qui ondulent de gauche à droite, cadence très élevée</string>
+    <string name="ship_thunder_desc">Canon électromagnétique lourd : rafales de trois tirs qui font mal (dégâts x2 par tir)</string>
     <string name="ship_phantom_desc">Large tir en éventail, idéal pour nettoyer l’écran</string>
     <string name="ship_flagship_desc">Large mur de tirs + tirs obliques sur les flancs</string>
-    <string name="ship_annihilator_desc">Canon à ondes qui transperce tous les ennemis (dégâts x2)</string>
-    <string name="ship_fortress_desc">Rangées de tirs lourds (dégâts x2) + salves de missiles guidés (4 au niveau de tir max), 4 emplacements d’ailiers</string>
+    <string name="ship_annihilator_desc">Arc de tirs lourds qui s’écarte en vol et transperce tous les ennemis (dégâts x2)</string>
+    <string name="ship_fortress_desc">Deux rangées décalées de tirs lourds + salves de missiles guidés (4 au niveau de tir max), 4 emplacements d’ailiers</string>
 
     <!-- 战机专属技能 -->
     <string name="skill_falcon">Traque verrouillée</string>
@@ -104,7 +104,7 @@
     <string name="wing_gun_desc">Tir droit, dégâts réguliers</string>
     <string name="wing_spread_desc">Tir triple en éventail, zone plus large</string>
     <string name="wing_missile_desc">Missiles guidés, verrouillage automatique</string>
-    <string name="wing_beam_desc">Laser de 1 s toutes les 4 s environ ; il bloque les tirs ennemis</string>
+    <string name="wing_beam_desc">Tire de longs rayons qui transpercent les ennemis et bloquent leurs tirs ; plus de puissance, tir plus rapide</string>
     <string name="wing_arc_desc">Éclair en chaîne qui frappe jusqu’à 3 ennemis</string>
     <string name="wing_piercer_desc">Canon lourd qui transperce tous les ennemis (dégâts x2)</string>
 
@@ -224,17 +224,17 @@
 
     <!-- 帮助 -->
     <string name="help_controls_title">🕹 Commandes</string>
-    <string name="help_controls_body" formatted="false">Faites glisser le doigt n’importe où sur l’écran pour piloter. Le vaisseau tire automatiquement.\n\nDeux modes de commande (modifiables à tout moment dans les paramètres ou le menu pause) :\n· Glissé relatif — le vaisseau reproduit les mouvements du doigt ; sensibilité réglable.\n· Suivre le doigt — le vaisseau reste juste au-dessus du doigt et va là où vous pointez.\n\nBouton bombe (en bas à gauche) : efface tous les tirs ennemis, inflige de lourds dégâts à tous les ennemis à l’écran et retire à un boss 60 à 75 % de ses PV max ! Il se recharge ensuite en 5 secondes (compte à rebours sur le bouton). Il est grisé pendant l’entrée d’un boss et sa transformation en phase 2. La puissance des bombes baisse légèrement au fil des vagues, mais vous pouvez l’augmenter sans limite avec « Puissance bombe » à la station de ravitaillement. Vous pouvez stocker autant de bombes que vous voulez.</string>
+    <string name="help_controls_body" formatted="false">Faites glisser le doigt n’importe où sur l’écran pour piloter. Le vaisseau tire automatiquement.\n\nDeux modes de commande (modifiables à tout moment dans les paramètres ou le menu pause) :\n· Glissé relatif — le vaisseau reproduit les mouvements du doigt ; sensibilité réglable.\n· Suivre le doigt — le vaisseau reste juste au-dessus du doigt et va là où vous pointez.\n\nBouton bombe (en bas à gauche) : efface tous les tirs ennemis, inflige de lourds dégâts à tous les ennemis à l’écran et retire à un boss 60 à 75 % de ses PV max ! Il se recharge ensuite en 15 secondes (compte à rebours sur le bouton). Il est grisé pendant l’entrée d’un boss et sa transformation en phase 2. La puissance des bombes baisse légèrement au fil des vagues, mais vous pouvez l’augmenter sans limite avec « Puissance bombe » à la station de ravitaillement. Vous pouvez stocker autant de bombes que vous voulez.</string>
     <string name="help_items_title">🎁 Objets</string>
-    <string name="help_items_body" formatted="false">"Les ennemis abattus peuvent lâcher des objets. Dès qu’un objet est à portée d’attraction, il vient forcément à vous :\n· P (bleu) — niveau de tir +1, 5 au maximum. Le niveau 3 débloque les missiles guidés, le niveau 5 les tire par deux.\n  Au niveau max, ramassez un autre P pour passer en Surrégime pendant 6 secondes : votre cadence de tir explose !\n· B (orange) — bombe +1.\n· W (cyan) — ailiers +2.\n· H (vert) — réparation d’urgence, rend 40 % des PV max (garanti toutes les 4 à 7 vagues).\n· D (bleu) — bouclier : dès le contact, il protège toute la formation (vaisseau + ailiers) pendant 6 secondes. Les tirs ennemis qui le touchent sont absorbés (garanti toutes les 2 à 3 vagues).\n· S (violet) — compétence (voir plus bas).\n· Diamant (gemme cyan) — monnaie rare (10 à 20 garantis toutes les 3 à 6 vagues), utilisée pour la préparation au combat et les résurrections.\n\nLes objets comme P/W/B/S/D rebondissent sur les bords de l’écran et ne disparaissent jamais. Les pièces qui sortent de l’écran sont perdues.\nChaque coup reçu vous coûte des PV et 1 niveau de tir, mais efface les tirs proches (2 secondes d’invincibilité)."</string>
+    <string name="help_items_body" formatted="false">"Les ennemis abattus peuvent lâcher des objets. Dès qu’un objet est à portée d’attraction, il vient forcément à vous :\n· P (bleu) — niveau de tir +1, 5 au maximum. Le niveau 3 débloque les missiles guidés, le niveau 5 les tire par deux.\n  Au niveau max, ramassez un autre P pour passer en Surrégime pendant 6 secondes : votre cadence de tir explose !\n· B (orange) — bombe +1.\n· W (cyan) — ailiers +2.\n· H (vert) — réparation d’urgence, rend 40 % des PV max (garanti toutes les 4 à 7 vagues).\n· D (bleu) — bouclier : dès le contact, il protège toute la formation (vaisseau + ailiers) pendant 6 secondes. Les tirs ennemis qui le touchent sont absorbés (garanti toutes les 2 à 3 vagues).\n· S (violet) — compétence (voir plus bas).\n· Diamant (gemme cyan) — monnaie rare (10 à 20 garantis toutes les 3 à 6 vagues), utilisée pour la préparation au combat et les résurrections.\n\nLes objets comme P/W/B/S/D rebondissent sur les bords de l’écran et ne disparaissent jamais. Les pièces qui sortent de l’écran sont perdues.\nEn mode infini, les objets se raréfient après la vague 15. P, H et S diminuent le plus et les objets garantis sont plus espacés : compte davantage sur le ravitaillement.\nChaque coup reçu vous coûte des PV et 1 niveau de tir, mais efface les tirs proches (2 secondes d’invincibilité)."</string>
     <string name="help_wingmen_title">✈️ Ailiers</string>
-    <string name="help_wingmen_body">Les ennemis abattus peuvent lâcher des objets W. Chacun donne +2 ailiers (réserve affichée en bas de l’écran).\nLes ailiers occupent automatiquement les emplacements du vaisseau (2 sur un vaisseau normal, 4 sur le Bombardier forteresse : un de chaque côté, plus un en haut à gauche et un en haut à droite).\n\nChaque ailier a ses propres PV, fixés par son type : les meilleurs types sont plus résistants. Aucune barre de PV n’est affichée. À zéro, l’ailier explose et il est retiré de la réserve ; un autre le remplace peu après s’il en reste. Si votre vaisseau est abattu, tous les ailiers en vol sont détruits et perdus avec lui !\n\nLes types d’ailiers s’achètent et se changent dans le Hangar : Canon (tir droit) / Dispersion (tir triple en éventail) / Missile (verrouillage automatique) / Laser (tire 1 seconde toutes les 4 secondes environ et bloque les tirs ennemis) / Électrique (éclair en chaîne, jusqu’à 3 ennemis) / Perforant (obus lourds qui transpercent tous les ennemis).\nLes tirs des ailiers gardent toujours leur propre couleur, quel que soit votre vaisseau.</string>
+    <string name="help_wingmen_body">Les ennemis abattus peuvent lâcher des objets W. Chacun donne +2 ailiers (réserve affichée en bas de l’écran).\nLes ailiers occupent automatiquement les emplacements du vaisseau (2 sur un vaisseau normal, 4 sur le Bombardier forteresse : un de chaque côté, plus un en haut à gauche et un en haut à droite).\n\nChaque ailier a ses propres PV, fixés par son type : les meilleurs types sont plus résistants. Aucune barre de PV n’est affichée. À zéro, l’ailier explose et il est retiré de la réserve ; un autre le remplace peu après s’il en reste. Si votre vaisseau est abattu, tous les ailiers en vol sont détruits et perdus avec lui !\n\nLes types d’ailiers s’achètent et se changent dans le Hangar : Canon (tir droit) / Dispersion (tir triple en éventail) / Missile (verrouillage automatique) / Laser (longs rayons qui transpercent les ennemis et bloquent leurs tirs, plus rapides avec plus de puissance de feu) / Électrique (éclair en chaîne, jusqu’à 3 ennemis) / Perforant (obus lourds qui transpercent tous les ennemis).\nLes tirs des ailiers gardent toujours leur propre couleur, quel que soit votre vaisseau.</string>
     <string name="help_hangar_title">🛩 Hangar</string>
-    <string name="help_hangar_body">7 vaisseaux sont disponibles (les 4 premiers en pièces, les 3 derniers en diamants). Plus un vaisseau est cher, plus il est puissant (les PV max varient aussi), et chacun a son propre type de tir :\n· Faucon (de départ) — tirs droits et obliques, équilibré.\n· Flamme écarlate — canons multiples resserrés, cadence très élevée.\n· Tonnerre — canon électromagnétique lourd : peu de tirs, mais ils font mal (dégâts x2 par tir, non perforant).\n· Fantôme — large tir en éventail, idéal pour nettoyer l’écran.\n· Amiral galactique — large mur de tirs + tirs obliques sur les flancs.\n· Bombardier forteresse — rangées de tirs lourds (dégâts x2) + salves de missiles guidés (4 au niveau de tir max), 4 emplacements d’ailiers.\n· Annihilateur — canon à ondes qui transperce tous les ennemis (dégâts x2).\nLe changement de vaisseau ou d’ailiers prend effet en nouvelle partie ou à la station de ravitaillement. En changeant de vaisseau, vous gardez le même pourcentage de PV. Si vous continuez une partie, vous retrouvez les PV que vous aviez en quittant.</string>
+    <string name="help_hangar_body">7 vaisseaux sont disponibles (les 4 premiers en pièces, les 3 derniers en diamants). Plus un vaisseau est cher, plus il est puissant (les PV max varient aussi), et chacun a son propre type de tir :\n· Faucon (de départ) — tirs droits et obliques, équilibré.\n· Flamme écarlate — tirs en rafale qui ondulent de gauche à droite, cadence très élevée.\n· Tonnerre — canon électromagnétique lourd : rafales de trois tirs qui font mal (dégâts x2 par tir).\n· Fantôme — large tir en éventail, idéal pour nettoyer l’écran.\n· Amiral galactique — large mur de tirs + tirs obliques sur les flancs.\n· Bombardier forteresse — deux rangées décalées de tirs lourds + salves de missiles guidés (4 au niveau de tir max), 4 emplacements d’ailiers.\n· Annihilateur — arc de tirs lourds qui s’écarte en vol et transperce tous les ennemis (dégâts x2).\nLe changement de vaisseau ou d’ailiers prend effet en nouvelle partie ou à la station de ravitaillement. En changeant de vaisseau, vous gardez le même pourcentage de PV. Si vous continuez une partie, vous retrouvez les PV que vous aviez en quittant.</string>
     <string name="help_life_title">❤️ PV et résurrection</string>
     <string name="help_life_body" formatted="false">Votre vaisseau a des PV (la base dépend du vaisseau ; « Blindage renforcé » augmente le maximum) :\n· Tirs des ennemis normaux : 10 à 25 % des PV max.\n· Tirs de boss : 20 à 50 % des PV max.\n· Laser perforant de boss (attaque ultime) : au moindre contact, vous perdez tous vos PV !\n· Collision avec un ennemi : environ 20 à 30 % (50 % pour un boss ; les épaves en train d’exploser sont inoffensives).\nCes chiffres valent pour le vaisseau de départ avec 100 PV. Plus vos PV max sont élevés, plus la part perdue est faible : le blindage au maximum vous rend environ 20 % plus résistant, le meilleur vaisseau environ 40 %.\n\nQuand votre vaisseau est abattu, il explose pendant environ 1,5 seconde, puis l’écran de résurrection apparaît une fois la fumée dissipée. Vous pouvez revivre contre des diamants, 4 fois par partie au maximum, pour un coût croissant : 20 → 40 → 80 → 160 diamants. Vous revenez avec tous vos PV et 3 secondes d’invincibilité. Vous pouvez aussi abandonner et passer directement au bilan. Le nombre de résurrections utilisées est sauvegardé avec la partie. Si vous quittez sur l’écran de résurrection, vous y reviendrez en continuant la partie.</string>
     <string name="help_money_title">💰 Pièces, diamants et améliorations</string>
-    <string name="help_money_body" formatted="false">Les ennemis abattus lâchent trois sortes de pièces : bronze = 1 (toujours) / argent = 10 (50 %) / or = 100 (30 %). Les boss lâchent toujours beaucoup de pièces. Toute pièce à portée de l’aimant est forcément ramassée.\n\n[Diamants] Monnaie rare (10 à 20 garantis toutes les 3 à 6 vagues), qui sert à :\n· la « Préparation au combat », après avoir touché « Nouvelle partie » — achetez des améliorations : Puissance initiale / Blindage renforcé / Soute à bombes / Aimant à pièces (à partir de 30 diamants, prix croissant ; remises à zéro à chaque partie ; « Recommencer » vous ramène aussi ici).\n· ressusciter votre vaisseau.\n\n[Pièces] Elles se dépensent pendant la partie, uniquement à la station de ravitaillement (voir plus bas). La difficulté modifie vos gains de pièces : Facile -20 %, Difficile +30 %.</string>
+    <string name="help_money_body" formatted="false">Les ennemis abattus lâchent trois sortes de pièces : bronze = 1 (toujours) / argent = 10 (50 %) / or = 100 (30 %). Les boss vaincus ne lâchent rien. Toute pièce à portée de l’aimant est forcément ramassée.\n\n[Diamants] Monnaie rare (10 à 20 garantis toutes les 3 à 6 vagues), qui sert à :\n· la « Préparation au combat », après avoir touché « Nouvelle partie » — achetez des améliorations : Puissance initiale / Blindage renforcé / Soute à bombes / Aimant à pièces (à partir de 30 diamants, prix croissant ; remises à zéro à chaque partie ; « Recommencer » vous ramène aussi ici).\n· ressusciter votre vaisseau.\n\n[Pièces] Elles se dépensent pendant la partie, uniquement à la station de ravitaillement (voir plus bas). La difficulté modifie vos gains de pièces : Facile -20 %, Difficile +30 %.</string>
     <string name="help_combo_title">🔥 Combo</string>
     <string name="help_combo_body">Abattez des ennemis à la suite pour monter votre combo et multiplier votre score :\n· combo de 8 → x1.5\n· combo de 20 → x2\n· combo de 40 → x3\nLe combo retombe à zéro après 3 secondes sans abattre d’ennemi ou si vous êtes touché.</string>
     <string name="help_enemies_title">👾 Guide des ennemis</string>
@@ -247,4 +247,63 @@
     <string name="help_difficulty_body">À chaque vague, les ennemis et les boss gagnent un peu de PV et leurs tirs accélèrent (jusqu’à une limite). Utilisez bien vos améliorations, vos ailiers et vos bombes pour aller plus loin.</string>
     <string name="help_save_title">💾 Progression et sauvegarde</string>
     <string name="help_save_body">La partie est sauvegardée automatiquement au début de chaque vague, mais aussi quand vous choisissez « Sauver et quitter » dans le menu pause ou que vous passez à une autre appli.\nS’il existe une sauvegarde, le menu principal affiche un bouton « Continuer » qui reprend à la vague sauvegardée.\nÀ la fin de la partie, la sauvegarde est supprimée et votre score rejoint les meilleurs scores (top 10).</string>
+    <!-- 闯关 -->
+    <string name="menu_levels">Campagne</string>
+    <string name="menu_endless">Mode infini</string>
+    <string name="chapter_title">Chapitre %1$s · %2$s</string>
+    <string name="chapter1_name">La percée</string>
+    <string name="chapter1_end">Excellent travail. Le porte-avions a franchi l’encerclement. Mais devant nous s’étend l’espace du Seigneur des abysses. Repose-toi et attends mon prochain ordre.</string>
+    <string name="chapter2_name">L’abysse</string>
+    <string name="chapter2_end">Beau combat. Le Seigneur des abysses a sombré et la route est libre. Mais le radar montre des nuées de kamikazes : l’avant-garde du Roi démon infernal. Repose-toi tant que tu peux, le plus dur reste à venir.</string>
+    <string name="chapter_more">D’autres chapitres arrivent</string>
+    <string name="level_locked">Termine d’abord %1$s</string>
+    <string name="level_brief">Commandant</string>
+    <string name="level_list">Choix du niveau</string>
+    <string name="level_exit_hint">Si tu pars, ce niveau reprendra du début. Tu gardes les pièces ramassées.</string>
+    <string name="level_victory">Victoire</string>
+    <string name="level_complete">Mission accomplie</string>
+    <string name="level_failed">Mission échouée</string>
+    <string name="level_next">Niveau suivant</string>
+    <string name="hud_seconds">Encore %1$s s</string>
+    <string name="goal_clear">Repousse %1$s vagues d’ennemis</string>
+    <string name="goal_survive">Tiens %1$s secondes</string>
+    <string name="goal_boss">Bats %1$s</string>
+    <string name="star_clear">Accomplir la mission</string>
+    <string name="star_safe">Ne jamais être abattu</string>
+    <string name="star_hp">Garder au moins la moitié des PV</string>
+    <string name="lv1_name">Décollage</string>
+    <string name="lv2_name">Poursuivants</string>
+    <string name="lv3_name">Couvrir la retraite</string>
+    <string name="lv4_name">Formation lourde</string>
+    <string name="lv7_name">Escadrilles en piqué</string>
+    <string name="lv8_name">En tenaille</string>
+    <string name="lv9_name">Ravitaillement</string>
+    <string name="lv10_name">Gardes de l’abysse</string>
+    <string name="lv1_brief">La flotte est dispersée et ton escadron est le seul à pouvoir décoller. Commence par éliminer les éclaireurs autour du porte-avions.</string>
+    <string name="lv2_brief">Ils nous ont repérés. Parmi eux, des chasseurs moyens qui te visent directement. Je t’envoie des ailiers.</string>
+    <string name="lv3_brief">Les transports rejoignent le porte-avions, il leur faut encore un peu de temps. Tiens cet espace aérien.</string>
+    <string name="lv4_brief">Des chasseurs lourds approchent : blindage épais, puissance de feu redoutable. Esquive d’abord leurs tirs en éventail, puis riposte.</string>
+    <string name="lv5_brief">%1$s traque nos pilotes depuis le début. Abats son escorte et force-le à se montrer.</string>
+    <string name="lv6_brief">%1$s bloque la seule issue. Perce ses défenses et toute la flotte pourra s’échapper. Attention : gravement touché, il devient enragé.</string>
+    <string name="lv7_brief">Notre avant-poste est tombé. Leurs escadrilles surgissent des deux côtés, quatre par quatre, frappent et repartent. Ne les laisse pas approcher du porte-avions.</string>
+    <string name="lv8_brief">Ils ont deviné notre route et nous pressent à gauche et à droite, pendant que des chasseurs moyens te bloquent de face. Ouvre d’abord une brèche d’un côté.</string>
+    <string name="lv9_brief">Le porte-avions doit se ravitailler ici, et à l’arrêt il est vulnérable. Protège-le jusqu’à ce que les réservoirs soient pleins.</string>
+    <string name="lv10_brief">Au-delà, c’est le domaine du Seigneur des abysses. Ses gardes sont des appareils lourds, et des escadrilles se faufilent entre eux. Reste calme et élimine-les couche par couche.</string>
+    <string name="lv11_brief">Leur as est apparu : %1$s. Toutes les escadrilles lui obéissent. Abats-le et elles se disperseront.</string>
+    <string name="lv12_brief">%1$s est remonté de l’abysse. Sans victoire, la flotte n’ira pas plus loin. Ses tentacules tissent des toiles de balles : attends une ouverture, puis passe.</string>
+    <string name="lv1_tip">Garde le doigt appuyé n’importe où et fais-le glisser pour voler. Le tir est automatique.</string>
+    <string name="lv2_tip">Ramasse W pour appeler des ailiers et P pour plus de puissance de feu.</string>
+    <string name="lv3_tip">Ramasse H pour réparer. Chaque coup reçu te coûte un niveau de puissance de feu.</string>
+    <string name="lv4_tip">La bombe en bas à gauche efface tous les tirs et blesse gravement tous les ennemis.</string>
+    <string name="lv5_tip">Quand le boss se charge, une ligne d’alerte apparaît. Écarte-toi aussitôt : son laser t’abat en un seul coup.</string>
+    <string name="lv6_tip">Après avoir ramassé S, touche le bouton en bas à droite pour lancer ta compétence. Tu es alors invincible.</string>
+    <string name="lv7_tip">Les escadrilles passent devant toi en arc de cercle. Attends-les vers le milieu de l’écran et tu en toucheras plusieurs à la fois.</string>
+    <string name="lv8_tip">Ramasse D pour déployer un bouclier. Pendant 6 secondes, il arrête toutes les balles et protège aussi tes ailiers.</string>
+    <string name="lv9_tip">Ici, inutile de tout abattre. Esquive les balles et tiens jusqu’à la fin du temps.</string>
+    <string name="lv10_tip">Vise d’abord les gros appareils. Tant pis pour les escadrilles manquées : elles repartent d’elles-mêmes.</string>
+    <string name="lv11_tip">Certaines balles s’arrêtent en l’air, puis plongent sur toi une par une. Ne reste pas immobile, glisse doucement d’un côté.</string>
+    <string name="lv12_tip">Un anneau de balles laisse toujours un passage. Repère-le d’abord, puis traverse.</string>
+    <string name="help_levels_title">🎯 Campagne</string>
+    <string name="help_levels_body">Reprends le terrain niveau après niveau. Chaque niveau terminé ouvre le suivant.\nChaque niveau compte 3 étoiles : accomplir la mission, ne jamais être abattu et garder au moins la moitié des PV. Tu peux les gagner en plusieurs essais, et chaque nouvelle étoile rapporte 5 diamants.\nChaque niveau commence au niveau de tir 1 avec 3 bombes ; la préparation au combat ne compte pas ici. Les boss de la campagne résistent mieux aux bombes : chacune leur retire environ un quart de leurs PV.\nLa campagne ne touche pas à ta sauvegarde du mode infini. Un niveau quitté en cours de route reprend du début.</string>
+    <!-- 闯关结束 -->
 </resources>

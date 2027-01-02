@@ -71,12 +71,12 @@
     <string name="ship_annihilator">Annihilator</string>
     <string name="ship_fortress">Fortress Bomber</string>
     <string name="ship_falcon_desc">Balanced straight and angled shots</string>
-    <string name="ship_flame_desc">Tight multi-barrel guns with a very high fire rate</string>
-    <string name="ship_thunder_desc">Heavy railgun: few shots, hard hits (x2 damage per shot, no piercing)</string>
+    <string name="ship_flame_desc">Rapid streams of bullets that weave left and right</string>
+    <string name="ship_thunder_desc">Heavy railgun: three-round bursts that hit hard (x2 damage per shot)</string>
     <string name="ship_phantom_desc">Wide fan spread, perfect for clearing crowds</string>
     <string name="ship_flagship_desc">Broad wall of bullets plus angled side shots</string>
-    <string name="ship_annihilator_desc">Wave cannon that pierces every enemy (x2 damage)</string>
-    <string name="ship_fortress_desc">Heavy rows of bullets (x2 damage) + multiple homing missiles (4 at max fire level), 4 wingman slots</string>
+    <string name="ship_annihilator_desc">Arc of heavy shots that spreads out and pierces every enemy (x2 damage)</string>
+    <string name="ship_fortress_desc">Staggered double rows of heavy shots + multiple homing missiles (4 at max fire level), 4 wingman slots</string>
 
     <!-- 战机专属技能 -->
     <string name="skill_falcon">Lock-On Hunt</string>
@@ -104,7 +104,7 @@
     <string name="wing_gun_desc">Straight-firing gun, steady damage</string>
     <string name="wing_spread_desc">Three-way spread, wider coverage</string>
     <string name="wing_missile_desc">Homing missiles that lock on automatically</string>
-    <string name="wing_beam_desc">Fires a 1 s laser about every 4 s; the laser blocks enemy bullets</string>
+    <string name="wing_beam_desc">Fires long beams that pierce enemies and block bullets; more firepower, faster firing</string>
     <string name="wing_arc_desc">Chain lightning that jumps to up to 3 enemies</string>
     <string name="wing_piercer_desc">Heavy cannon that pierces every enemy (x2 damage)</string>
 
@@ -224,17 +224,17 @@
 
     <!-- 帮助 -->
     <string name="help_controls_title">🕹 Controls</string>
-    <string name="help_controls_body" formatted="false">Drag anywhere on the screen to fly. Your ship fires automatically.\n\nTwo control modes (switch any time in Settings or the pause menu):\n· Relative drag — the ship copies your finger\'s movement; sensitivity is adjustable.\n· Follow finger — the ship stays just above your finger and goes wherever you point.\n\nBomb button (bottom left): clears all enemy bullets, heavily damages every enemy on screen and deals 60%~75% of a boss\'s max HP! Then it has a 5 second cooldown (counted down on the button). It is greyed out while a boss is entering or transforming. Bomb power drops slightly as waves go by, but you can raise it without limit with \"Bomb power\" at the supply station. There is no limit to how many bombs you can carry.</string>
+    <string name="help_controls_body" formatted="false">Drag anywhere on the screen to fly. Your ship fires automatically.\n\nTwo control modes (switch any time in Settings or the pause menu):\n· Relative drag — the ship copies your finger\'s movement; sensitivity is adjustable.\n· Follow finger — the ship stays just above your finger and goes wherever you point.\n\nBomb button (bottom left): clears all enemy bullets, heavily damages every enemy on screen and deals 60%~75% of a boss\'s max HP! Then it has a 15 second cooldown (counted down on the button). It is greyed out while a boss is entering or transforming. Bomb power drops slightly as waves go by, but you can raise it without limit with \"Bomb power\" at the supply station. There is no limit to how many bombs you can carry.</string>
     <string name="help_items_title">🎁 Items</string>
-    <string name="help_items_body" formatted="false">"Enemies you shoot down may drop items. Once an item is within pickup range it always flies to you:\n· P (blue) — fire level up, max level 5. Level 3 unlocks homing missiles, level 5 fires them in pairs.\n  Pick up another P at max level to go into Overdrive for 6 seconds with a huge fire rate boost!\n· B (orange) — bomb +1.\n· W (cyan) — wingmen +2.\n· H (green) — emergency repair, restores 40% of max HP (guaranteed drop every 4~7 waves).\n· D (blue) — shield: instantly covers the whole formation (ship + wingmen) for 6 seconds. Enemy bullets that touch it are absorbed (guaranteed drop every 2~3 waves).\n· S (purple) — skill (see below).\n· Diamond (cyan gem) — premium currency (10~20 guaranteed every 3~6 waves, used for pre-battle setup and revives).\n\nItems such as P/W/B/S/D bounce off the screen edges and never disappear. Coins are lost if they fall off the screen.\nEvery hit you take costs HP, lowers your fire level by 1 and clears nearby bullets (2 seconds of invincibility)."</string>
+    <string name="help_items_body" formatted="false">"Enemies you shoot down may drop items. Once an item is within pickup range it always flies to you:\n· P (blue) — fire level up, max level 5. Level 3 unlocks homing missiles, level 5 fires them in pairs.\n  Pick up another P at max level to go into Overdrive for 6 seconds with a huge fire rate boost!\n· B (orange) — bomb +1.\n· W (cyan) — wingmen +2.\n· H (green) — emergency repair, restores 40% of max HP (guaranteed drop every 4~7 waves).\n· D (blue) — shield: instantly covers the whole formation (ship + wingmen) for 6 seconds. Enemy bullets that touch it are absorbed (guaranteed drop every 2~3 waves).\n· S (purple) — skill (see below).\n· Diamond (cyan gem) — premium currency (10~20 guaranteed every 3~6 waves, used for pre-battle setup and revives).\n\nItems such as P/W/B/S/D bounce off the screen edges and never disappear. Coins are lost if they fall off the screen.\nIn Endless Mode, items become rarer after wave 15. P, H and S drop off the most and guaranteed drops come less often, so rely more on the Supply Station.\nEvery hit you take costs HP, lowers your fire level by 1 and clears nearby bullets (2 seconds of invincibility)."</string>
     <string name="help_wingmen_title">✈️ Wingmen</string>
-    <string name="help_wingmen_body">Enemies may drop W items. Each one gives you +2 wingmen (your stock is shown at the bottom of the screen).\nWingmen fill your ship\'s wingman slots automatically (2 on normal ships, 4 on the Fortress Bomber: one on each side plus upper left and upper right).\n\nEach wingman has its own fixed HP that depends on its type; better types are tougher. There is no HP bar. At zero it explodes and is removed from your stock, and a replacement arrives shortly from the remaining stock. If your ship goes down, every wingman on the field is lost with it!\n\nBuy and switch wingman types in the Hangar: Gun (straight shots) / Spread (three-way) / Missile (auto lock-on) / Beam (fires for 1 second about every 4 seconds and blocks enemy bullets) / Arc (chain lightning, up to 3 enemies) / Piercer (heavy shots that pierce every enemy).\nWingman bullets always keep the wingman\'s own color, whatever ship you fly.</string>
+    <string name="help_wingmen_body">Enemies may drop W items. Each one gives you +2 wingmen (your stock is shown at the bottom of the screen).\nWingmen fill your ship\'s wingman slots automatically (2 on normal ships, 4 on the Fortress Bomber: one on each side plus upper left and upper right).\n\nEach wingman has its own fixed HP that depends on its type; better types are tougher. There is no HP bar. At zero it explodes and is removed from your stock, and a replacement arrives shortly from the remaining stock. If your ship goes down, every wingman on the field is lost with it!\n\nBuy and switch wingman types in the Hangar: Gun (straight shots) / Spread (three-way) / Missile (auto lock-on) / Beam (fires long beams that pierce enemies and block bullets; higher firepower means faster firing) / Arc (chain lightning, up to 3 enemies) / Piercer (heavy shots that pierce every enemy).\nWingman bullets always keep the wingman\'s own color, whatever ship you fly.</string>
     <string name="help_hangar_title">🛩 Hangar</string>
-    <string name="help_hangar_body">There are 7 ships to buy (the first 4 cost coins, the last 3 cost diamonds). The pricier the ship, the stronger it is (max HP differs too), and each has its own shot pattern:\n· Falcon (starter) — balanced straight and angled shots.\n· Red Flame — tight multi-barrel guns with a very high fire rate.\n· Thunder — heavy railgun: few shots, hard hits (x2 damage per shot, no piercing).\n· Phantom — wide fan spread, perfect for clearing crowds.\n· Galaxy Flagship — broad wall of bullets plus angled side shots.\n· Fortress Bomber — heavy rows of bullets (x2 damage) + multiple homing missiles (4 at max fire level), 4 wingman slots.\n· Annihilator — wave cannon that pierces every enemy (x2 damage).\nShip and wingman changes take effect in a new game or at a supply station. When you change ships, your HP keeps the same percentage. Continuing a saved run restores the HP you had when you left.</string>
+    <string name="help_hangar_body">There are 7 ships to buy (the first 4 cost coins, the last 3 cost diamonds). The pricier the ship, the stronger it is (max HP differs too), and each has its own shot pattern:\n· Falcon (starter) — balanced straight and angled shots.\n· Red Flame — rapid streams of bullets that weave left and right.\n· Thunder — heavy railgun: three-round bursts that hit hard (x2 damage per shot).\n· Phantom — wide fan spread, perfect for clearing crowds.\n· Galaxy Flagship — broad wall of bullets plus angled side shots.\n· Fortress Bomber — staggered double rows of heavy shots + multiple homing missiles (4 at max fire level), 4 wingman slots.\n· Annihilator — arc of heavy shots that spreads out and pierces every enemy (x2 damage).\nShip and wingman changes take effect in a new game or at a supply station. When you change ships, your HP keeps the same percentage. Continuing a saved run restores the HP you had when you left.</string>
     <string name="help_life_title">❤️ HP &amp; Revives</string>
     <string name="help_life_body" formatted="false">Your ship has HP (the base value depends on the ship; Reinforced Armor raises the maximum):\n· Normal enemy bullets: 10%~25% of max HP.\n· Boss bullets: 20%~50% of max HP.\n· Boss piercing laser (ultimate attack): one touch takes all your HP!\n· Ramming an enemy: about 20%~30% (50% for a boss; exploding wreckage is harmless).\nThese figures are for the starting ship with 100 HP. The higher your max HP, the smaller the share you actually lose: full armor makes you about 20% tougher, the strongest ship about 40% tougher.\n\nWhen your ship is shot down, an explosion plays for about 1.5 seconds and then the revive screen appears. You can pay diamonds to revive, up to 4 times per run, at a rising cost of 20 → 40 → 80 → 160 diamonds. You come back with full HP and 3 seconds of invincibility. Or give up and go straight to the results. The number of revives used is saved with your run. If you quit on the revive screen, continuing brings you back to it.</string>
     <string name="help_money_title">💰 Coins, Diamonds &amp; Upgrades</string>
-    <string name="help_money_body" formatted="false">Enemies drop three kinds of coins: bronze = 1 (always) / silver = 10 (50%) / gold = 100 (30%). Bosses always drop a lot of coins. Coins that come within magnet range are always collected.\n\n[Diamonds] Premium currency (10~20 guaranteed every 3~6 waves), used for:\n· Pre-Battle Setup after tapping \"New Game\" — buy upgrades: Starting Firepower / Reinforced Armor / Bomb Rack / Coin Magnet (from 30 diamonds, rising; reset every run; \"Restart\" also brings you back here).\n· Reviving your ship.\n\n[Coins] Spent during a run at supply stations (see below). Difficulty changes how many coins you earn: Easy -20%, Hard +30%.</string>
+    <string name="help_money_body" formatted="false">Enemies drop three kinds of coins: bronze = 1 (always) / silver = 10 (50%) / gold = 100 (30%). Bosses drop nothing when they die. Coins that come within magnet range are always collected.\n\n[Diamonds] Premium currency (10~20 guaranteed every 3~6 waves), used for:\n· Pre-Battle Setup after tapping \"New Game\" — buy upgrades: Starting Firepower / Reinforced Armor / Bomb Rack / Coin Magnet (from 30 diamonds, rising; reset every run; \"Restart\" also brings you back here).\n· Reviving your ship.\n\n[Coins] Spent during a run at supply stations (see below). Difficulty changes how many coins you earn: Easy -20%, Hard +30%.</string>
     <string name="help_combo_title">🔥 Combo</string>
     <string name="help_combo_body">Shoot down enemies in a row to build a combo and raise your score multiplier:\n· 8 combo → x1.5\n· 20 combo → x2\n· 40 combo → x3\nThe combo resets if you go 3 seconds without a kill or get hit.</string>
     <string name="help_enemies_title">👾 Enemy Guide</string>
@@ -247,4 +247,63 @@
     <string name="help_difficulty_body">With every wave, enemies and bosses gain a little more HP and their bullets get faster (up to a limit). Use upgrades, wingmen and bombs wisely to go further.</string>
     <string name="help_save_title">💾 Progress &amp; Saves</string>
     <string name="help_save_body">The game saves automatically at the start of every wave, and also when you choose \"Save &amp; Exit\" in the pause menu or switch to another app.\nWhen there is a saved run, the main menu shows a \"Continue\" button that picks up from the saved wave.\nWhen a run is over its save is deleted and your score goes onto the high score list (top 10).</string>
+    <!-- 闯关 -->
+    <string name="menu_levels">Campaign</string>
+    <string name="menu_endless">Endless Mode</string>
+    <string name="chapter_title">Chapter %1$s · %2$s</string>
+    <string name="chapter1_name">Breakout</string>
+    <string name="chapter1_end">Outstanding. The carrier has broken through the ring. But the space ahead belongs to the Abyss Lord. Get some rest and wait for my next order.</string>
+    <string name="chapter2_name">Into the Abyss</string>
+    <string name="chapter2_end">Well fought. The Abyss Lord has sunk and the route is open. But the radar shows swarms of kamikaze fighters: the vanguard of the Inferno King. Rest while you can. The hard fights are still ahead.</string>
+    <string name="chapter_more">More chapters are on the way</string>
+    <string name="level_locked">Clear %1$s first</string>
+    <string name="level_brief">Commander</string>
+    <string name="level_list">Level select</string>
+    <string name="level_exit_hint">Leaving restarts this level next time. You keep the coins you picked up.</string>
+    <string name="level_victory">Victory</string>
+    <string name="level_complete">Mission Complete</string>
+    <string name="level_failed">Mission Failed</string>
+    <string name="level_next">Next level</string>
+    <string name="hud_seconds">%1$s s left</string>
+    <string name="goal_clear">Defeat %1$s waves of enemies</string>
+    <string name="goal_survive">Hold out for %1$s seconds</string>
+    <string name="goal_boss">Defeat %1$s</string>
+    <string name="star_clear">Complete the mission</string>
+    <string name="star_safe">Never get shot down</string>
+    <string name="star_hp">Finish with at least half your HP</string>
+    <string name="lv1_name">Takeoff</string>
+    <string name="lv2_name">Pursuers</string>
+    <string name="lv3_name">Cover the Retreat</string>
+    <string name="lv4_name">Heavy Formation</string>
+    <string name="lv7_name">Dive Squadrons</string>
+    <string name="lv8_name">Pincer Attack</string>
+    <string name="lv9_name">Refueling</string>
+    <string name="lv10_name">Abyss Guards</string>
+    <string name="lv1_brief">The fleet is scattered, and yours is the only squadron still able to take off. Clear out the scouts around the carrier first.</string>
+    <string name="lv2_brief">They have found us. The pursuers include medium fighters that aim straight at you. I am sending wingmen to join you.</string>
+    <string name="lv3_brief">The transports are heading for the carrier and need a little time. Hold this airspace.</string>
+    <string name="lv4_brief">Heavy fighters are closing in, with thick armor and fierce fire. Dodge the fan of shots first, then hit back hard.</string>
+    <string name="lv5_brief">%1$s has been hunting our pilots all along. Shoot down its escorts and force it to show itself.</string>
+    <string name="lv6_brief">%1$s is blocking the only way out. Break through it and the whole fleet can escape. Careful: once badly damaged, it goes berserk.</string>
+    <string name="lv7_brief">Our outpost is gone. Enemy dive squadrons sweep in from both sides, four at a time, strike and leave. Keep them away from the carrier.</string>
+    <string name="lv8_brief">They have worked out our route and are closing in from left and right, while medium fighters pin you down from the front. Tear open one side first.</string>
+    <string name="lv9_brief">The carrier has to refuel here, and it is most vulnerable while it stands still. Protect it until the tanks are full.</string>
+    <string name="lv10_brief">The Abyss Lord rules everything beyond this point. Its guards are heavy gunships, with squadrons weaving between them. Stay calm and peel them away layer by layer.</string>
+    <string name="lv11_brief">Their ace has shown up: %1$s. Every dive squadron follows its orders. Take it down and they will fall apart.</string>
+    <string name="lv12_brief">%1$s has risen from the abyss. Defeat it, or the fleet goes no further. Its tentacles weave webs of bullets. Wait for an opening, then slip through.</string>
+    <string name="lv1_tip">Hold and drag anywhere on the screen to fly. Your ship fires on its own.</string>
+    <string name="lv2_tip">Pick up W to call in wingmen, and P for more firepower.</string>
+    <string name="lv3_tip">Pick up H for repairs. Every hit you take costs one level of firepower.</string>
+    <string name="lv4_tip">The bomb at the bottom left clears all bullets and heavily damages every enemy.</string>
+    <string name="lv5_tip">When the boss charges up, a warning line appears. Move aside at once: its laser shoots you down in one hit.</string>
+    <string name="lv6_tip">After picking up S, tap the button at the bottom right to use your skill. You are invincible while it lasts.</string>
+    <string name="lv7_tip">Dive squadrons sweep past you in an arc. Wait near the middle of the screen and you can hit several at once.</string>
+    <string name="lv8_tip">Pick up D to raise a shield. For 6 seconds it blocks every bullet, for your wingmen too.</string>
+    <string name="lv9_tip">You do not have to shoot everything down here. Dodge the bullets and last until the time is up.</string>
+    <string name="lv10_tip">Go for the large gunships first. Never mind the squadrons you miss: they fly away on their own.</string>
+    <string name="lv11_tip">Some of its bullets stop in mid-air, then dive at you one by one. Do not stand still: keep drifting to one side.</string>
+    <string name="lv12_tip">A full ring of bullets always leaves one gap. Find the gap first, then fly through it.</string>
+    <string name="help_levels_title">🎯 Campaign</string>
+    <string name="help_levels_body">Fight your way back one level at a time. Clearing a level unlocks the next.\nEach level has 3 stars: complete the mission, never get shot down, and finish with at least half your HP. You can earn them in separate attempts, and every new star is worth 5 diamonds.\nEvery level starts at fire level 1 with 3 bombs; Pre-Battle Setup has no effect here. Campaign bosses resist bombs: each one takes away about a quarter of their HP.\nThe campaign never touches your Endless Mode save. If you leave a level halfway, it starts over next time.</string>
+    <!-- 闯关结束 -->
 </resources>

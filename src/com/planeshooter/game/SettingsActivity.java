@@ -36,7 +36,6 @@ public class SettingsActivity extends LocalizedActivity {
         LinearLayout feedback = section(col, t(R.string.settings_feedback));
         toggle(feedback, R.string.settings_sound, Prefs.isSoundOn(this), on -> {
             Prefs.setSoundOn(this, on);
-            if (on) SoundManager.get(this).play(SoundManager.CLICK);
         });
         toggle(feedback, R.string.settings_music, Prefs.isMusicOn(this), on -> {
             Prefs.setMusicOn(this, on);
@@ -104,7 +103,11 @@ public class SettingsActivity extends LocalizedActivity {
         sw.setTextColor(Art.INK);
         sw.setChecked(on);
         sw.setMinHeight(UiUtil.dp(this, 48));
-        sw.setOnCheckedChangeListener((b, checked) -> action.set(checked));
+        sw.setSoundEffectsEnabled(false);
+        sw.setOnCheckedChangeListener((b, checked) -> {
+            action.set(checked);
+            SoundManager.get(this).play(SoundManager.CLICK);
+        });
         parent.addView(sw, UiUtil.rowLp(this, 0));
     }
 
